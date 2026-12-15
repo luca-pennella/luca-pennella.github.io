@@ -357,17 +357,22 @@
           <!-- Right Framed Exhibition Plate -->
           <div class="lg:col-span-5">
             <div class="bg-gallery-surface rule-all p-4 sm:p-6">
-              <div class="bg-[#0B0B0D] rule-all overflow-hidden aspect-[4/3] relative">
-                <img id="hero-plate-img" src="" onerror="handlePlateError(this, 'm-51')" alt="Featured Deep-Sky Plate — M 51 Whirlpool Galaxy" class="w-full h-full object-cover" />
+              <div onclick="openProjectModal('ngc-7380')" class="bg-[#0B0B0D] rule-all overflow-hidden aspect-[4/3] relative cursor-pointer group">
+                <img id="hero-plate-img" src="images/Anteprime/Mago.jpg" onerror="handlePlateError(this, 'ngc-7380')" alt="Featured Deep-Sky Plate — NGC 7380 Wizard Nebula" class="w-full h-full object-cover plate-img group-hover:scale-[1.022]" />
               </div>
-              <div class="mt-4 pt-3 rule-t flex items-center justify-between gap-3">
+              <div class="mt-4 pt-3 rule-t flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <div class="mono-label text-gallery-muted">Plate 01 &middot; M 51</div>
-                  <div class="font-editorial text-base text-gallery-ivory mt-0.5">Whirlpool Galaxy &mdash; 15h 50m</div>
+                  <div class="mono-label text-gallery-muted">Plate 01 &middot; NGC 7380 &middot; Emission Nebula</div>
+                  <div class="font-editorial text-base text-gallery-ivory mt-0.5">Wizard Nebula &mdash; 23h 20m SHO</div>
                 </div>
-                <button onclick="triggerPhotoUpload('hero')" class="mono-label text-gallery-sand hover:text-gallery-ivory transition-colors underline underline-offset-4">
-                  Test Your Own Photo Here
-                </button>
+                <div class="flex items-center gap-4">
+                  <button onclick="handleRawDownload('ngc-7380')" class="mono-label text-gallery-ivory hover:text-gallery-sand transition-colors">
+                    RAW &darr;
+                  </button>
+                  <button onclick="triggerPhotoUpload('hero')" class="mono-label text-gallery-sand hover:text-gallery-ivory transition-colors underline underline-offset-4">
+                    Preview Local Photo
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -379,7 +384,7 @@
         <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-gallery-border">
             <div class="py-7 sm:py-8 lg:pr-8">
-              <div class="font-editorial text-4xl font-light text-gallery-ivory">16</div>
+              <div class="font-editorial text-4xl font-light text-gallery-ivory">19</div>
               <div class="mono-label text-gallery-stone mt-1.5">Cataloged Works</div>
             </div>
             <div class="py-7 sm:py-8 lg:px-8">
@@ -387,7 +392,7 @@
               <div class="mono-label text-gallery-stone mt-1.5">Total Integration</div>
             </div>
             <div class="py-7 sm:py-8 lg:px-8">
-              <div class="font-editorial text-4xl font-light text-gallery-sand">13</div>
+              <div class="font-editorial text-4xl font-light text-gallery-sand">16</div>
               <div class="mono-label text-gallery-stone mt-1.5">Open RAW Datasets</div>
             </div>
             <div class="py-7 sm:py-8 lg:pl-8">
@@ -406,7 +411,7 @@
             <h2 class="font-editorial text-3xl sm:text-4xl font-light text-gallery-ivory">Featured Acquisitions</h2>
           </div>
           <button onclick="navigateTo('gallery')" class="mono-label text-gallery-stone hover:text-gallery-sand transition-colors">
-            View Full Catalog (16) &rarr;
+            View Full Catalog (19) &rarr;
           </button>
         </div>
 
@@ -766,16 +771,42 @@
   <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script>
     /* =========================================================================
-       1. LUCA'S REAL ASTROPHOTOGRAPHY PROJECTS (16 CATALOGED WORKS FROM NOTION)
-       - Place your photos inside the "images/" folder on GitHub with the names below.
-       - Paste your public Google Drive / R2 links inside each raw.url field.
+       1. LUCA'S REAL ASTROPHOTOGRAPHY PROJECTS (19 CATALOGED WORKS · 16 LIVE RAW LINKS)
+       - Place your photos inside the "images/" folder on GitHub (subfolders supported).
+       - All 16 public Google Drive folders are linked below.
        ========================================================================= */
     const PROJECTS = [
+      {
+        id: 'veil-mosaic',
+        catalog: 'CYGNUS LOOP',
+        title: 'Veil Nebula (Mosaic)',
+        image: 'images/Anteprime/Velo_finale.jpg',
+        type: 'Supernova Remnant Mosaic',
+        category: 'Supernova Remnants',
+        date: '2026',
+        integration: 'Multi-Panel Mosaic',
+        optics: 'Sky-Watcher Evostar 72ED',
+        mount: 'Celestron Advanced VX (AVX)',
+        camera: 'ToupTek ATR294C Pro',
+        guiding: '60mm Guide Scope + ZWO ASI 120MC',
+        filters: 'Narrowband / Dual-Band',
+        frames: 'Multi-panel mosaic acquisition details ready to be updated.',
+        description: 'A high-definition multi-panel mosaic capturing the sweeping filaments of the Cygnus Loop supernova remnant—uniting the Western Veil (NGC 6960), Pickering’s Triangle, and the Eastern Veil (NGC 6992/6995) in a single deep frame. Forged by the cataclysmic explosion of a massive star roughly 8,000 years ago, its shockwaves glow intensely in hydrogen Balmer H-alpha and doubly ionized oxygen [O III].',
+        pendingNote: 'New 2026 mosaic: send over the exact panel count, integration time, and filters to update this technical sheet.',
+        featured: true,
+        raw: {
+          format: '.FITS / .XISF',
+          stage: 'Linear Stack',
+          filename: 'Veil Nebula (Mosaic) — Google Drive Folder',
+          url: 'https://drive.google.com/drive/folders/13M8yjFnHNjRAvQ5rDZL4jNCyldfmQMzc'
+        },
+        art: { kind: 'filament', seed: 6992 }
+      },
       {
         id: 'm-51',
         catalog: 'M 51',
         title: 'Whirlpool Galaxy',
-        image: 'images/m51.jpg',
+        image: 'images/Anteprime/Whirlpool%20Galaxy-M51.jpg',
         type: 'Spiral Galaxy',
         category: 'Galaxies',
         date: 'May 25 – Jun 3, 2025',
@@ -792,7 +823,7 @@
           format: '.XISF',
           stage: 'Linear Stack',
           filename: 'integration_totale_.xisf',
-          url: ''
+          url: 'https://drive.google.com/drive/folders/1m0rJXkxXMlkBE5yUfWN2wxRbjI4deYTU'
         },
         art: { kind: 'spiral', seed: 5101, tilt: 0.85, companion: true }
       },
@@ -800,7 +831,7 @@
         id: 'm-33',
         catalog: 'M 33',
         title: 'Triangulum Galaxy',
-        image: 'images/m33.jpg',
+        image: 'images/Anteprime/M33%20fine.jpg',
         type: 'Spiral Galaxy',
         category: 'Galaxies',
         date: 'Nov 23 – 24, 2024',
@@ -817,15 +848,118 @@
           format: '.FITS',
           stage: 'Linear Stack',
           filename: 'M33_full.fit',
-          url: ''
+          url: 'https://drive.google.com/drive/folders/1zT5StKRA_-jh5MJvi1BM-jws4xUfAu9a'
         },
         art: { kind: 'spiral', seed: 3302, tilt: 0.72, companion: false }
+      },
+      {
+        id: 'ngc-7635',
+        catalog: 'NGC 7635',
+        title: 'Bubble Nebula',
+        image: 'images/Anteprime/Bolla.jpg',
+        type: 'Emission Nebula',
+        category: 'Nebulae',
+        date: '2025 – 2026',
+        integration: 'TBD',
+        optics: 'Sky-Watcher Evostar 72ED / C8 XLT',
+        mount: 'Celestron Advanced VX (AVX)',
+        camera: 'ToupTek ATR294C Pro',
+        guiding: '60mm Guide Scope + ZWO ASI 120MC',
+        filters: 'TBD',
+        frames: 'Acquisition log ready to be updated.',
+        description: 'Situated roughly 7,100 light-years away in Cassiopeia, the Bubble Nebula (NGC 7635) is an expanding 7-light-year-wide cavity sculpted in surrounding molecular gas by the fierce stellar wind of the massive O-type star BD+60°2522—an incandescent stellar powerhouse roughly 45 times the mass of the Sun.',
+        pendingNote: 'New Drive dataset linked: share your exact date, optics, filters, and frame count whenever ready.',
+        featured: false,
+        raw: {
+          format: '.FITS / .XISF',
+          stage: 'Linear Stack',
+          filename: 'Bubble Nebula — Google Drive Folder',
+          url: 'https://drive.google.com/drive/folders/1403MWMRDirfDI2pr4HyrVFv0Hz5_6UAf'
+        },
+        art: { kind: 'shell', seed: 7635 }
+      },
+      {
+        id: 'ic-1396',
+        catalog: 'IC 1396',
+        title: "Elephant's Trunk Nebula",
+        image: 'images/Anteprime/VdB%20142%20copia.jpg',
+        type: 'Emission Nebula / Dark Globule',
+        category: 'Nebulae',
+        date: '2025 – 2026',
+        integration: 'TBD',
+        optics: 'Sky-Watcher Evostar 72ED',
+        mount: 'Celestron Advanced VX (AVX)',
+        camera: 'ToupTek ATR294C Pro',
+        guiding: '60mm Guide Scope + ZWO ASI 120MC',
+        filters: 'TBD',
+        frames: 'Acquisition log ready to be updated.',
+        description: 'Embedded within the expansive ionized hydrogen complex IC 1396 in Cepheus (~2,400 light-years away), the Elephant’s Trunk (IC 1396A) is a dense pillar of interstellar gas and dust compressed by intense ultraviolet radiation from the nearby massive O-star system HD 206267, actively sheltering newly forming protostars within its rim.',
+        pendingNote: 'New Drive dataset linked: share your exact date, optics, filters, and frame count whenever ready.',
+        featured: false,
+        raw: {
+          format: '.FITS / .XISF',
+          stage: 'Linear Stack',
+          filename: 'Elephant Trunk Nebula — Google Drive Folder',
+          url: 'https://drive.google.com/drive/folders/1NsmV5bURyRYJnCaxSEM0t0Oaj2rHlxlD'
+        },
+        art: { kind: 'nebula', seed: 1396 }
+      },
+      {
+        id: 'ic-63',
+        catalog: 'IC 63 / IC 59',
+        title: 'Ghosts of Cassiopeia',
+        image: 'images/Anteprime/ic63.jpg',
+        type: 'Emission & Reflection Nebula',
+        category: 'Nebulae',
+        date: '2025 – 2026',
+        integration: 'TBD',
+        optics: 'Sky-Watcher Evostar 72ED',
+        mount: 'Celestron Advanced VX (AVX)',
+        camera: 'ToupTek ATR294C Pro',
+        guiding: '60mm Guide Scope + ZWO ASI 120MC',
+        filters: 'TBD',
+        frames: 'Acquisition log ready to be updated.',
+        description: 'Located ~550 light-years away in Cassiopeia, the ghostly clouds IC 63 and IC 59 are relentlessly sculpted and photoionized by the blazing blue-white subgiant Gamma Cassiopeiae (γ Cas), producing a delicate interplay of crimson hydrogen H-alpha emission and dusty blue reflection.',
+        pendingNote: 'New Drive dataset linked: share your exact date, optics, filters, and frame count whenever ready.',
+        featured: false,
+        raw: {
+          format: '.FITS / .XISF',
+          stage: 'Linear Stack',
+          filename: 'Ghosts of Cassiopeia — Google Drive Folder',
+          url: 'https://drive.google.com/drive/folders/1kje2ihmmLt5dKUR88aFrSGcRcU1Ic68B'
+        },
+        art: { kind: 'nebula', seed: 6359 }
+      },
+      {
+        id: 'ngc-7380',
+        catalog: 'NGC 7380',
+        title: 'Wizard Nebula',
+        image: 'images/Anteprime/Mago.jpg',
+        type: 'Emission Nebula & Open Cluster',
+        category: 'Nebulae',
+        date: 'Aug – Sep 2026',
+        integration: '23h 20m',
+        optics: 'Sky-Watcher Evostar 72ED (0.80x Reducer/Flattener)',
+        mount: 'Celestron Advanced VX (AVX)',
+        camera: 'ToupTek ATR294C Pro (-5°C)',
+        guiding: '60mm Guide Scope + ZWO ASI 120MC',
+        filters: 'SVBONY SV220 Dual-Band (Hα/OIII & SII/OIII)',
+        frames: 'Dual-band SHO integration: 11h 40m Hα/OIII + 11h 40m SII/OIII = 23h 20m Total',
+        description: 'Discovered by Caroline Herschel in 1787, the Wizard Nebula (NGC 7380) surrounds a young open star cluster roughly 7,200 light-years away in Cepheus. Ionizing radiation from the massive O-type binary system DH Cephei carves dramatic ridges and dark pillars across glowing hydrogen, oxygen, and sulfur, rendered here in the Hubble SHO palette.',
+        featured: false,
+        raw: {
+          format: '.FITS / .XISF',
+          stage: 'Linear Stack',
+          filename: 'Wizard Nebula — Google Drive Folder',
+          url: 'https://drive.google.com/drive/folders/1sdQrF93xMoIoLANk8hG8fr-O55lsxtL4'
+        },
+        art: { kind: 'nebula', seed: 7380 }
       },
       {
         id: 'ngc-6888',
         catalog: 'NGC 6888',
         title: 'Crescent Nebula',
-        image: 'images/ngc6888.jpg',
+        image: 'images/Anteprime/NGC%206888.jpg',
         type: 'Supernova Remnant',
         category: 'Supernova Remnants',
         date: 'Sep 7, 2024',
@@ -837,12 +971,12 @@
         filters: 'SVBONY UHC 1.25"',
         frames: 'Lights: 43 × 300" · Darks: 10 × 300" · Flats: 25 × 2.75" · DarkFlats: 25 × 2.75" (3h 35m)',
         description: 'NGC 6888 is a glowing shell in Cygnus about 4,700 light-years away, sculpted as fast stellar winds from the central Wolf-Rayet star WR 136 collide with material ejected during its earlier red-giant phase. Its shockwaves emit strongly in H-alpha (Balmer series), doubly ionized oxygen [O III], and sulfur [S II]. Wolf-Rayet stars rapidly shed mass rich in elements like fluorine before their eventual supernova explosion.',
-        featured: true,
+        featured: false,
         raw: {
           format: '.FITS / .XISF',
           stage: 'Pre-processed',
           filename: 'drizzle_integration1_GraXpert.fits / .xisf',
-          url: ''
+          url: 'https://drive.google.com/drive/folders/1ay-E2GRf_JSd55Bwj6JIvCsLAeaa0yJv'
         },
         art: { kind: 'shell', seed: 6888 }
       },
@@ -850,7 +984,7 @@
         id: 'm-63',
         catalog: 'M 63',
         title: 'Sunflower Galaxy',
-        image: 'images/m63.jpg',
+        image: 'images/Anteprime/m63.jpg',
         type: 'Spiral Galaxy',
         category: 'Galaxies',
         date: 'May 25 – Jun 3, 2025',
@@ -862,21 +996,15 @@
         filters: 'SVBONY CLS 1.25"',
         frames: 'Lights: 140 × 180" · Darks: 10 × 180" · Flats: 25 × 2.75" · DarkFlats: 25 × 2.75" (7h)',
         description: 'Messier 63, the Sunflower Galaxy, lies roughly 31 million light-years away in Canes Venatici and belongs to the M 51 Group. Spanning ~100,000 light-years, its flocculent spiral arms form a patchy tapestry of star-forming knots, dust lanes, and an extended stellar halo with faint tidal streams left by past galactic mergers.',
-        pendingNote: 'Archive note: verify that the linked .xisf file on Google Drive points to the dedicated M 63 stack (currently shared filename with M 51 in Notion export).',
         featured: false,
-        raw: {
-          format: '.XISF',
-          stage: 'Linear Stack',
-          filename: 'M63_integration_totale.xisf',
-          url: ''
-        },
+        raw: null,
         art: { kind: 'spiral', seed: 6304, tilt: 0.62, companion: false }
       },
       {
         id: 'm-101',
         catalog: 'M 101',
         title: 'Pinwheel Galaxy',
-        image: 'images/m101.jpg',
+        image: 'images/Anteprime/m101.png',
         type: 'Spiral Galaxy',
         category: 'Galaxies',
         date: 'Apr 25, 2025',
@@ -893,7 +1021,7 @@
           format: '.XISF',
           stage: 'Pre-processed',
           filename: 'm101_gradiente_blurx_fotometria_denoise_blurx.xisf',
-          url: ''
+          url: 'https://drive.google.com/drive/folders/1oN4KClPI-PARzyp2fnOlA7ZBc1WchRXt'
         },
         art: { kind: 'spiral', seed: 1015, tilt: 0.92, companion: false }
       },
@@ -901,28 +1029,33 @@
         id: 'ngc-7000',
         catalog: 'NGC 7000',
         title: 'North America & Pelican Nebulae',
-        image: 'images/ngc7000.jpg',
+        image: 'images/Anteprime/NGC7000.jpg',
         type: 'Emission Nebula',
         category: 'Nebulae',
         date: 'Pending update',
         integration: 'TBD',
-        optics: 'Sky-Watcher Evostar 72ED (Pending confirmation)',
+        optics: 'Sky-Watcher Evostar 72ED',
         mount: 'Celestron Advanced VX (AVX)',
         camera: 'ToupTek ATR294C Pro',
         guiding: '60mm Guide Scope + ZWO ASI 120MC',
         filters: 'SVBONY UHC / CLS 1.25"',
-        frames: 'Pending update (in Notion export, this row contained duplicated M 51 acquisition fields).',
+        frames: 'Acquisition log pending update (RAW Google Drive folder is live).',
         description: 'Located in Cygnus near Deneb, the North America Nebula (NGC 7000) and Pelican Nebula (IC 5070) form a vast ionized hydrogen emission complex separated visually by a dark foreground molecular dust cloud.',
-        pendingNote: 'Migration checklist: replace with your actual NGC 7000 acquisition log, description, and direct RAW download link.',
+        pendingNote: 'RAW link connected: send over your actual NGC 7000 dates and frame counts to complete the technical sheet.',
         featured: false,
-        raw: null,
+        raw: {
+          format: '.FITS / .XISF',
+          stage: 'Linear Stack',
+          filename: 'North America Nebula — Google Drive Folder',
+          url: 'https://drive.google.com/drive/folders/1a5ZY5wEUTQwt3JJwcn0WAF6Hd-QvgEgK'
+        },
         art: { kind: 'nebula', seed: 7000 }
       },
       {
         id: 'm-45',
         catalog: 'M 45',
         title: 'Pleiades Open Cluster',
-        image: 'images/m45.jpg',
+        image: 'images/Anteprime/M45.jpg',
         type: 'Open Cluster with Nebulosity',
         category: 'Clusters',
         date: 'Dec 30, 2024',
@@ -939,7 +1072,7 @@
           format: '.FITS',
           stage: 'Pre-processed',
           filename: 'masterLight_BIN-1_4128x2808_EXPOSURE-300.00s_RGB_graxpert_bge.fits',
-          url: ''
+          url: 'https://drive.google.com/drive/folders/1Nx4gkEmTARVLD0rsq7uSvSXmgGvlCQdt'
         },
         art: { kind: 'pleiades', seed: 4507 }
       },
@@ -947,7 +1080,7 @@
         id: 'ic-1805',
         catalog: 'IC 1805',
         title: 'Heart Nebula',
-        image: 'images/ic1805.jpg',
+        image: 'images/Anteprime/cuore.jpg',
         type: 'H II Region',
         category: 'Nebulae',
         date: 'Sep 30, 2024',
@@ -964,7 +1097,7 @@
           format: '.FITS',
           stage: 'Linear Stack',
           filename: 'integration.fit',
-          url: ''
+          url: 'https://drive.google.com/drive/folders/1fy2N2J4B_RZUL4x9ZXNEmJMVNxPoPc3s'
         },
         art: { kind: 'nebula', seed: 1805 }
       },
@@ -972,7 +1105,7 @@
         id: 'm-31',
         catalog: 'M 31',
         title: 'Andromeda Galaxy',
-        image: 'images/m31.jpg',
+        image: 'images/Anteprime/M31.jpg',
         type: 'Barred Spiral Galaxy',
         category: 'Galaxies',
         date: 'Aug 30, 2024',
@@ -989,65 +1122,15 @@
           format: '.FITS',
           stage: 'Linear Stack',
           filename: 'Andromeda_Master.fits',
-          url: ''
+          url: 'https://drive.google.com/drive/folders/16L3DjLz2gPs651FfS4PEvL_x0uWZl-mI'
         },
         art: { kind: 'spiral', seed: 3109, tilt: 0.42, companion: true }
-      },
-      {
-        id: 'ngc-6960',
-        catalog: 'NGC 6960',
-        title: 'Western Veil Nebula',
-        image: 'images/ngc6960.jpg',
-        type: 'Supernova Remnant',
-        category: 'Supernova Remnants',
-        date: 'Aug 2, 2024',
-        integration: '1h 30m',
-        optics: 'Sky-Watcher Evostar 72ED',
-        mount: 'Celestron Advanced VX (AVX)',
-        camera: 'ToupTek ATR294C Pro',
-        guiding: 'SVBONY SV165 + ZWO ASI 120MC',
-        filters: 'SVBONY UHC 1.25"',
-        frames: 'Lights: 54 × 100" · Darks: 16 × 100" · Flats: 25 × 2.75" · DarkFlats: 25 × 2.75" (1h 30m)',
-        description: 'Discovered by William Herschel, the Western Veil (Witch’s Broom) forms the western arc of the Cygnus Loop supernova remnant. Rich in H-alpha, [O III], and [S II] emission—as well as heavy elements like iron and silicon forged in stellar nucleosynthesis—it illustrates how dying massive stars seed future rocky worlds.',
-        featured: false,
-        raw: {
-          format: '.FITS',
-          stage: 'Linear Stack',
-          filename: 'W_Veil.fit',
-          url: ''
-        },
-        art: { kind: 'filament', seed: 6960 }
-      },
-      {
-        id: 'ngc-6995',
-        catalog: 'NGC 6995',
-        title: 'Eastern Veil Nebula',
-        image: 'images/ngc6995.jpg',
-        type: 'Supernova Remnant',
-        category: 'Supernova Remnants',
-        date: 'Jul 26, 2024',
-        integration: '2h 00m',
-        optics: 'Sky-Watcher Evostar 72ED',
-        mount: 'Celestron Advanced VX (AVX)',
-        camera: 'ToupTek ATR294C Pro',
-        guiding: 'SVBONY SV165 + ZWO ASI 120MC',
-        filters: 'SVBONY UHC 1.25"',
-        frames: 'Lights: 60 × 120" · Darks: 20 × 120" · Flats: 25 × 2.75" · DarkFlats: 25 × 2.75" (2h)',
-        description: 'Part of the 110-light-year-wide Veil Nebula 1,470 light-years away in Cygnus, the Eastern Veil preserves the expanding shockwave of a massive star that exploded roughly 8,000 years ago. Deep crimson filaments trace the hydrogen Balmer H-alpha transition, while teal ribbons glow from doubly ionized oxygen [O III].',
-        featured: false,
-        raw: {
-          format: '.FITS',
-          stage: 'Linear Stack',
-          filename: 'E.Veil.fit',
-          url: ''
-        },
-        art: { kind: 'filament', seed: 6995 }
       },
       {
         id: 'm-27',
         catalog: 'M 27',
         title: 'Dumbbell Nebula',
-        image: 'images/m27.jpg',
+        image: 'images/Anteprime/M27%20finale.jpg',
         type: 'Planetary Nebula',
         category: 'Nebulae',
         date: 'Jul 27, 2024',
@@ -1064,7 +1147,7 @@
           format: '.FITS',
           stage: 'Linear Stack',
           filename: 'M27_Masterlight.fit',
-          url: ''
+          url: 'https://drive.google.com/drive/folders/1JGSCu_HwLpK7o7r6KR9M8vKSeY3wnQFN'
         },
         art: { kind: 'dumbbell', seed: 2712 }
       },
@@ -1072,7 +1155,7 @@
         id: 'm-13',
         catalog: 'M 13',
         title: 'Hercules Globular Cluster',
-        image: 'images/m13.jpg',
+        image: 'images/Anteprime/ERCOLE.jpg',
         type: 'Globular Cluster',
         category: 'Clusters',
         date: 'May 6, 2024',
@@ -1089,7 +1172,7 @@
           format: '.FITS',
           stage: 'Linear Stack',
           filename: 'Hercules.fit',
-          url: ''
+          url: 'https://drive.google.com/drive/folders/1pp1AaZlyd6p-VZ9XbtwNUgvN6C8dnySR'
         },
         art: { kind: 'globular', seed: 1313 }
       },
@@ -1097,7 +1180,7 @@
         id: 'm-57',
         catalog: 'M 57',
         title: 'Ring Nebula',
-        image: 'images/m57.jpg',
+        image: 'images/Anteprime/Anellofinale.jpg',
         type: 'Planetary Nebula',
         category: 'Nebulae',
         date: 'Aug 8, 2023',
@@ -1114,7 +1197,7 @@
           format: '.FITS',
           stage: 'Linear Stack',
           filename: 'Light_Stack_1.fit',
-          url: ''
+          url: 'https://drive.google.com/drive/folders/1iy_NJKhcrY5Xv7iqo31lTPyC5oihXoBl'
         },
         art: { kind: 'ring', seed: 5714 }
       },
@@ -1122,7 +1205,7 @@
         id: 'moon-series',
         catalog: 'LUNA',
         title: 'Lunar Surface Studies',
-        image: 'images/moon.jpg',
+        image: 'images/Anteprime/moon.jpg',
         type: 'Lunar Photography',
         category: 'Lunar & Planetary',
         date: '2022 – 2025',
@@ -1142,7 +1225,7 @@
         id: 'solar-system',
         catalog: 'PLANETS',
         title: 'Solar System Series',
-        image: 'images/planets.jpg',
+        image: 'images/Anteprime/planets.jpg',
         type: 'Planetary Photography',
         category: 'Lunar & Planetary',
         date: '2022 – 2025',
@@ -1356,7 +1439,7 @@
             <p>
               Schiaparelli served as director from 1862 to 1900, modernizing the observatory by importing two refracting telescopes on German equatorial mounts equipped with German <strong>Merz</strong> lenses—the finest optics of their time.
             </p>
-            ${buildFigurePlate('brera-1', 'Archive Plate 01', 'brera-schiaparelli-portrait.png', 'Photograph of Giovanni Virginio Schiaparelli (Historical Archives of the Brera Observatory).')}
+            ${buildFigurePlate('brera-1', 'Archive Plate 01', 'Brera/schiaparelli.png', 'Photograph of Giovanni Virginio Schiaparelli (Historical Archives of the Brera Observatory).')}
 
             <h2 id="brera-gallery">Inside the Instrument Gallery</h2>
             <p>
@@ -1365,54 +1448,58 @@
             <p>
               <strong>Filar micrometers</strong> attach to the eyepiece and use hair-thin silver wires forming a reticle—at least one movable wire driven by a graduated micrometer screw perpendicular to fixed reference wires. By rotating the entire unit around the optical axis with a graduated position circle, astronomers could measure tiny angular separations in double stars or surface features on planets, illuminating the wires at night with external lamps reflected down the tube.
             </p>
-            ${buildFigurePlate('brera-2', 'Archive Plate 02', 'brera-filar-micrometers.png', 'Filar micrometers on display in the Brera Instrument Gallery.')}
+            ${buildFigurePlate('brera-2', 'Archive Plate 02', 'Brera/brera2.png', 'Filar micrometers on display in the Brera Instrument Gallery.')}
             <p>
               The <strong>transit (passage) instrument</strong> is mounted on a rigid east–west horizontal axis so that it sweeps exclusively along the local meridian. By timing the exact instant a star crosses the central vertical wire of its reticle, astronomers calculated right ascension, calibrated sidereal pendulum clocks, and determined geographic longitude differences.
             </p>
-            ${buildFigurePlate('brera-3', 'Archive Plate 03', 'brera-passage-instrument.png', 'Transit instruments installed in the Flower Dome (Historical Archives of the Brera Observatory).')}
+            ${buildFigurePlate('brera-3', 'Archive Plate 03', 'Brera/brera1.png', 'Transit instruments installed in the Flower Dome (Historical Archives of the Brera Observatory).')}
             <p>
               The <strong>chronograph recorder</strong> eliminated human reaction lag by feeding a paper strip at constant speed beneath electromagnet-driven pens: one pen ticked continuously from the master pendulum clock, while a second pen marked the exact instant the observer pressed a key at meridian transit. Alongside these sit the Newtonian tube of the Gualtieri telescope, early spectrographs, an early CCD, planispheres, and precision pendulum clocks.
             </p>
-            ${buildFigurePlate('brera-4', 'Archive Plate 04', 'brera-chronograph.png', 'A mechanical Chronograph Recorder.')}
+            ${buildFigurePlate('brera-4', 'Archive Plate 04', 'Brera/brera4.png', 'A mechanical Chronograph Recorder.')}
 
             <h2 id="brera-flower">A Large Flower in Milan</h2>
-            ${buildFigurePlate('brera-5', 'Archive Plate 05', 'brera-flower-dome.png', 'Modern structure of the Flower Dome (Cupola a Fiore).')}
+            ${buildFigurePlate('brera-5', 'Archive Plate 05', 'Brera/fiore.png', 'Modern structure of the Flower Dome (Cupola a Fiore).')}
             <p>
               The visit continued to the <strong>“Flower Dome”</strong>, built on the very spot where Boscovich erected Brera’s original turret in 1764 (later replaced in 1880 for the 50 cm Merz-Repsold). Severely damaged by aerial bombing on the night of August 7–8, 1943, it was rebuilt in 1956 for the Observatory’s Chronometry Center with an ingenious non-rotating cover of four triangular hydraulic metal “petals” that opened outward to expose north–south and east–west observing slits.
             </p>
-            ${buildFigurePlate('brera-6', 'Archive Plate 06', 'brera-flower-mechanism.png', 'Detail of the hydraulic opening mechanism of the Flower Dome.')}
+            ${buildFigurePlate('brera-6', 'Archive Plate 06', 'Brera/fiore2.png', 'Detail of the hydraulic opening mechanism of the Flower Dome.')}
+            ${buildFigurePlate('brera-6b', 'Archive Plate 07', 'Brera/brera6.png', 'The effects of the aerial bombardment that hit the Brera Palace on the night of August 7–8, 1943.')}
             <p>
               After the Timekeeping Center closed in 1971, architect Adalberto Caccia Dominioni restored the dome in 1995 as a conference room, permanently locking the four petals half-open with portholes for daylight. Today it hosts INAF educational and public outreach events.
             </p>
 
             <h2 id="brera-schiaparelli">The Schiaparelli Dome</h2>
-            ${buildFigurePlate('brera-7', 'Archive Plate 07', 'brera-schiaparelli-dome.png', 'Exterior view of the Schiaparelli Dome against the Milan skyline.')}
+            ${buildFigurePlate('brera-7', 'Archive Plate 08', 'Brera/brera.png', 'Exterior view of the Schiaparelli Dome against the Milan skyline.')}
             <p>
               Stepping out onto the observatory rooftop led us into the <strong>Schiaparelli Dome</strong>, constructed between 1873 and 1874 to house an 8-inch (218 mm) Merz refractor ordered in 1862, with a focal length of <strong>3.15 meters (f/14.5)</strong> and a mahogany-veneered fir optical tube resting on a 3.2-meter stone pier isolated from the wooden dome floor.
             </p>
-            ${buildFigurePlate('brera-8', 'Field Photo 08', 'brera-merz-22cm.jpeg', 'The 22 cm Merz Refractor inside the Schiaparelli Dome.')}
+            ${buildFigurePlate('brera-8', 'Field Photo 09', 'Brera/brera11.jpeg', 'The 22 cm Merz Refractor inside the Schiaparelli Dome.')}
             <p>
               Its automatic sidereal tracking ran purely on gravity: two heavy lead-filled brass cylinders hung from cables wound around drums, turning a worm gear connected to the hour axis and governed by spinning brass brake discs. Every fifteen minutes the weights had to be wound back up by hand. Despite weighing roughly 300 kg, fine balance and steel rollers allowed smooth slewing, with jointed rods enabling manual fine corrections without removing the eye from the eyepiece—though Schiaparelli often complained about its drift.
             </p>
-            ${buildFigurePlate('brera-9', 'Field Photo 09', 'brera-tracking-details.jpeg', 'Details of the oil lamp holders and gravity-driven tracking system.')}
+            ${buildFigurePlate('brera-9a', 'Field Photo 10', 'Brera/brera9.jpeg', 'Details of the oil lamp holders mounted on the mahogany optical tube.')}
+            ${buildFigurePlate('brera-9', 'Field Photo 11', 'Brera/brera10.jpeg', 'Details of the gravity-driven brass gear and tracking regulator.')}
 
             <h2 id="brera-giant">A Giant Telescope and the Birth of the Martians</h2>
             <p>
               The true jewel of Brera’s history is the monumental <strong>Merz-Repsold refractor</strong>—49 cm (18 French inches) of aperture and <strong>6.98 meters of focal length (f/14.3)</strong>—requested by Schiaparelli in 1878 and funded by an act of Parliament for 250,000 Italian lire (~€1 million today). The lens was crafted by Merz in Munich and the precision German equatorial mount by Repsold in Hamburg (with Merz also supplying a 16 cm refractor as a price adjustment, mounted in Padua by Giuseppe Cavignato).
             </p>
-            ${buildFigurePlate('brera-10', 'Archive Plate 10', 'brera-merz-repsold-1925.png', 'The 49 cm Merz-Repsold refractor around 1925.')}
+            ${buildFigurePlate('brera-10', 'Archive Plate 12', 'Brera/brera8.png', 'The 49 cm Merz-Repsold refractor around 1925.')}
+            ${buildFigurePlate('brera-10b', 'Archive Plate 13', 'Brera/brera3.jpg', 'The Merz-Cavignato refractor in the dome on the western terrace beside the Merz-Repsold dome.')}
             <p>
               Starting in 1877, Schiaparelli mapped Mars with the rigor of a cartographer, charting 62 surface features with the filar micrometer to build the first complete Martian planisphere—using yellow or orange filters to tame the blue chromatic fringe of 19th-century achromats. He named linear features <em>“canali”</em> (natural channels), which English translations rendered as <strong>“canals”</strong>, igniting a worldwide frenzy over intelligent Martian civilizations—a speculation Schiaparelli never endorsed scientifically.
             </p>
-            ${buildFigurePlate('brera-11', 'Archive Plate 11', 'brera-domenica-corriere.jpg', 'Cover of La Domenica del Corriere dedicated to Schiaparelli upon his retirement in October 1900.')}
+            ${buildFigurePlate('brera-11', 'Archive Plate 14', 'Brera/manifesto.jpg', 'Cover of La Domenica del Corriere dedicated to Schiaparelli upon his retirement in October 1900.')}
             <p>
               Driven out of Milan by growing smog and light pollution, the Merz-Repsold was relocated to Merate in 1936, decommissioned in the 1960s, and finally restored starting in 2010. Today it stands preserved in its dedicated gallery at Milan’s Leonardo da Vinci National Museum of Science and Technology (MNST).
             </p>
-            ${buildFigurePlate('brera-12', 'Field Photo 12', 'brera-merz-mnst.png', 'The restored Merz-Repsold refractor on permanent display at MNST.')}
+            ${buildFigurePlate('brera-11b', 'Archive Plate 15', 'Brera/brera5.jpg', 'The Merz-Repsold refractor installed in its new dome at Merate.')}
+            ${buildFigurePlate('brera-12', 'Field Photo 16', 'Brera/brera7.png', 'The restored Merz-Repsold refractor on permanent display at MNST.')}
 
             <h2 id="brera-conclusions">Conclusions</h2>
             <blockquote class="my-8 pl-6 border-l border-gallery-sand font-editorial italic text-2xl text-gallery-ivory leading-snug font-light">
-              “Walking through the historical instruments of the Brera Observatory is not just a journey through time—it is an act of deep respect for science. Every lens, every screw, every reticle silently tells of long nights of observation.”
+              “Walking through the historical instruments of the Brera Observatory is not just a journey through time, it’s an act of deep respect for science and for those who nurtured it with passion, precision, and visionary spirit. Every lens, every screw, every reticle silently tells of long nights of observation.”
             </blockquote>
             <p>
               Visiting this museum means honoring those who observed the skies before us and embracing the responsibility to preserve that legacy. You can browse a further selection of images from the INAF Brera archives and my visit in the <a href="https://www.canva.com/design/DAGq1zdQfVs/e4ztWzmctKzlT_5DEKSUiQ/view" target="_blank" rel="noopener noreferrer">full Canva photo gallery &nearr;</a>.
@@ -1454,7 +1541,7 @@
             <p>
               Nel 1773 passò sotto il controllo dello Stato austriaco e con Napoleone I divenne Istituto Nazionale di Astronomia durante la Repubblica Cisalpina. Attorno al 1860, dopo un periodo di stagnazione, si decise di risollevare la struttura nominando direttore l’astronomo <strong>Giovanni Virginio Schiaparelli</strong> (in carica dal 1862 al 1900), che riammodernò il parco strumenti importando due rifrattori su montatura equatoriale alla tedesca con lenti <strong>Merz</strong>, all’epoca le migliori ottiche in circolazione.
             </p>
-            ${buildFigurePlate('brera-1', 'Tavola 01', 'brera-schiaparelli-portrait.png', 'Fotografia di Giovanni Virginio Schiaparelli (Archivio storico dell’Osservatorio di Brera).')}
+            ${buildFigurePlate('brera-1', 'Tavola 01', 'Brera/schiaparelli.png', 'Fotografia di Giovanni Virginio Schiaparelli (Archivio storico dell’Osservatorio di Brera).')}
 
             <h2 id="brera-gallery">Dentro la Galleria degli Strumenti</h2>
             <p>
@@ -1463,51 +1550,55 @@
             <p>
               I <strong>micrometri filari</strong>, applicati all’oculare per misurare distanze angolari piccolissime tra stelle doppie o dettagli planetari grazie a sottilissimi fili d’argento mossi da una vite micrometrica graduata e illuminati di notte da lampade esterne.
             </p>
-            ${buildFigurePlate('brera-2', 'Tavola 02', 'brera-filar-micrometers.png', 'Dei micrometri filari esposti nella Galleria degli Strumenti.')}
+            ${buildFigurePlate('brera-2', 'Tavola 02', 'Brera/brera2.png', 'Dei micrometri filari esposti nella Galleria degli Strumenti.')}
             <p>
               Lo <strong>strumento dei passaggi</strong>, montato su un asse orizzontale est–ovest per muoversi esclusivamente lungo il meridiano locale e rilevare l’istante esatto del transito di una stella, fondamentale per calcolare l’ascensione retta, regolare gli orologi a tempo siderale e determinare le longitudini.
             </p>
-            ${buildFigurePlate('brera-3', 'Tavola 03', 'brera-passage-instrument.png', 'Gli strumenti dei passaggi installati nella Cupola a Fiore (Archivio storico di Brera).')}
+            ${buildFigurePlate('brera-3', 'Tavola 03', 'Brera/brera1.png', 'Gli strumenti dei passaggi installati nella Cupola a Fiore (Archivio storico di Brera).')}
             <p>
               Il <strong>cronografo registratore</strong>, che eliminava l’errore umano facendo scorrere una striscia di carta a velocità costante sotto punte azionate da elettromagneti: una collegata al pendolo dell’orologio principale, l’altra premuta dall’osservatore al passaggio dell’astro. La galleria ospita inoltre il tubo Newton del telescopio Gualtieri, vari spettrografi, una vecchia CCD, planisferi e orologi a pendolo.
             </p>
-            ${buildFigurePlate('brera-4', 'Tavola 04', 'brera-chronograph.png', 'Un Cronografo Registratore.')}
+            ${buildFigurePlate('brera-4', 'Tavola 04', 'Brera/brera4.png', 'Un Cronografo Registratore.')}
 
             <h2 id="brera-flower">Un grande Fiore a Milano</h2>
-            ${buildFigurePlate('brera-5', 'Tavola 05', 'brera-flower-dome.png', 'Struttura moderna della Cupola a Fiore.')}
+            ${buildFigurePlate('brera-5', 'Tavola 05', 'Brera/fiore.png', 'Struttura moderna della Cupola a Fiore.')}
             <p>
               La visita è proseguita con la <strong>“Cupola a Fiore”</strong>, eretta dove Boscovich costruì la torretta originale nel 1764 (poi smantellata da Schiaparelli nel 1880 per il Merz-Repsold da 50 cm). Gravemente danneggiata dai bombardamenti della notte tra il 7 e l’8 agosto 1943, fu ricostruita nel 1956 per il Centro di Cronometria con quattro piastre metalliche triangolari ad apertura idraulica simili ai petali di un fiore. Ristrutturata nel 1995 dall’architetto Adalberto Caccia Dominioni, oggi ospita conferenze ed eventi divulgativi dell’INAF.
             </p>
-            ${buildFigurePlate('brera-6', 'Tavola 06', 'brera-flower-mechanism.png', 'Particolare del meccanismo idraulico di apertura della Cupola a Fiore.')}
+            ${buildFigurePlate('brera-6', 'Tavola 06', 'Brera/fiore2.png', 'Particolare del meccanismo idraulico di apertura della Cupola a Fiore.')}
+            ${buildFigurePlate('brera-6b', 'Tavola 07', 'Brera/brera6.png', 'Gli effetti del bombardamento aereo che colpì Palazzo di Brera la notte tra il 7 e l’8 agosto 1943.')}
 
             <h2 id="brera-schiaparelli">La Cupola Schiaparelli</h2>
-            ${buildFigurePlate('brera-7', 'Tavola 07', 'brera-schiaparelli-dome.png', 'Vista esterna della Cupola Schiaparelli con lo skyline di Milano.')}
+            ${buildFigurePlate('brera-7', 'Tavola 08', 'Brera/brera.png', 'Vista esterna della Cupola Schiaparelli con lo skyline di Milano.')}
             <p>
               Percorrendo il tetto dell’osservatorio siamo entrati nella <strong>Cupola Schiaparelli</strong> (1873–1874), costruita per il rifrattore <strong>Merz da 8 pollici francesi (218 mm)</strong> e <strong>3,15 metri di focale (f/14,5)</strong>, con tubo in legno d’abete impiallacciato in mogano poggiato su una colonna in pietra alta 3,2 metri indipendente dal pavimento.
             </p>
-            ${buildFigurePlate('brera-8', 'Foto sul campo 08', 'brera-merz-22cm.jpeg', 'Il Telescopio Merz da 22 cm nella Cupola Schiaparelli.')}
+            ${buildFigurePlate('brera-8', 'Foto sul campo 09', 'Brera/brera11.jpeg', 'Il Telescopio Merz da 22 cm nella Cupola Schiaparelli.')}
             <p>
               L’inseguimento automatico era azionato da due cilindri di ottone riempiti di piombo appesi a cavi metallici, con una carica di circa quindici minuti e un regolatore a dischi rotanti. Nonostante il peso di circa 300 kg, il bilanciamento e i rulli d’acciaio rendevano fluido il puntamento, con aste snodate per le correzioni fini senza staccare l’occhio dall’oculare — anche se Schiaparelli si lamentava spesso della necessità di regolarlo frequentemente.
             </p>
-            ${buildFigurePlate('brera-9', 'Foto sul campo 09', 'brera-tracking-details.jpeg', 'Dettagli dei porta lampade ad olio e del sistema di inseguimento a pesi.')}
+            ${buildFigurePlate('brera-9a', 'Foto sul campo 10', 'Brera/brera9.jpeg', 'Dettaglio dei porta lampade ad olio lungo il tubo in mogano.')}
+            ${buildFigurePlate('brera-9', 'Foto sul campo 11', 'Brera/brera10.jpeg', 'Dettagli del sistema di inseguimento meccanico a pesi.')}
 
             <h2 id="brera-giant">Un Telescopio gigante e la nascita dei Marziani</h2>
             <p>
               Il vero fiore all’occhiello è l’enorme <strong>rifrattore Merz-Repsold</strong> da <strong>49 cm di apertura e 6,98 m di focale (f/14,3)</strong>, richiesto da Schiaparelli nel 1878 e finanziato dal Parlamento con 250.000 lire (circa un milione di euro attuali), con lente costruita da Merz a Monaco e montatura da Repsold ad Amburgo.
             </p>
-            ${buildFigurePlate('brera-10', 'Tavola 10', 'brera-merz-repsold-1925.png', 'Il Merz-Repsold attorno al 1925.')}
+            ${buildFigurePlate('brera-10', 'Tavola 12', 'Brera/brera8.png', 'Il Merz-Repsold attorno al 1925.')}
+            ${buildFigurePlate('brera-10b', 'Tavola 13', 'Brera/brera3.jpg', 'Il rifrattore Merz-Cavignato nella cupola sul terrazzino occidentale a lato del Merz-Repsold.')}
             <p>
               Dal 1877 Schiaparelli esplorò Marte con la meticolosità di un cartografo, identificando 62 strutture superficiali e creando il primo planisfero completo del pianeta (usando filtri gialli o arancioni per ridurre il cromatismo blu degli obiettivi acromatici). I suoi celebri <em>“canali”</em> — tradotti in inglese come <em>“canals”</em> anziché <em>“channels”</em> — scatenarono il mito della vita marziana, pur senza mai essere rivendicati da Schiaparelli come opere artificiali.
             </p>
-            ${buildFigurePlate('brera-11', 'Tavola 11', 'brera-domenica-corriere.jpg', 'La copertina de La Domenica del Corriere dedicata a Schiaparelli nell’ottobre 1900.')}
+            ${buildFigurePlate('brera-11', 'Tavola 14', 'Brera/manifesto.jpg', 'La copertina de La Domenica del Corriere dedicata a Schiaparelli nell’ottobre 1900.')}
             <p>
               Trasferito a Merate nel 1936 a causa dello smog e dell’inquinamento luminoso di Milano, dismesso negli anni ’60 e restaurato a partire dal 2010, il Merz-Repsold è oggi esposto in una galleria dedicata presso il Museo Nazionale della Scienza e della Tecnologia Leonardo da Vinci (MNST).
             </p>
-            ${buildFigurePlate('brera-12', 'Foto sul campo 12', 'brera-merz-mnst.png', 'Il Merz-Repsold restaurato al MNST di Milano.')}
+            ${buildFigurePlate('brera-11b', 'Tavola 15', 'Brera/brera5.jpg', 'Il rifrattore Merz-Repsold installato nella sua nuova cupola a Merate.')}
+            ${buildFigurePlate('brera-12', 'Foto sul campo 16', 'Brera/brera7.png', 'Il Merz-Repsold restaurato al MNST di Milano.')}
 
             <h2 id="brera-conclusions">Conclusioni</h2>
             <blockquote class="my-8 pl-6 border-l border-gallery-sand font-editorial italic text-2xl text-gallery-ivory leading-snug font-light">
-              “Camminare tra gli strumenti storici dell’Osservatorio di Brera non è solo un viaggio nel tempo, ma un atto di profondo rispetto verso la scienza. Ogni lente, ogni vite, ogni reticolo racconta silenziosamente notti di osservazione.”
+              “Camminare tra gli strumenti storici dell’Osservatorio di Brera non è solo un viaggio nel tempo, ma un atto di profondo rispetto verso la scienza e verso coloro che l’hanno alimentata con passione, precisione e spirito visionario. Ogni lente, ogni vite, ogni reticolo racconta silenziosamente notti di osservazione.”
             </blockquote>
             <p>
               Visitare questo museo significa riconoscere l’intelligenza che ci ha preceduti e sentire la responsabilità di tramandare questa eredità. Qui puoi sfogliare la <a href="https://www.canva.com/design/DAGq1zdQfVs/e4ztWzmctKzlT_5DEKSUiQ/view" target="_blank" rel="noopener noreferrer">carrellata completa di immagini su Canva &nearr;</a>.
@@ -1546,7 +1637,7 @@
             <p>
               Online you will find plenty of so-called <strong><em>“hobby-killer”</em></strong> instruments—telescopes that look promising in product photos yet turn out to be little more than unstable toys unsuitable for a beginner, and sometimes frustrating even for an experienced observer.
             </p>
-            ${buildFigurePlate('p1-lego-1', 'Illustration 01 · Pop Interlude', 'lego-undecided-astrophile.png', 'Extremely accurate image of an astrophile undecided about which telescope to buy.')}
+            ${buildFigurePlate('p1-lego-1', 'Illustration 01 · Pop Interlude', 'Telescopi/lego1.png', 'Extremely accurate image of an astrophile undecided about which telescope to buy.')}
 
             <blockquote class="my-8 pl-6 border-l border-gallery-sand font-editorial italic text-2xl sm:text-3xl text-gallery-ivory leading-snug font-light">
               “What do I want to observe? What fascinates me most about the night sky?”
@@ -1559,7 +1650,7 @@
             <p>
               The diameter (aperture) of a telescope is the width of the objective lens (in refractors) or primary mirror (in reflectors). It determines how much light the instrument can gather.
             </p>
-            ${buildFigurePlate('p1-diameters', 'Diagram 02', 'telescopes-different-diameters.png', 'Comparison of telescopes with different aperture diameters.')}
+            ${buildFigurePlate('p1-diameters', 'Diagram 02', 'Telescopi/confronto.jpeg', 'Comparison of telescopes with different aperture diameters.')}
             <p>
               Think of aperture like the width of a rain bucket: the wider the opening, the more photons it collects. For faint deep-sky targets such as galaxies and nebulae, larger aperture translates directly into more detail and contrast.
             </p>
@@ -1575,7 +1666,7 @@
               Magnification = Telescope Focal Length &divide; Eyepiece Focal Length<br/>
               <span class="text-gallery-sand">Example: 1000 mm &divide; 5 mm eyepiece = 200&times;</span>
             </div>
-            ${buildFigurePlate('p1-focal-scheme', 'Diagram 03', 'telescope-optical-path.png', 'Basic diagram of focal length and light convergence inside a telescope.')}
+            ${buildFigurePlate('p1-focal-scheme', 'Diagram 03', 'Telescopi/schema.png', 'Basic diagram of focal length and light convergence inside a telescope.')}
 
             <h2 id="p1-ratio">The Focal Ratio</h2>
             <p>
@@ -1586,7 +1677,7 @@
               <li><strong>High focal ratios (f/10, f/12, f/14) — “Slow” optics:</strong> require longer exposures for deep-sky work, but excel at high-resolution lunar and planetary imaging.</li>
               <li><strong>Dedicated astrographs (f/&lt;3):</strong> engineered exclusively for photography and unsuitable for traditional visual observing.</li>
             </ul>
-            ${buildFigurePlate('p1-spock', 'Illustration 04 · Star Trek LEGO', 'lego-spock-fast-telescope.png', 'Mr. Spock taking his first astrophotography session (he used a low focal ratio telescope).')}
+            ${buildFigurePlate('p1-spock', 'Illustration 04 · Star Trek LEGO', 'Telescopi/spock.png', 'Mr. Spock taking his first astrophotography session (he used a low focal ratio telescope).')}
             <p>
               For visual observing alone, focal ratio does not alter perceived image brightness at equal magnification. In <strong>Part II</strong>, we compare the major optical designs—refractors, reflectors, and catadioptrics—to see which tube fits your sky.
             </p>
@@ -1618,7 +1709,7 @@
             <p>
               Sul web si trovano molti strumenti cosiddetti <strong><em>“ammazza-hobby”</em></strong>: telescopi che, pur sembrando promettenti, si rivelano poco più che giocattoli o dispositivi inadatti a un neofita… e talvolta persino a un utente esperto.
             </p>
-            ${buildFigurePlate('p1-lego-1', 'Illustrazione 01 · Intermezzo Pop', 'lego-undecided-astrophile.png', 'Immagine estremamente accurata di un astrofilo indeciso sul telescopio da comprare.')}
+            ${buildFigurePlate('p1-lego-1', 'Illustrazione 01 · Intermezzo Pop', 'Telescopi/lego1.png', 'Immagine estremamente accurata di un astrofilo indeciso sul telescopio da comprare.')}
 
             <blockquote class="my-8 pl-6 border-l border-gallery-sand font-editorial italic text-2xl sm:text-3xl text-gallery-ivory leading-snug font-light">
               “Cosa voglio osservare? Cosa mi affascina di più del cielo?”
@@ -1631,7 +1722,7 @@
             <p>
               Il diametro è la grandezza della lente (nei rifrattori) o dello specchio primario (nei riflettori) e determina quanta luce il telescopio può raccogliere.
             </p>
-            ${buildFigurePlate('p1-diameters', 'Schema 02', 'telescopes-different-diameters.png', 'Schema di telescopi con diametri differenti.')}
+            ${buildFigurePlate('p1-diameters', 'Schema 02', 'Telescopi/confronto.jpeg', 'Schema di telescopi con diametri differenti.')}
             <p>
               Immagina il diametro come un secchio: più grande è l’apertura, più luce riesce a raccogliere, fondamentale per galassie e nebulose. Il diametro fissa anche il massimo ingrandimento teorico, pari circa a <strong>2 &times; diametro in mm</strong> (un 150 mm arriva teoricamente a 300&times;), ma nella pratica il <em>seeing</em> atmosferico fa sì che ingrandimenti medi o bassi restituiscano spesso immagini più nitide, stabili e luminose.
             </p>
@@ -1644,7 +1735,7 @@
               Ingrandimento = Focale Telescopio &divide; Focale Oculare<br/>
               <span class="text-gallery-sand">Esempio: 1000 mm &divide; oculare da 5 mm = 200&times;</span>
             </div>
-            ${buildFigurePlate('p1-focal-scheme', 'Schema 03', 'telescope-optical-path.png', 'Schema di funzionamento e percorso ottico di un telescopio.')}
+            ${buildFigurePlate('p1-focal-scheme', 'Schema 03', 'Telescopi/schema.png', 'Schema di funzionamento e percorso ottico di un telescopio.')}
 
             <h2 id="p1-ratio">Il Rapporto Focale</h2>
             <p>
@@ -1655,7 +1746,7 @@
               <li><strong>Rapporti alti (f/10, f/12, f/14) — Ottiche “lente”:</strong> richiedono pose più lunghe nel deep-sky, ma offrono alta risoluzione su Luna e pianeti.</li>
               <li><strong>Astrografi (f/&lt;3):</strong> progettati esclusivamente per la fotografia astronomica, non adatti al visuale tradizionale.</li>
             </ul>
-            ${buildFigurePlate('p1-spock', 'Illustrazione 04 · Star Trek LEGO', 'lego-spock-fast-telescope.png', 'Il signor Spock mentre è alle prese con la sua prima sessione di astrofotografia (ha usato un telescopio veloce).')}
+            ${buildFigurePlate('p1-spock', 'Illustrazione 04 · Star Trek LEGO', 'Telescopi/spock.png', 'Il signor Spock mentre è alle prese con la sua prima sessione di astrofotografia (ha usato un telescopio veloce).')}
             <p>
               Nel visuale il rapporto focale non cambia la luminosità percepita a parità di ingrandimento. Nella <strong>Parte II</strong> confrontiamo tutti i principali schemi ottici con i loro pro e contro.
             </p>
@@ -1696,11 +1787,11 @@
             <p>
               Refractors use glass lenses as their primary optical elements—direct heirs to Galileo’s telescope. The most affordable type is the <strong>Fraunhofer Achromatic doublet</strong>, which suffers from <em>chromatic aberration</em>: blue and red wavelengths focus at slightly different points, creating colored fringes around bright objects like planets.
             </p>
-            ${buildFigurePlate('p2-ach-apo', 'Diagram 01', 'refractor-ach-vs-apo.jpg', 'Optical schemes of an Achromatic (top) and Apochromatic (bottom) refractor.')}
+            ${buildFigurePlate('p2-ach-apo', 'Diagram 01', 'Telescopi/schema2.jpg', 'Optical schemes of an Achromatic (top) and Apochromatic (bottom) refractor.')}
             <p>
               <strong>Apochromatic (APO) refractors</strong>—doublets, triplets, or quintuplets using ED glass—virtually eliminate color fringing. They are versatile across visual and photographic work, though cost rises steeply past 150–200 mm aperture.
             </p>
-            ${buildFigurePlate('p2-apo', 'Equipment Plate 02', 'apo-refractor.png', 'An Apochromatic (APO) refractor optical tube.')}
+            ${buildFigurePlate('p2-apo', 'Equipment Plate 02', 'Telescopi/rifrattore.png', 'An Apochromatic (APO) refractor optical tube.')}
 
             <h2 id="p2-reflectors">Reflectors</h2>
             <p>
@@ -1721,16 +1812,16 @@
             <p>
               More advanced reflectors such as <strong>Cassegrain</strong> (parabolic mirrors) and <strong>Ritchey-Chrétien (RC)</strong> (hyperbolic mirrors correcting spherical aberration) use a perforated primary mirror and are primarily tailored for advanced deep-sky astrophotography.
             </p>
-            ${buildFigurePlate('p2-rc', 'Equipment Plate 03', 'ritchey-chretien.png', 'A Ritchey-Chrétien (RC) optical tube.')}
+            ${buildFigurePlate('p2-rc', 'Equipment Plate 03', 'Telescopi/mak.png', 'A Ritchey-Chrétien (RC) optical tube.')}
 
             <h2 id="p2-catadioptric">Catadioptrics</h2>
             <p>
               Catadioptric designs combine mirrors and corrective lenses—most notably <strong>Schmidt-Cassegrain (SC)</strong> and <strong>Maksutov-Cassegrain (Mak)</strong> telescopes. Sealed, compact, and holding collimation well, they excel at visual and planetary work, though their long cooldown times (up to 2 hours) and slow native focal ratios (f/10 for SCs, f/12 for Maks) mean deep-sky photography benefits strongly from focal reducers/flatteners and accurate autoguiding.
             </p>
-            ${buildFigurePlate('p2-sc', 'Equipment Plate 04', 'schmidt-cassegrain-11.png', 'An 11-inch Schmidt-Cassegrain optical tube assembly (OTA).')}
+            ${buildFigurePlate('p2-sc', 'Equipment Plate 04', 'Telescopi/sc.png', 'An 11-inch Schmidt-Cassegrain optical tube assembly (OTA).')}
 
             <h2 id="p2-summary">Conclusions &amp; Comparison</h2>
-            ${buildFigurePlate('p2-kirk', 'Illustration 05 · Star Trek LEGO', 'lego-captain-kirk-telescope.png', 'Few people know that Captain Kirk loves discovering new worlds with his amateur telescope when off duty.')}
+            ${buildFigurePlate('p2-kirk', 'Illustration 05 · Star Trek LEGO', 'Telescopi/kirk.png', 'Few people know that Captain Kirk loves discovering new worlds with his amateur telescope when off duty.')}
             <p>
               There is no “absolute best” optical design—only the one aligned with how you observe. Use the reference matrix below before moving on to <strong>Part III: Mounts</strong>.
             </p>
@@ -1822,11 +1913,11 @@
             <p>
               Utilizzano lenti come elementi principali e sono gli eredi diretti del cannocchiale di Galileo. La versione più economica è il <strong>Rifrattore Acromatico di Fraunhofer</strong>, che soffre però di <em>aberrazione cromatica</em> (frange blu e rosse attorno agli oggetti luminosi).
             </p>
-            ${buildFigurePlate('p2-ach-apo', 'Schema 01', 'refractor-ach-vs-apo.jpg', 'Schemi ottici di un telescopio Acromatico (in alto) e di un Apocromatico (in basso).')}
+            ${buildFigurePlate('p2-ach-apo', 'Schema 01', 'Telescopi/schema2.jpg', 'Schemi ottici di un telescopio Acromatico (in alto) e di un Apocromatico (in basso).')}
             <p>
               I <strong>Rifrattori Apocromatici (APO)</strong>, doppietti, tripletti o quintupletti in vetro ED, eliminano quasi del tutto il cromatismo: sono versatili sia in visuale che in astrofotografia, ma il costo cresce rapidamente oltre i 150–200 mm.
             </p>
-            ${buildFigurePlate('p2-apo', 'Tavola 02', 'apo-refractor.png', 'Un telescopio rifrattore Apocromatico (APO).')}
+            ${buildFigurePlate('p2-apo', 'Tavola 02', 'Telescopi/rifrattore.png', 'Un telescopio rifrattore Apocromatico (APO).')}
 
             <h2 id="p2-reflectors">Riflettori</h2>
             <p>
@@ -1846,16 +1937,16 @@
             <p>
               Schemi più avanzati come <strong>Cassegrain</strong> (specchi parabolici) e <strong>Ritchey-Chrétien (RC)</strong> (specchi iperbolici) sfruttano un primario forato e sono pensati soprattutto per l’astrofotografia avanzata.
             </p>
-            ${buildFigurePlate('p2-rc', 'Tavola 03', 'ritchey-chretien.png', 'Un telescopio Ritchey-Chrétien.')}
+            ${buildFigurePlate('p2-rc', 'Tavola 03', 'Telescopi/mak.png', 'Un telescopio Ritchey-Chrétien.')}
 
             <h2 id="p2-catadioptric">Catadiottrici</h2>
             <p>
               Combinano specchi e lenti: i più comuni sono <strong>Schmidt-Cassegrain (SC)</strong> e <strong>Maksutov-Cassegrain (Mak)</strong>. Compatti, chiusi e stabili nella collimazione, brillano su Luna e pianeti, ma hanno lunghi tempi di acclimatazione (fino a 2 ore) e rapporti focali lenti (f/10 e f/12): per il deep-sky giovano molto di riduttori/spianatori e autoguida precisa.
             </p>
-            ${buildFigurePlate('p2-sc', 'Tavola 04', 'schmidt-cassegrain-11.png', 'Uno Schmidt-Cassegrain da 11”.')}
+            ${buildFigurePlate('p2-sc', 'Tavola 04', 'Telescopi/sc.png', 'Uno Schmidt-Cassegrain da 11”.')}
 
             <h2 id="p2-summary">Conclusioni &amp; Tabella Riassuntiva</h2>
-            ${buildFigurePlate('p2-kirk', 'Illustrazione 05 · Star Trek LEGO', 'lego-captain-kirk-telescope.png', 'In pochi sanno che il Capitano Kirk ama scoprire nuovi mondi con il suo telescopio amatoriale quando non è in missione.')}
+            ${buildFigurePlate('p2-kirk', 'Illustrazione 05 · Star Trek LEGO', 'Telescopi/kirk.png', 'In pochi sanno che il Capitano Kirk ama scoprire nuovi mondi con il suo telescopio amatoriale quando non è in missione.')}
             <p>
               Non esiste uno schema “migliore in assoluto”, ma solo quello più adatto al tuo utilizzo. Qui sotto trovi la tabella riassuntiva prima di passare alla <strong>Parte III: Montature</strong>.
             </p>
@@ -1952,23 +2043,23 @@
             <p>
               Because Earth spins around its axis, the celestial vault appears to rotate around the celestial pole. Point a stationary telescope at a target and within a single minute it will already have drifted by roughly a quarter of a degree across the field of view.
             </p>
-            ${buildFigurePlate('p3-scotty', 'Illustration 01 · Star Trek LEGO', 'lego-scotty-mounts.png', 'Mr. Scotty also has to choose which mount is right for him.')}
+            ${buildFigurePlate('p3-scotty', 'Illustration 01 · Star Trek LEGO', 'Telescopi/scotty.png', 'Mr. Scotty also has to choose which mount is right for him.')}
 
             <h2 id="p3-altaz">Altazimuth &amp; Dobsonian Mounts</h2>
             <p>
               <strong>Altazimuth mounts</strong> move along intuitive Cartesian axes—up–down (altitude) and left–right (azimuth)—equipped with micro-movement slow-motion knobs. They excel at visual observation, but suffer from <strong>field rotation</strong> during long photographic exposures.
             </p>
-            ${buildFigurePlate('p3-altaz-img', 'Equipment Plate 02', 'manual-altaz-mount.png', 'A manual altazimuth mount.')}
+            ${buildFigurePlate('p3-altaz-img', 'Equipment Plate 02', 'Telescopi/altaz.png', 'A manual altazimuth mount.')}
             <p>
               The <strong>Dobsonian</strong> is a brilliantly simple, usually wooden altazimuth rocker box supporting large Newtonian reflectors (almost always &gt;150 mm aperture). By keeping mount costs low, it puts the maximum budget directly into light-gathering aperture for visual observing.
             </p>
-            ${buildFigurePlate('p3-dob', 'Equipment Plate 03', 'dobsonian-newton.jpg', 'A Dobsonian mount paired with a Newtonian reflector.')}
+            ${buildFigurePlate('p3-dob', 'Equipment Plate 03', 'Telescopi/dob.jpg', 'A Dobsonian mount paired with a Newtonian reflector.')}
 
             <h2 id="p3-eq">Equatorial Mounts</h2>
             <p>
               <strong>Equatorial mounts</strong> tilt one axis to match your site’s latitude so that the <strong>Right Ascension (RA)</strong> axis points directly at the celestial pole, with the <strong>Declination (DEC)</strong> axis perpendicular to it. Once polar-aligned, tracking the sky requires rotating only the single RA axis—completely eliminating field rotation and making German Equatorial Mounts (GEMs) the gold standard for deep-sky astrophotography.
             </p>
-            ${buildFigurePlate('p3-gem', 'Equipment Plate 04', 'manual-gem-eq3.jpg', 'A manual German Equatorial Mount (GEM).')}
+            ${buildFigurePlate('p3-gem', 'Equipment Plate 04', 'Telescopi/eq_manu.jpg', 'A manual German Equatorial Mount (GEM).')}
 
             <h2 id="p3-goto">GoTo Mounts</h2>
             <p>
@@ -1981,7 +2072,7 @@
               <li><strong>Enter coordinates, date, and time</strong> into the hand controller or imaging computer.</li>
               <li><strong>Run 2- or 3-star alignment</strong> so the mount models residual pointing offset and tracks automatically.</li>
             </ul>
-            ${buildFigurePlate('p3-avx', 'Equipment Plate 05', 'goto-equatorial-avx.jpg', 'A GoTo Equatorial Mount (Celestron Advanced VX).')}
+            ${buildFigurePlate('p3-avx', 'Equipment Plate 05', 'Telescopi/eq_goto.jpg', 'A GoTo Equatorial Mount (Celestron Advanced VX).')}
 
             <h2 id="p3-conclusions">Conclusions: Master Pros &amp; Cons</h2>
             <p>
@@ -2035,23 +2126,23 @@
             <p>
               Ruotando attorno al proprio asse, la Terra fa sì che la volta celeste compia un moto apparente attorno al polo celeste: dopo appena un minuto, l’oggetto puntato si sarà già spostato di circa un quarto di grado nel campo visivo.
             </p>
-            ${buildFigurePlate('p3-scotty', 'Illustrazione 01 · Star Trek LEGO', 'lego-scotty-mounts.png', 'Anche Scotty deve scegliere quale montatura fa al suo caso.')}
+            ${buildFigurePlate('p3-scotty', 'Illustrazione 01 · Star Trek LEGO', 'Telescopi/scotty.png', 'Anche Scotty deve scegliere quale montatura fa al suo caso.')}
 
             <h2 id="p3-altaz">Altazimutali &amp; Dobsoniani</h2>
             <p>
               Le <strong>Altazimutali</strong> si muovono su assi cartesiani intuitivi (altezza e azimut) con manopole micrometriche: ideali per il visuale, ma inadatte alle lunghe pose fotografiche a causa della <strong>rotazione di campo</strong>.
             </p>
-            ${buildFigurePlate('p3-altaz-img', 'Tavola 02', 'manual-altaz-mount.png', 'Una montatura altazimutale manuale.')}
+            ${buildFigurePlate('p3-altaz-img', 'Tavola 02', 'Telescopi/altaz.png', 'Una montatura altazimutale manuale.')}
             <p>
               Il <strong>Dobsoniano</strong> è una variante robusta ed economica (solitamente in legno) pensata quasi sempre per riflettori Newton oltre i 150 mm, concentrando tutto il budget sull’apertura ottica per l’osservazione visuale.
             </p>
-            ${buildFigurePlate('p3-dob', 'Tavola 03', 'dobsonian-newton.jpg', 'Una montatura Dobson con un riflettore Newton.')}
+            ${buildFigurePlate('p3-dob', 'Tavola 03', 'Telescopi/dob.jpg', 'Una montatura Dobson con un riflettore Newton.')}
 
             <h2 id="p3-eq">Equatoriali</h2>
             <p>
               Le montature <strong>Equatoriali</strong> inclinano l’asse di <strong>Ascensione Retta (AR)</strong> secondo la latitudine del sito puntandolo al polo celeste, con l’asse di <strong>Declinazione (DEC)</strong> perpendicolare ad esso. Correttamente stazionate, inseguono il cielo muovendo un solo asse (AR) senza rotazione di campo: sono le montature d’elezione per l’<strong>astrofotografia</strong>.
             </p>
-            ${buildFigurePlate('p3-gem', 'Tavola 04', 'manual-gem-eq3.jpg', 'Una montatura equatoriale alla tedesca (GEM) manuale.')}
+            ${buildFigurePlate('p3-gem', 'Tavola 04', 'Telescopi/eq_manu.jpg', 'Una montatura equatoriale alla tedesca (GEM) manuale.')}
 
             <h2 id="p3-goto">Montature GoTo</h2>
             <p>
@@ -2064,7 +2155,7 @@
               <li><strong>Inserire coordinate, data e ora</strong> nella pulsantiera o nel PC.</li>
               <li><strong>Allineamento a 2 o più stelle</strong> per far apprendere alla montatura l’offset residuo.</li>
             </ul>
-            ${buildFigurePlate('p3-avx', 'Tavola 05', 'goto-equatorial-avx.jpg', 'Una montatura equatoriale con GoTo (Celestron Advanced VX).')}
+            ${buildFigurePlate('p3-avx', 'Tavola 05', 'Telescopi/eq_goto.jpg', 'Una montatura equatoriale con GoTo (Celestron Advanced VX).')}
 
             <h2 id="p3-conclusions">Conclusioni: Pro e Contro</h2>
             <p>
@@ -2399,7 +2490,7 @@
         projectThumbnails[p.id] = p.image;
       });
       const heroImg = document.getElementById('hero-plate-img');
-      if (heroImg) heroImg.src = projectThumbnails['m-51'];
+      if (heroImg) heroImg.src = projectThumbnails['ngc-7380'];
     }
 
     /* =========================================================================
@@ -2723,7 +2814,7 @@
         projectThumbnails[pendingUploadTarget] = url;
         const modalImg = document.getElementById('modal-project-img');
         if (modalImg && currentModalProjectId === pendingUploadTarget) modalImg.src = url;
-        if (pendingUploadTarget === 'm-51') document.getElementById('hero-plate-img').src = url;
+        if (pendingUploadTarget === 'ngc-7380') document.getElementById('hero-plate-img').src = url;
         renderHome();
         renderGallery();
         showToast('Plate Updated', `Previewing "${file.name}" inside this catalog entry and lightbox.`);
