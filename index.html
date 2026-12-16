@@ -1532,7 +1532,44 @@
         imgEl.parentNode.replaceChild(plate, imgEl);
       }
     }
+
+    // GoatCounter SPA Analytics (Privacy-friendly, cookie-free)
+    window.goatcounter = { no_onload: true };
+    const _gcQueue = [];
+    let _gcLastPath = null;
+
+    function flushGoatCounterQueue() {
+      if (!window.goatcounter || typeof window.goatcounter.count !== 'function') return;
+      while (_gcQueue.length) {
+        const item = _gcQueue.shift();
+        try {
+          window.goatcounter.count(item);
+        } catch (e) {}
+      }
+    }
+
+    function trackPageView(path, title) {
+      if (!path || path === _gcLastPath) return;
+      _gcLastPath = path;
+      const payload = { path, title: title || document.title, event: false };
+      if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+        try { window.goatcounter.count(payload); } catch (e) {}
+      } else {
+        _gcQueue.push(payload);
+      }
+    }
+
+    function trackEvent(path, title) {
+      if (!path) return;
+      const payload = { path, title: title || path, event: true };
+      if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+        try { window.goatcounter.count(payload); } catch (e) {}
+      } else {
+        _gcQueue.push(payload);
+      }
+    }
   </script>
+  <script data-goatcounter="https://lupenny01.goatcounter.com/count" async src="https://gc.zgo.at/count.js" onload="flushGoatCounterQueue()"></script>
 </head>
 <body>
   <!-- Reading Progress Hairline -->
@@ -3398,6 +3435,18 @@
       if (progressBar) progressBar.classList.toggle('visible', isReading);
     }
 
+    function sectionAnalyticsTitle(section) {
+      const titles = {
+        home: 'Home',
+        gallery: 'Deep-Sky Gallery',
+        rawhub: 'RAW Data Hub',
+        articles: 'Articles & Guides',
+        software: 'Software & Downloads',
+        about: 'About & Equipment'
+      };
+      return titles[section] || section;
+    }
+
     function navigateTo(section, pushHistory = true) {
       const target = VALID_SECTIONS.includes(section) ? section : 'home';
 
@@ -3418,6 +3467,7 @@
         pushRouteState({ section: target, articleId: null, modalId: null, lightbox: false }, false);
       }
 
+      trackPageView(`/${target}`, sectionAnalyticsTitle(target));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -3446,6 +3496,9 @@
           openProjectModal(state.modalId, false);
         } else {
           closeProjectModal(true);
+          if (!(state.section === 'articles' && state.articleId)) {
+            trackPageView(`/${state.section}`, sectionAnalyticsTitle(state.section));
+          }
         }
       } finally {
         isRestoringHistory = false;
@@ -3708,6 +3761,7 @@
         pushRouteState({ section: 'articles', articleId, modalId: null, lightbox: false }, false);
       }
 
+      trackPageView(`/articles/${articleId}`, `#${a.number} ${a.en.title}`);
       if (!preserveScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -3731,6 +3785,7 @@
       }
       if (pushHistory) {
         pushRouteState({ section: 'articles', articleId: null, modalId: null, lightbox: false }, false);
+        trackPageView('/articles', sectionAnalyticsTitle('articles'));
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
@@ -3823,6 +3878,8 @@
         modalHistoryPushed = true;
         pushRouteState({ section: currentSection, articleId: currentArticleId, modalId: projectId, lightbox: false }, false);
       }
+
+      trackPageView(`/project/${projectId}`, `${p.catalog} · ${p.title}`);
     }
 
     function closeProjectModal(skipHistoryBack = false) {
@@ -4149,6 +4206,7 @@
       clearTimeout(entTimer);
       const mode = entNextWarp;
       entNextWarp = !entNextWarp;
+      trackEvent('lcars/engage', mode ? 'LCARS Engage · Warp' : 'LCARS Engage · Impulse');
       launchEnterprise(mode);
     }
 
@@ -4258,11 +4316,19 @@
     });
 
     window.addEventListener('popstate', (e) => {
-      if (e.state && VALID_SECTIONS.includes(e.state.section)) {
-        applyHistoryState(e.state);
-      } else {
-        const parsed = parseHashRoute(window.location.hash);
-        if (parsed) applyHistoryState(parsed);
+      const state = (e && e.state && VALID_SECTIONS.includes(e.state.section))
+        ? e.state
+        : (parseHashRoute(window.location.hash) || { section: 'home', articleId: null, modalId: null, lightbox: false });
+      applyHistoryState(state);
+    });
+
+    // Track Google Drive RAW folder downloads automatically
+    document.addEventListener('click', (e) => {
+      const link = e.target && e.target.closest ? e.target.closest('a[href*="drive.google.com"]') : null;
+      if (!link) return;
+      const proj = PROJECTS.find((p) => p.driveUrl === link.href);
+      if (proj) {
+        trackEvent(`raw-download/${proj.id}`, `RAW Drive · ${proj.catalog} ${proj.title}`);
       }
     });
 
