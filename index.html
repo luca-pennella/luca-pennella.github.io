@@ -49,8 +49,12 @@
       --bh-ring: #E3B577;
       --bh-glow: rgba(217, 152, 82, 0.30);
       --bh-core: #040507;
-      --galaxy-arm: #94BCE0;
-      --galaxy-core: #F2DEC0;
+      --bh-hot: #FFF4DE;
+      --bh-mid: #F0B468;
+      --bh-outer: #C46F36;
+      --galaxy-arm: #8BBCE6;
+      --galaxy-arm-soft: #5D89B8;
+      --galaxy-core: #F7E7C8;
       --lego-outline: rgba(20, 24, 34, 0.55);
       --lcars-amber: #E5B263;
       --lcars-blue: #7FAFD9;
@@ -102,8 +106,12 @@
       --bh-ring: #9E6822;
       --bh-glow: rgba(168, 114, 46, 0.24);
       --bh-core: #141720;
-      --galaxy-arm: #2B598A;
-      --galaxy-core: #9C6E31;
+      --bh-hot: #FFF2D6;
+      --bh-mid: #C97D2E;
+      --bh-outer: #8F4A1E;
+      --galaxy-arm: #244F7D;
+      --galaxy-arm-soft: #4F78A4;
+      --galaxy-core: #9C6A28;
       --lego-outline: rgba(18, 22, 30, 0.85);
       --lcars-amber: #C98B32;
       --lcars-blue: #2F68A3;
@@ -258,13 +266,45 @@
     }
 
     .cosmic-blackhole {
-      top: 7vh;
-      right: 3vw;
-      width: clamp(210px, 26vw, 370px);
-      height: clamp(210px, 26vw, 370px);
-      opacity: 0.50;
-      filter: drop-shadow(0 0 14px rgba(140, 180, 217, 0.22));
+      top: 7.5vh;
+      right: 2.5vw;
+      width: clamp(220px, 28vw, 410px);
+      height: auto;
+      opacity: 0.62;
+      filter: drop-shadow(0 0 18px rgba(240, 180, 104, 0.22));
       animation: gentleFloatBH 28s ease-in-out infinite alternate;
+    }
+    html.light .cosmic-blackhole {
+      opacity: 0.56;
+      filter: drop-shadow(0 2px 10px rgba(24, 34, 52, 0.16));
+    }
+
+    .cosmic-galaxy {
+      bottom: 6vh;
+      left: 2.5vw;
+      width: clamp(200px, 24vw, 340px);
+      height: auto;
+      opacity: 0.54;
+      filter: drop-shadow(0 0 14px rgba(139, 188, 230, 0.22));
+      animation: gentleFloatGal 34s ease-in-out infinite alternate;
+    }
+    html.light .cosmic-galaxy {
+      opacity: 0.48;
+      filter: drop-shadow(0 2px 8px rgba(24, 34, 52, 0.14));
+    }
+
+    .galaxy-spin {
+      transform-origin: 140px 140px;
+      animation: slowSpin 120s linear infinite;
+    }
+
+    @keyframes gentleFloatBH {
+      0% { transform: translate3d(0, 0, 0) rotate(-6deg); }
+      100% { transform: translate3d(-1.4vw, 1.8vh, 0) rotate(-2deg); }
+    }
+    @keyframes gentleFloatGal {
+      0% { transform: translate3d(0, 0, 0) rotate(-12deg) scale(1); }
+      100% { transform: translate3d(1.8vw, -1.6vh, 0) rotate(-7deg) scale(1.04); }
     }
     html.light .cosmic-blackhole {
       opacity: 0.46;
@@ -1432,7 +1472,7 @@
       .satin-bubble,
       .cosmic-blackhole,
       .cosmic-galaxy,
-      .bh-disk-spin { animation: none !important; }
+      .galaxy-spin { animation: none !important; }
     }
   </style>
 
@@ -1537,176 +1577,135 @@
     <div class="satin-bubble sb-3"></div>
     <div class="satin-bubble sb-4"></div>
 
-    <!-- Relativistic Black Hole (3D Split Accretion Disk, Doppler Asymmetry & Enterprise Vector Precision) -->
-    <svg class="celestial-object cosmic-blackhole" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Interstellar Gargantua-Style Black Hole Icon -->
+    <svg class="celestial-object cosmic-blackhole" viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <radialGradient id="bhAmbientHalo" cx="48%" cy="50%" r="50%">
-          <stop offset="28%" style="stop-color:var(--ship-impulse);stop-opacity:0.30"/>
-          <stop offset="56%" style="stop-color:var(--ship-nacelle);stop-opacity:0.12"/>
-          <stop offset="100%" style="stop-color:var(--ship-nacelle);stop-opacity:0"/>
+        <radialGradient id="gargGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="22%" style="stop-color:var(--bh-mid);stop-opacity:0.42"/>
+          <stop offset="56%" style="stop-color:var(--bh-outer);stop-opacity:0.16"/>
+          <stop offset="100%" style="stop-color:var(--bh-outer);stop-opacity:0"/>
         </radialGradient>
-        <!-- Relativistic Doppler Beaming: brighter warm gold on approaching left, cooler sapphire on receding right -->
-        <linearGradient id="bhDopplerOuter" x1="22" y1="180" x2="338" y2="180" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" style="stop-color:var(--ship-impulse);stop-opacity:0.06"/>
-          <stop offset="18%" style="stop-color:var(--ship-impulse);stop-opacity:0.95"/>
-          <stop offset="38%" style="stop-color:var(--ship-hull-1);stop-opacity:0.92"/>
-          <stop offset="68%" style="stop-color:var(--ship-nacelle);stop-opacity:0.65"/>
-          <stop offset="90%" style="stop-color:var(--ship-hull-2);stop-opacity:0.35"/>
-          <stop offset="100%" style="stop-color:var(--ship-nacelle);stop-opacity:0.04"/>
+        <linearGradient id="gargArchGrad" x1="60" y1="54" x2="360" y2="140" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" style="stop-color:var(--bh-outer);stop-opacity:0.08"/>
+          <stop offset="22%" style="stop-color:var(--bh-mid);stop-opacity:0.92"/>
+          <stop offset="48%" style="stop-color:var(--bh-hot);stop-opacity:0.98"/>
+          <stop offset="76%" style="stop-color:var(--bh-mid);stop-opacity:0.86"/>
+          <stop offset="100%" style="stop-color:var(--bh-outer);stop-opacity:0.08"/>
         </linearGradient>
-        <linearGradient id="bhDopplerInner" x1="68" y1="180" x2="292" y2="180" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" style="stop-color:var(--ship-hull-1);stop-opacity:0.98"/>
-          <stop offset="32%" style="stop-color:var(--ship-impulse);stop-opacity:0.96"/>
-          <stop offset="70%" style="stop-color:var(--ship-nacelle);stop-opacity:0.78"/>
-          <stop offset="100%" style="stop-color:var(--ship-hull-2);stop-opacity:0.42"/>
+        <linearGradient id="gargLowerArch" x1="115" y1="134" x2="305" y2="196" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" style="stop-color:var(--bh-outer);stop-opacity:0.12"/>
+          <stop offset="30%" style="stop-color:var(--bh-mid);stop-opacity:0.84"/>
+          <stop offset="55%" style="stop-color:var(--bh-hot);stop-opacity:0.88"/>
+          <stop offset="85%" style="stop-color:var(--bh-mid);stop-opacity:0.65"/>
+          <stop offset="100%" style="stop-color:var(--bh-outer);stop-opacity:0.08"/>
         </linearGradient>
-        <linearGradient id="bhLensUpper" x1="94" y1="178" x2="266" y2="178" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" style="stop-color:var(--ship-impulse);stop-opacity:0.95"/>
-          <stop offset="42%" style="stop-color:var(--ship-hull-1);stop-opacity:0.88"/>
-          <stop offset="82%" style="stop-color:var(--ship-nacelle);stop-opacity:0.55"/>
-          <stop offset="100%" style="stop-color:var(--ship-hull-2);stop-opacity:0.22"/>
+        <linearGradient id="gargFrontDisk" x1="12" y1="138" x2="408" y2="138" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" style="stop-color:var(--bh-outer);stop-opacity:0"/>
+          <stop offset="14%" style="stop-color:var(--bh-outer);stop-opacity:0.85"/>
+          <stop offset="34%" style="stop-color:var(--bh-mid);stop-opacity:0.98"/>
+          <stop offset="50%" style="stop-color:var(--bh-hot);stop-opacity:1"/>
+          <stop offset="68%" style="stop-color:var(--bh-mid);stop-opacity:0.94"/>
+          <stop offset="86%" style="stop-color:var(--bh-outer);stop-opacity:0.78"/>
+          <stop offset="100%" style="stop-color:var(--bh-outer);stop-opacity:0"/>
         </linearGradient>
-        <linearGradient id="bhPhotonEdge" x1="126" y1="150" x2="234" y2="210" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" style="stop-color:var(--ship-hull-1);stop-opacity:1"/>
-          <stop offset="35%" style="stop-color:var(--ship-impulse);stop-opacity:0.95"/>
-          <stop offset="75%" style="stop-color:var(--ship-nacelle);stop-opacity:0.78"/>
-          <stop offset="100%" style="stop-color:var(--ship-hull-2);stop-opacity:0.55"/>
+        <linearGradient id="gargFrontCore" x1="48" y1="141" x2="372" y2="141" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" style="stop-color:var(--bh-hot);stop-opacity:0"/>
+          <stop offset="22%" style="stop-color:var(--bh-hot);stop-opacity:0.92"/>
+          <stop offset="50%" style="stop-color:#FFFFFF;stop-opacity:0.98"/>
+          <stop offset="78%" style="stop-color:var(--bh-hot);stop-opacity:0.88"/>
+          <stop offset="100%" style="stop-color:var(--bh-hot);stop-opacity:0"/>
         </linearGradient>
-        <linearGradient id="bhJetTop" x1="180" y1="130" x2="180" y2="28" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" style="stop-color:var(--ship-nacelle);stop-opacity:0.42"/>
-          <stop offset="100%" style="stop-color:var(--ship-nacelle);stop-opacity:0"/>
-        </linearGradient>
-        <linearGradient id="bhJetBot" x1="180" y1="230" x2="180" y2="332" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" style="stop-color:var(--ship-nacelle);stop-opacity:0.36"/>
-          <stop offset="100%" style="stop-color:var(--ship-nacelle);stop-opacity:0"/>
+        <linearGradient id="gargPhotonRing" x1="164" y1="84" x2="256" y2="176" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" style="stop-color:var(--bh-hot);stop-opacity:1"/>
+          <stop offset="50%" style="stop-color:var(--bh-mid);stop-opacity:0.95"/>
+          <stop offset="100%" style="stop-color:var(--bh-outer);stop-opacity:0.8"/>
         </linearGradient>
       </defs>
 
-      <!-- Subtle Relativistic Ambient Glow -->
-      <circle cx="180" cy="180" r="142" fill="url(#bhAmbientHalo)"/>
+      <!-- Warm Relativistic Halo -->
+      <ellipse cx="210" cy="130" rx="194" ry="96" fill="url(#gargGlow)"/>
 
-      <!-- Subtle Polar Relativistic Jet Axes (tilted -11 deg to match disk) -->
-      <g transform="rotate(-11 180 180)">
-        <line x1="180" y1="126" x2="180" y2="32" stroke="url(#bhJetTop)" stroke-width="1.3" stroke-dasharray="10 6 4 6"/>
-        <line x1="180" y1="234" x2="180" y2="328" stroke="url(#bhJetBot)" stroke-width="1.3" stroke-dasharray="10 6 4 6"/>
+      <!-- Tilted Gargantua Assembly -->
+      <g transform="rotate(-7 210 130)">
+        <!-- Upper Gravitationally Lensed Dome (Back of Accretion Disk Bent Over the Top) -->
+        <path d="M36 130 C104 126, 140 116, 150 92 C161 63, 183 48, 210 48 C237 48, 259 63, 270 92 C280 116, 316 126, 384 130 L344 132 C296 128, 266 120, 257 104 C248 87, 232 76, 210 76 C188 76, 172 87, 163 104 C154 120, 124 128, 76 132 Z"
+              fill="url(#gargArchGrad)"/>
+        <!-- Bright Inner Upper Photon Arch -->
+        <path d="M150 124 C156 84, 180 62, 210 62 C240 62, 264 84, 270 124 C258 96, 238 80, 210 80 C182 80, 162 96, 150 124 Z"
+              fill="var(--bh-hot)" opacity="0.82"/>
+
+        <!-- Lower Gravitationally Lensed Under-Arch (Beneath the Event Horizon) -->
+        <path d="M116 134 C144 142, 157 156, 166 173 C176 190, 192 199, 210 199 C228 199, 244 190, 254 173 C263 156, 276 142, 304 134 L276 134 C260 142, 253 153, 246 165 C238 178, 226 184, 210 184 C194 184, 182 178, 174 165 C167 153, 160 142, 144 134 Z"
+              fill="url(#gargLowerArch)"/>
+
+        <!-- Pure Pitch-Black Event Horizon Sphere with Crisp Photon Ring -->
+        <circle cx="210" cy="130" r="46" fill="var(--bh-core)" stroke="url(#gargPhotonRing)" stroke-width="2.4"/>
+
+        <!-- Foreground Horizontal Accretion Disk Slicing Cleanly Across the Event Horizon -->
+        <path d="M12 130 C84 155, 336 155, 408 130 C336 135, 84 135, 12 130 Z"
+              fill="url(#gargFrontDisk)"/>
+        <!-- Blazing Inner Plasma Core Ribbon -->
+        <path d="M44 132 C108 147, 312 147, 376 132 C312 138, 108 138, 44 132 Z"
+              fill="url(#gargFrontCore)"/>
+        <!-- Fine Outer Amber Filament -->
+        <path d="M62 138 C128 153, 292 153, 358 138"
+              stroke="var(--bh-outer)" stroke-width="1.4" stroke-linecap="round" opacity="0.72"/>
       </g>
-
-      <!-- Gravitationally Lensed Far-Side Disk (Upper & Lower Einstein Halo Arcs) -->
-      <g transform="rotate(-11 180 180)">
-        <path d="M96 180 A84 78 0 0 1 264 180" stroke="url(#bhLensUpper)" stroke-width="6.5" stroke-linecap="round"/>
-        <path d="M104 180 A76 70 0 0 1 256 180" stroke="var(--ship-hull-1)" stroke-width="1.3" opacity="0.68"/>
-        <path d="M112 180 A68 62 0 0 1 248 180" stroke="var(--ship-stroke)" stroke-width="0.9"/>
-        <!-- Secondary Lower Lensed Arc -->
-        <path d="M110 184 A70 58 0 0 0 250 184" stroke="url(#bhLensUpper)" stroke-width="3.2" stroke-linecap="round" opacity="0.62"/>
-        <path d="M119 184 A61 49 0 0 0 241 184" stroke="var(--ship-nacelle)" stroke-width="1" opacity="0.48"/>
-
-        <!-- Rear Half of Equatorial Accretion Disk (passes BEHIND Event Horizon) -->
-        <path d="M28 180 A152 24 0 0 1 332 180" stroke="url(#bhDopplerOuter)" stroke-width="7.5" stroke-linecap="round" opacity="0.65"/>
-        <path d="M54 180 A126 18 0 0 1 306 180" stroke="url(#bhDopplerInner)" stroke-width="3.2" stroke-linecap="round" opacity="0.72"/>
-        <path d="M78 180 A102 12.5 0 0 1 282 180" stroke="var(--ship-hull-1)" stroke-width="1.2" opacity="0.55"/>
-      </g>
-
-      <!-- Slowly Rotating Astrometric ISCO / Photon Sphere Technical Ring -->
-      <g class="bh-disk-spin">
-        <circle cx="180" cy="180" r="59" stroke="var(--ship-nacelle)" stroke-width="1" stroke-dasharray="24 10 6 10" opacity="0.55"/>
-      </g>
-
-      <!-- Event Horizon Shadow Sphere (Crisp Sharp Core with Lensed Photon Ring) -->
-      <circle cx="180" cy="180" r="47" fill="var(--bh-core)" stroke="url(#bhPhotonEdge)" stroke-width="2.6"/>
-      <circle cx="180" cy="180" r="43" fill="var(--bh-core)" stroke="var(--ship-stroke)" stroke-width="0.8" stroke-dasharray="3 6" opacity="0.45"/>
-
-      <!-- Foreground Half of Equatorial Accretion Disk (sweeps IN FRONT of Event Horizon for true 3D depth) -->
-      <g transform="rotate(-11 180 180)">
-        <path d="M26 180 A154 25 0 0 0 334 180" stroke="url(#bhDopplerOuter)" stroke-width="9" stroke-linecap="round"/>
-        <path d="M26 180 A154 25 0 0 0 334 180" stroke="var(--ship-stroke)" stroke-width="0.9"/>
-        <path d="M50 180 A130 19 0 0 0 310 180" stroke="url(#bhDopplerInner)" stroke-width="3.8" stroke-linecap="round"/>
-        <path d="M76 180 A104 13 0 0 0 284 180" stroke="var(--ship-hull-1)" stroke-width="1.8" stroke-linecap="round" opacity="0.92"/>
-        <path d="M104 180 A76 8.2 0 0 0 256 180" stroke="var(--ship-impulse)" stroke-width="1.4" stroke-linecap="round" opacity="0.95"/>
-        <!-- Doppler Approaching-Side Bright Flare Knot -->
-        <ellipse cx="118" cy="189" rx="18" ry="2.4" fill="var(--ship-hull-1)" opacity="0.88"/>
-      </g>
-
-      <!-- Precision Starlight Glints -->
-      <path d="M276 128 L277.6 132.4 L282 134 L277.6 135.6 L276 140 L274.4 135.6 L270 134 L274.4 132.4 Z" fill="var(--ship-hull-1)"/>
-      <circle cx="88" cy="218" r="1.8" fill="var(--ship-impulse)"/>
-      <circle cx="294" cy="210" r="1.5" fill="var(--ship-nacelle)"/>
     </svg>
 
-    <!-- Grand-Design Spiral Galaxy (Multi-Arm Logarithmic Geometry, Dust Lanes & Companion NGC 5195 Nod) -->
-    <svg class="celestial-object cosmic-galaxy" viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Clean Stylized Spiral Galaxy Icon -->
+    <svg class="celestial-object cosmic-galaxy" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <radialGradient id="galDiskMist" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" style="stop-color:var(--ship-impulse);stop-opacity:0.55"/>
-          <stop offset="32%" style="stop-color:var(--ship-hull-1);stop-opacity:0.26"/>
-          <stop offset="68%" style="stop-color:var(--ship-nacelle);stop-opacity:0.12"/>
-          <stop offset="100%" style="stop-color:var(--ship-nacelle);stop-opacity:0"/>
+        <radialGradient id="styGalGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" style="stop-color:var(--galaxy-core);stop-opacity:0.82"/>
+          <stop offset="34%" style="stop-color:var(--galaxy-arm);stop-opacity:0.28"/>
+          <stop offset="100%" style="stop-color:var(--galaxy-arm);stop-opacity:0"/>
         </radialGradient>
-        <linearGradient id="galArmPrimaryA" x1="175" y1="115" x2="366" y2="112" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" style="stop-color:var(--ship-hull-1);stop-opacity:0.88"/>
-          <stop offset="45%" style="stop-color:var(--ship-nacelle);stop-opacity:0.72"/>
-          <stop offset="85%" style="stop-color:var(--ship-hull-2);stop-opacity:0.34"/>
-          <stop offset="100%" style="stop-color:var(--ship-nacelle);stop-opacity:0.06"/>
+        <linearGradient id="styArmGrad" x1="136" y1="128" x2="42" y2="196" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" style="stop-color:var(--galaxy-core);stop-opacity:0.96"/>
+          <stop offset="38%" style="stop-color:var(--galaxy-arm);stop-opacity:0.90"/>
+          <stop offset="80%" style="stop-color:var(--galaxy-arm-soft);stop-opacity:0.55"/>
+          <stop offset="100%" style="stop-color:var(--galaxy-arm-soft);stop-opacity:0.06"/>
         </linearGradient>
-        <linearGradient id="galArmPrimaryB" x1="225" y1="125" x2="34" y2="128" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" style="stop-color:var(--ship-hull-1);stop-opacity:0.88"/>
-          <stop offset="45%" style="stop-color:var(--ship-nacelle);stop-opacity:0.72"/>
-          <stop offset="85%" style="stop-color:var(--ship-hull-2);stop-opacity:0.34"/>
-          <stop offset="100%" style="stop-color:var(--ship-nacelle);stop-opacity:0.06"/>
-        </linearGradient>
-        <radialGradient id="galCoreBloom" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" style="stop-color:var(--ship-hull-1);stop-opacity:0.98"/>
-          <stop offset="45%" style="stop-color:var(--ship-impulse);stop-opacity:0.78"/>
-          <stop offset="100%" style="stop-color:var(--ship-impulse);stop-opacity:0"/>
-        </radialGradient>
       </defs>
 
-      <g transform="rotate(-11 200 120)">
-        <!-- Outer Astrometric Galactic Plane Guide -->
-        <ellipse cx="200" cy="120" rx="176" ry="66" stroke="var(--ship-stroke)" stroke-width="0.85" stroke-dasharray="10 7" opacity="0.48"/>
-        <!-- Subtle Elliptical Galactic Halo -->
-        <ellipse cx="200" cy="120" rx="158" ry="56" fill="url(#galDiskMist)"/>
+      <!-- Tilted Isometric Galactic Plane for Classic Stylized Silhouette -->
+      <g transform="translate(140 140) scale(1, 0.64) translate(-140 -140)">
+        <circle cx="140" cy="140" r="118" fill="url(#styGalGlow)"/>
 
-        <!-- Primary Sweeping Logarithmic Spiral Arm A (Upper-Right -> Bottom-Left wrap) -->
-        <path d="M200 112 C242 74, 318 68, 366 106 C338 148, 266 176, 174 170 C138 167, 108 158, 86 146 C126 154, 174 156, 224 148 C286 138, 326 122, 336 106 C312 86, 250 86, 204 118 Z"
-              fill="url(#galArmPrimaryA)" stroke="var(--ship-stroke)" stroke-width="0.9"/>
+        <g class="galaxy-spin">
+          <!-- Primary Stylized Spiral Arm A (Logarithmic Tapered Ribbon) -->
+          <path d="M132 126 C168 98, 224 112, 234 152 C244 194, 204 234, 144 236 C96 238, 56 214, 34 176 C62 202, 100 216, 142 214 C190 212, 218 182, 210 152 C202 126, 166 118, 140 136 Z"
+                fill="url(#styArmGrad)"/>
+          <!-- Secondary Inner Arm A -->
+          <path d="M144 132 C176 124, 198 144, 192 172 C186 196, 160 208, 128 206 C152 200, 174 188, 178 168 C182 148, 166 138, 144 140 Z"
+                fill="var(--galaxy-arm)" opacity="0.62"/>
 
-        <!-- Primary Sweeping Logarithmic Spiral Arm B (Lower-Left -> Top-Right wrap) -->
-        <path d="M200 128 C158 166, 82 172, 34 134 C62 92, 134 64, 226 70 C262 73, 292 82, 314 94 C274 86, 226 84, 176 92 C114 102, 74 118, 64 134 C88 154, 150 154, 196 122 Z"
-              fill="url(#galArmPrimaryB)" stroke="var(--ship-stroke)" stroke-width="0.9"/>
+          <!-- Primary Stylized Spiral Arm B (Exact 180-Degree Symmetry) -->
+          <g transform="rotate(180 140 140)">
+            <path d="M132 126 C168 98, 224 112, 234 152 C244 194, 204 234, 144 236 C96 238, 56 214, 34 176 C62 202, 100 216, 142 214 C190 212, 218 182, 210 152 C202 126, 166 118, 140 136 Z"
+                  fill="url(#styArmGrad)"/>
+            <path d="M144 132 C176 124, 198 144, 192 172 C186 196, 160 208, 128 206 C152 200, 174 188, 178 168 C182 148, 166 138, 144 140 Z"
+                  fill="var(--galaxy-arm)" opacity="0.62"/>
+          </g>
 
-        <!-- Crisp Luminous Star-Forming Ridges along Spiral Arms -->
-        <path d="M202 114 C244 82, 308 82, 346 106 C322 134, 264 156, 186 158"
-              stroke="var(--ship-nacelle)" stroke-width="1.6" stroke-linecap="round" opacity="0.86"/>
-        <path d="M198 126 C156 158, 92 158, 54 134 C78 106, 136 84, 214 82"
-              stroke="var(--ship-nacelle)" stroke-width="1.6" stroke-linecap="round" opacity="0.86"/>
+          <!-- Bright Stylized Galactic Core -->
+          <circle cx="140" cy="140" r="22" fill="var(--galaxy-core)" opacity="0.35"/>
+          <circle cx="140" cy="140" r="12" fill="var(--galaxy-core)"/>
+          <circle cx="140" cy="140" r="5.5" fill="#FFFFFF" opacity="0.9"/>
 
-        <!-- Secondary Delicate Spiral Spurs & Inner Dust-Lane Contrast Lines -->
-        <path d="M214 114 C252 94, 294 98, 314 116" stroke="var(--ship-hull-1)" stroke-width="1.15" stroke-linecap="round" opacity="0.72"/>
-        <path d="M186 126 C148 146, 106 142, 86 124" stroke="var(--ship-hull-1)" stroke-width="1.15" stroke-linecap="round" opacity="0.72"/>
-        <path d="M208 118 C242 104, 276 112, 286 128" stroke="var(--ship-impulse)" stroke-width="1" stroke-dasharray="12 6" stroke-linecap="round" opacity="0.68"/>
-        <path d="M192 122 C158 136, 124 128, 114 112" stroke="var(--ship-impulse)" stroke-width="1" stroke-dasharray="12 6" stroke-linecap="round" opacity="0.68"/>
-
-        <!-- Central Barred Galactic Bulge -->
-        <ellipse cx="200" cy="120" rx="54" ry="22" fill="url(#galCoreBloom)"/>
-        <path d="M170 124 C186 113, 214 113, 230 116 C214 127, 186 127, 170 124 Z" fill="var(--ship-hull-1)" stroke="var(--ship-stroke)" stroke-width="0.9"/>
-        <ellipse cx="200" cy="120" rx="18" ry="8.5" fill="var(--ship-hull-1)" stroke="var(--ship-stroke)" stroke-width="1"/>
-        <ellipse cx="200" cy="120" rx="8.5" ry="4" fill="var(--ship-impulse)"/>
-
-        <!-- Dwarf Companion Galaxy (Subtle M 51 / NGC 5195 Tidal Bridge Nod) -->
-        <path d="M342 108 C356 100, 366 90, 372 80" stroke="var(--ship-nacelle)" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.58"/>
-        <ellipse cx="372" cy="76" rx="13" ry="6.5" fill="url(#galCoreBloom)" opacity="0.8"/>
-        <ellipse cx="372" cy="76" rx="5.5" ry="2.8" fill="var(--ship-hull-1)" stroke="var(--ship-stroke)" stroke-width="0.8"/>
-
-        <!-- Embedded HII Star-Forming Knots & Foreground Star Glints -->
-        <circle cx="278" cy="92" r="2.2" fill="var(--ship-impulse)"/>
-        <circle cx="122" cy="148" r="2.2" fill="var(--ship-impulse)"/>
-        <circle cx="316" cy="122" r="1.9" fill="var(--ship-nacelle)"/>
-        <circle cx="84" cy="118" r="1.9" fill="var(--ship-nacelle)"/>
-        <circle cx="244" cy="150" r="1.6" fill="var(--ship-hull-1)"/>
-        <circle cx="156" cy="90" r="1.6" fill="var(--ship-hull-1)"/>
-        <path d="M140 94 L141.4 98.2 L145.6 99.6 L141.4 101 L140 105.2 L138.6 101 L134.4 99.6 L138.6 98.2 Z" fill="var(--ship-hull-1)"/>
-        <path d="M266 138 L267.4 142.2 L271.6 143.6 L267.4 145 L266 149.2 L264.6 145 L260.4 143.6 L264.6 142.2 Z" fill="var(--ship-nacelle)"/>
+          <!-- Crisp Minimalist Star Sparkles along the Spiral -->
+          <circle cx="222" cy="166" r="2.8" fill="var(--galaxy-core)"/>
+          <circle cx="58" cy="114" r="2.8" fill="var(--galaxy-core)"/>
+          <circle cx="182" cy="218" r="2.2" fill="var(--galaxy-arm)"/>
+          <circle cx="98" cy="62" r="2.2" fill="var(--galaxy-arm)"/>
+        </g>
       </g>
+
+      <!-- Sharp 4-Point Foreground Star Glints (un-squashed) -->
+      <path d="M140 125 L142.2 137.8 L155 140 L142.2 142.2 L140 155 L137.8 142.2 L125 140 L137.8 137.8 Z" fill="var(--galaxy-core)" opacity="0.88"/>
+      <path d="M214 104 L215.2 108.8 L220 110 L215.2 111.2 L214 116 L212.8 111.2 L208 110 L212.8 108.8 Z" fill="var(--galaxy-arm)" opacity="0.85"/>
+      <path d="M68 172 L69.2 176.8 L74 178 L69.2 179.2 L68 184 L66.8 179.2 L62 178 L66.8 176.8 Z" fill="var(--galaxy-core)" opacity="0.85"/>
     </svg>
 
     <canvas id="starfield-canvas"></canvas>
