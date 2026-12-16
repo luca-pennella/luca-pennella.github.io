@@ -53,8 +53,8 @@
       --g-border: 36 36 41;       /* #242429 */
       --g-ivory: 234 234 234;     /* #EAEAEA */
       --g-alabaster: 212 212 216; /* #D4D4D8 */
-      --g-stone: 148 148 155;     /* #94949B */
-      --g-muted: 100 100 107;     /* #64646B */
+      --g-stone: 154 154 163;     /* #9A9AA3 */
+      --g-muted: 106 106 114;     /* #6A6A72 */
       --g-sand: 200 169 126;      /* #C8A97E */
       --g-scroll-hover: #3A3A42;
     }
@@ -62,13 +62,13 @@
     html.light {
       color-scheme: light;
       --g-bg: 246 245 240;        /* #F6F5F0 Warm Editorial Paper */
-      --g-surface: 238 236 229;   /* #EEECE5 Gallery Mat */
+      --g-surface: 239 236 229;   /* #EFECE5 Gallery Mat */
       --g-elevated: 255 255 255;  /* #FFFFFF Crisp Sheet */
-      --g-border: 216 212 203;    /* #D8D4CB Hairline Rule */
+      --g-border: 220 216 206;    /* #DCD8CE Hairline Rule */
       --g-ivory: 22 22 24;        /* #161618 Deep Ink */
       --g-alabaster: 52 52 58;    /* #34343A Reading Ink */
-      --g-stone: 94 94 102;       /* #5E5E66 Secondary Ink */
-      --g-muted: 132 132 140;     /* #84848C Archival Label */
+      --g-stone: 94 93 88;        /* #5E5D58 Secondary Warm Gray */
+      --g-muted: 132 130 124;     /* #84827C Archival Label */
       --g-sand: 150 112 58;       /* #96703A Calibrated Bronze */
       --g-scroll-hover: #B8B3A8;
     }
@@ -89,7 +89,6 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Typography utilities */
     .font-editorial {
       font-family: 'Cormorant Garamond', Georgia, serif;
     }
@@ -144,15 +143,16 @@
 
     /* Editorial Prose */
     .editorial-prose p {
+      font-family: 'Cormorant Garamond', Georgia, serif;
       color: rgb(var(--g-alabaster));
-      line-height: 1.85;
-      font-size: 1.03rem;
-      margin-bottom: 1.5rem;
-      font-weight: 300;
+      line-height: 1.75;
+      font-size: 1.24rem;
+      margin-bottom: 1.45rem;
+      font-weight: 400;
     }
     .editorial-prose h2 {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.95rem;
+      font-size: 2rem;
       font-weight: 400;
       color: rgb(var(--g-ivory));
       margin-top: 3rem;
@@ -162,7 +162,7 @@
     }
     .editorial-prose h3 {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       font-weight: 500;
       color: rgb(var(--g-ivory));
       margin-top: 2.1rem;
@@ -172,7 +172,7 @@
     }
     .editorial-prose strong {
       color: rgb(var(--g-ivory));
-      font-weight: 500;
+      font-weight: 600;
     }
     .editorial-prose a {
       color: rgb(var(--g-sand));
@@ -188,13 +188,14 @@
       margin-bottom: 1.6rem;
     }
     .editorial-prose ul li {
+      font-family: 'Cormorant Garamond', Georgia, serif;
       position: relative;
-      padding-left: 1.25rem;
+      padding-left: 1.35rem;
       color: rgb(var(--g-alabaster));
-      line-height: 1.8;
+      line-height: 1.7;
       margin-bottom: 0.55rem;
-      font-size: 0.98rem;
-      font-weight: 300;
+      font-size: 1.18rem;
+      font-weight: 400;
     }
     .editorial-prose ul li::before {
       content: '—';
@@ -202,6 +203,7 @@
       left: 0;
       color: rgb(var(--g-sand));
       font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.9rem;
     }
     .editorial-prose table {
       width: 100%;
@@ -284,7 +286,7 @@
           </button>
         </nav>
 
-        <!-- Mobile Controls (Theme Toggle + Menu Button) -->
+        <!-- Mobile Controls -->
         <div class="flex md:hidden items-center gap-2">
           <button onclick="toggleTheme()" class="theme-toggle-btn p-2 rule-all text-gallery-stone hover:text-gallery-sand focus:outline-none" aria-label="Toggle Light and Dark Mode">
             <svg class="theme-icon-sun w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
@@ -354,64 +356,59 @@
             </div>
           </div>
 
-          <!-- Right Framed Exhibition Plate -->
+          <!-- Right Framed Exhibition Plate: Wizard Nebula NGC 7380 -->
           <div class="lg:col-span-5">
             <div class="bg-gallery-surface rule-all p-4 sm:p-6">
-              <div onclick="openProjectModal('ngc-7380')" class="bg-[#0B0B0D] rule-all overflow-hidden aspect-[4/3] relative cursor-pointer group">
-                <img id="hero-plate-img" src="images/Anteprime/Mago.jpg" onerror="handlePlateError(this, 'ngc-7380')" alt="Featured Deep-Sky Plate — NGC 7380 Wizard Nebula" class="w-full h-full object-cover plate-img group-hover:scale-[1.022]" />
+              <div onclick="openProjectModal('ngc7380')" class="bg-[#0A0A0C] rule-all overflow-hidden aspect-[4/3] relative cursor-pointer group">
+                <img id="hero-plate-img" src="images/Anteprime/Mago.jpg" alt="Wizard Nebula — NGC 7380" onerror="handleProjectImgError(this, 'ngc7380')" class="w-full h-full object-cover plate-img group-hover:scale-[1.022]" />
               </div>
               <div class="mt-4 pt-3 rule-t flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <div class="mono-label text-gallery-muted">Plate 01 &middot; NGC 7380 &middot; Emission Nebula</div>
-                  <div class="font-editorial text-base text-gallery-ivory mt-0.5">Wizard Nebula &mdash; 23h 20m SHO</div>
+                  <div class="font-editorial text-lg text-gallery-ivory mt-0.5">Wizard Nebula</div>
                 </div>
-                <div class="flex items-center gap-4">
-                  <button onclick="handleRawDownload('ngc-7380')" class="mono-label text-gallery-ivory hover:text-gallery-sand transition-colors">
-                    RAW &darr;
-                  </button>
-                  <button onclick="triggerPhotoUpload('hero')" class="mono-label text-gallery-sand hover:text-gallery-ivory transition-colors underline underline-offset-4">
-                    Preview Local Photo
-                  </button>
-                </div>
+                <a href="https://drive.google.com/drive/folders/1sdQrF93xMoIoLANk8hG8fr-O55lsxtL4" target="_blank" rel="noopener noreferrer" class="mono-label text-gallery-sand hover:text-gallery-ivory transition-colors underline underline-offset-4">
+                  Download RAW &nearr;
+                </a>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Archival Metrics Strip (4 cells separated by 1px hairlines) -->
+      <!-- Archival Metrics Strip -->
       <div class="rule-t rule-b bg-gallery-surface/40">
         <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-gallery-border">
             <div class="py-7 sm:py-8 lg:pr-8">
-              <div class="font-editorial text-4xl font-light text-gallery-ivory">19</div>
-              <div class="mono-label text-gallery-stone mt-1.5">Cataloged Works</div>
+              <div id="stat-projects" class="font-editorial text-4xl font-light text-gallery-ivory">16</div>
+              <div class="mono-label text-gallery-stone mt-1.5">Deep-Sky Projects</div>
+            </div>
+            <div class="py-7 sm:py-8 lg:px-8">
+              <div id="stat-raws" class="font-editorial text-4xl font-light text-gallery-sand">16</div>
+              <div class="mono-label text-gallery-stone mt-1.5">Open RAW Datasets</div>
             </div>
             <div class="py-7 sm:py-8 lg:px-8">
               <div class="font-editorial text-4xl font-light text-gallery-ivory">56h+</div>
-              <div class="mono-label text-gallery-stone mt-1.5">Total Integration</div>
-            </div>
-            <div class="py-7 sm:py-8 lg:px-8">
-              <div class="font-editorial text-4xl font-light text-gallery-sand">16</div>
-              <div class="mono-label text-gallery-stone mt-1.5">Open RAW Datasets</div>
+              <div class="mono-label text-gallery-stone mt-1.5">Verified Logged Integration</div>
             </div>
             <div class="py-7 sm:py-8 lg:pl-8">
-              <div class="font-editorial text-4xl font-light text-gallery-ivory">10</div>
-              <div class="mono-label text-gallery-stone mt-1.5">Reviewed Tools</div>
+              <div id="stat-articles" class="font-editorial text-4xl font-light text-gallery-ivory">4</div>
+              <div class="mono-label text-gallery-stone mt-1.5">Bilingual Guides &amp; Essays</div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Selected Works (3 Framed Gallery Plates) -->
+      <!-- Featured Deep-Sky Plates (3 Cards) -->
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-16 sm:py-24">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 rule-b mb-10">
           <div>
             <div class="mono-label text-gallery-sand mb-2">Selected Works</div>
-            <h2 class="font-editorial text-3xl sm:text-4xl font-light text-gallery-ivory">Featured Acquisitions</h2>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-light text-gallery-ivory">Featured Deep-Sky Plates</h2>
           </div>
           <button onclick="navigateTo('gallery')" class="mono-label text-gallery-stone hover:text-gallery-sand transition-colors">
-            View Full Catalog (19) &rarr;
+            View Full Gallery (16) &rarr;
           </button>
         </div>
 
@@ -420,7 +417,7 @@
         </div>
       </div>
 
-      <!-- Lunar Ephemeris Strip -->
+      <!-- Native Real-Time Lunar Ephemeris Strip -->
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pb-16 sm:pb-24">
         <div class="rule-all bg-gallery-surface p-6 sm:p-8">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -451,15 +448,15 @@
         </div>
       </div>
 
-      <!-- Latest Essays / Articles Index -->
+      <!-- Latest Articles Preview -->
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pb-20 sm:pb-28">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 rule-b">
           <div>
             <div class="mono-label text-gallery-sand mb-2">Journal &amp; Monographs</div>
-            <h2 class="font-editorial text-3xl sm:text-4xl font-light text-gallery-ivory">Latest Essays</h2>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-light text-gallery-ivory">Latest Articles</h2>
           </div>
           <button onclick="navigateTo('articles')" class="mono-label text-gallery-stone hover:text-gallery-sand transition-colors">
-            All Articles &rarr;
+            All Articles (EN / IT) &rarr;
           </button>
         </div>
 
@@ -472,10 +469,9 @@
     <!-- ==================== 2. GALLERY VIEW ==================== -->
     <section id="view-gallery" class="view-section">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-14 sm:py-20">
-        <!-- Header & Search -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 rule-b mb-8">
           <div>
-            <div class="mono-label text-gallery-sand mb-2">Observing Archive</div>
+            <div class="mono-label text-gallery-sand mb-2">Deep-Sky Archive &middot; 16 Works</div>
             <h1 class="font-editorial text-4xl sm:text-5xl font-light text-gallery-ivory">Gallery &amp; Acquisitions</h1>
           </div>
           <div class="w-full md:w-72">
@@ -483,15 +479,9 @@
           </div>
         </div>
 
-        <!-- Category Filters -->
-        <div id="gallery-filters" class="flex flex-wrap gap-x-6 gap-y-3 mb-12">
-          <!-- Populated by JS -->
-        </div>
+        <div id="gallery-filters" class="flex flex-wrap gap-x-6 gap-y-3 mb-12"></div>
 
-        <!-- 3-Column Museum Grid -->
-        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
-          <!-- Populated by JS -->
-        </div>
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12"></div>
 
         <div id="gallery-empty" class="hidden py-20 text-center rule-all bg-gallery-surface">
           <p class="font-editorial italic text-xl text-gallery-stone">No cataloged works match your current query.</p>
@@ -502,12 +492,17 @@
     <!-- ==================== 3. RAW DATA HUB VIEW ==================== -->
     <section id="view-rawhub" class="view-section">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-14 sm:py-20">
-        <div class="pb-8 rule-b mb-8">
-          <div class="mono-label text-gallery-sand mb-2">Open Archival Data</div>
-          <h1 class="font-editorial text-4xl sm:text-5xl font-light text-gallery-ivory mb-4">RAW Data Hub</h1>
-          <p class="text-gallery-alabaster text-sm sm:text-base max-w-2xl leading-relaxed font-light">
-            Calibrated master stacks (.FITS and .XISF) shared openly for practicing linear stretching, spectrophotometric color calibration, and deconvolution.
-          </p>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 rule-b mb-8">
+          <div>
+            <div class="mono-label text-gallery-sand mb-2">Open Archival Data</div>
+            <h1 class="font-editorial text-4xl sm:text-5xl font-light text-gallery-ivory mb-3">RAW Data Hub</h1>
+            <p class="text-gallery-alabaster text-sm sm:text-base max-w-2xl leading-relaxed font-light">
+              Calibrated master stacks (.FITS and .XISF) hosted on Google Drive and shared openly for practicing linear stretching, color calibration, and deconvolution.
+            </p>
+          </div>
+          <div class="w-full md:w-72">
+            <input id="raw-search" type="text" placeholder="Search target or catalog..." oninput="renderRawHub()" class="w-full bg-transparent rule-b py-2 text-sm text-gallery-ivory placeholder-gallery-muted font-mono focus:outline-none focus:border-gallery-sand transition-colors" />
+          </div>
         </div>
 
         <!-- CC BY-NC 4.0 License Box -->
@@ -518,34 +513,26 @@
           </p>
         </div>
 
-        <!-- Filter Pills -->
-        <div id="raw-filters" class="flex flex-wrap items-center gap-x-6 gap-y-3 mb-8">
-          <!-- Populated by JS -->
-        </div>
+        <div id="raw-filters" class="flex flex-wrap items-center gap-x-6 gap-y-3 mb-8"></div>
 
-        <!-- Archival Table -->
         <div class="overflow-x-auto rule-t rule-b">
-          <table class="w-full text-left border-collapse min-w-[760px]">
+          <table class="w-full text-left border-collapse min-w-[780px]">
             <thead>
               <tr class="rule-b">
-                <th class="py-3.5 pr-4 mono-label text-gallery-muted font-normal">Catalog / Object</th>
-                <th class="py-3.5 px-4 mono-label text-gallery-muted font-normal">Date</th>
+                <th class="py-3.5 pr-4 mono-label text-gallery-muted font-normal">Target &amp; Catalog</th>
+                <th class="py-3.5 px-4 mono-label text-gallery-muted font-normal">Type</th>
                 <th class="py-3.5 px-4 mono-label text-gallery-muted font-normal">Integration</th>
-                <th class="py-3.5 px-4 mono-label text-gallery-muted font-normal">Format</th>
-                <th class="py-3.5 px-4 mono-label text-gallery-muted font-normal">Pipeline Status</th>
-                <th class="py-3.5 px-4 mono-label text-gallery-muted font-normal">Master File</th>
-                <th class="py-3.5 pl-4 mono-label text-gallery-muted font-normal text-right">Archive</th>
+                <th class="py-3.5 px-4 mono-label text-gallery-muted font-normal">Master / Format Note</th>
+                <th class="py-3.5 pl-4 mono-label text-gallery-muted font-normal text-right">Google Drive</th>
               </tr>
             </thead>
-            <tbody id="raw-table-body" class="divide-y divide-gallery-border">
-              <!-- Populated by JS -->
-            </tbody>
+            <tbody id="raw-table-body" class="divide-y divide-gallery-border"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 4. ARTICLES VIEW (EDITORIAL JOURNAL) ==================== -->
+    <!-- ==================== 4. ARTICLES VIEW (BILINGUAL MAGAZINE) ==================== -->
     <section id="view-articles" class="view-section">
       <!-- Articles Index -->
       <div id="articles-index-view" class="max-w-5xl mx-auto px-5 sm:px-8 lg:px-10 py-14 sm:py-20">
@@ -565,19 +552,13 @@
           </div>
         </div>
 
-        <div id="article-filters" class="flex flex-wrap gap-x-6 gap-y-3 mb-10">
-          <!-- Populated by JS -->
-        </div>
+        <div id="article-filters" class="flex flex-wrap gap-x-6 gap-y-3 mb-10"></div>
 
-        <div id="articles-toc-list" class="divide-y divide-gallery-border rule-t rule-b">
-          <!-- Populated by JS -->
-        </div>
+        <div id="articles-toc-list" class="divide-y divide-gallery-border rule-t rule-b"></div>
       </div>
 
       <!-- Full Editorial Article Reader View -->
-      <div id="article-reader-view" class="hidden max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 py-12 sm:py-16">
-        <!-- Populated by JS -->
-      </div>
+      <div id="article-reader-view" class="hidden max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 py-12 sm:py-16"></div>
     </section>
 
     <!-- ==================== 5. SOFTWARE & TOOLS VIEW ==================== -->
@@ -591,16 +572,12 @@
           </p>
         </div>
 
-        <!-- Dual Filter Bar -->
         <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
           <div id="software-cat-filters" class="flex flex-wrap gap-x-6 gap-y-2"></div>
           <div id="software-price-filters" class="flex flex-wrap gap-x-5 gap-y-2"></div>
         </div>
 
-        <!-- 2-Column Editorial Grid -->
-        <div id="software-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Populated by JS -->
-        </div>
+        <div id="software-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
       </div>
     </section>
 
@@ -612,19 +589,23 @@
           <h1 class="font-editorial text-4xl sm:text-5xl font-light text-gallery-ivory">About Luca Pennella</h1>
         </div>
 
-        <!-- 2-Column Monograph Bio -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 rule-b">
-          <!-- Left Column: Portrait / Monogram & Metadata -->
+          <!-- Left Column: Clean Astrolabe / Monogram Emblem & Contact -->
           <div class="lg:col-span-4 space-y-6">
-            <div class="rule-all bg-gallery-surface p-5">
-              <div id="about-portrait-box" class="aspect-[4/5] bg-[#0B0B0D] rule-all flex flex-col items-center justify-center overflow-hidden relative">
-                <img src="images/portrait.jpg" alt="Luca Pennella" onerror="handlePortraitError(this)" class="w-full h-full object-cover" />
-              </div>
-              <div class="mt-4 pt-3 rule-t flex items-center justify-between">
-                <span class="mono-label text-gallery-muted">Potenza, Italy</span>
-                <button onclick="triggerPhotoUpload('portrait')" class="mono-label text-gallery-sand hover:text-gallery-ivory transition-colors underline underline-offset-4">
-                  Upload Portrait
-                </button>
+            <div class="rule-all bg-gallery-surface p-6">
+              <div class="aspect-[4/5] bg-[#0A0A0C] rule-all flex flex-col items-center justify-center p-8 text-center">
+                <!-- Minimal Geometric Astrolabe Emblem -->
+                <svg viewBox="0 0 160 160" class="w-32 h-32 mb-6 text-gallery-sand/85" fill="none" stroke="currentColor" stroke-width="0.9">
+                  <circle cx="80" cy="80" r="68" stroke-opacity="0.45" />
+                  <circle cx="80" cy="80" r="54" stroke-dasharray="2 4" stroke-opacity="0.6" />
+                  <ellipse cx="80" cy="80" rx="68" ry="26" transform="rotate(-24 80 80)" stroke-opacity="0.55" />
+                  <line x1="80" y1="6" x2="80" y2="154" stroke-opacity="0.3" />
+                  <line x1="6" y1="80" x2="154" y2="80" stroke-opacity="0.3" />
+                  <circle cx="80" cy="80" r="3" fill="currentColor" />
+                </svg>
+                <span class="font-editorial text-4xl font-light text-[#EAEAEA] tracking-[0.2em]">L &middot; P</span>
+                <span class="mono-label text-[#9A9AA3] mt-3">40.6404&deg; N, 15.8056&deg; E</span>
+                <span class="mono-label text-[#C8A97E] mt-1">Potenza, Basilicata</span>
               </div>
             </div>
 
@@ -635,7 +616,7 @@
               <div class="pt-3 rule-t flex flex-col gap-2.5">
                 <a href="mailto:lupenny01@gmail.com" class="mono-label text-gallery-alabaster hover:text-gallery-sand transition-colors">Email &mdash; lupenny01@gmail.com &nearr;</a>
                 <a href="https://www.instagram.com/luca_pennella/" target="_blank" rel="noopener noreferrer" class="mono-label text-gallery-alabaster hover:text-gallery-sand transition-colors">Instagram &mdash; @luca_pennella &nearr;</a>
-                <a href="https://www.facebook.com/Luca.pennella.21/?_rdr" target="_blank" rel="noopener noreferrer" class="mono-label text-gallery-alabaster hover:text-gallery-sand transition-colors">Facebook &mdash; Luca Pennella &nearr;</a>
+                <a href="https://www.facebook.com/Luca.pennella.21/" target="_blank" rel="noopener noreferrer" class="mono-label text-gallery-alabaster hover:text-gallery-sand transition-colors">Facebook &mdash; Luca Pennella &nearr;</a>
               </div>
             </div>
           </div>
@@ -647,18 +628,18 @@
                 Luca is an amateur astrophotographer with a degree in Chemistry, on a mission to bring these two disciplines together through the study of the interaction between radiation and matter&mdash;<strong>spectroscopy</strong>.
               </p>
               <p>
-                He began astrophotography in 2022, dedicating his first year to lunar and planetary imaging with a Celestron PowerSeeker 127 EQ, an entry-level instrument that quickly taught him the limits of lightweight mounts and motivated a serious step forward.
+                He started astrophotography in 2022, focusing for a year on lunar and planetary photography with a Celestron PowerSeeker 127 EQ, an entry-level telescope that taught him the importance of solid mechanics and motivated a serious step forward.
               </p>
               <p>
-                In January 2023, he acquired his first professional optical tube, a <strong>Celestron C8 XLT</strong>, paired with a <strong>Celestron Advanced VX</strong> equatorial mount. With the guidance of his close friend and photographer, <strong>Giuseppe</strong>, he learned the craft of deep-sky and planetary capture using an uncooled <strong>ZWO ASI 183MC</strong> camera&mdash;investing countless nights under the skies of Basilicata to refine polar alignment, guiding, and calibration.
+                In January 2023, he acquired his first professional optical tube, a <strong>Celestron C8 XLT</strong>, mounted on a <strong>Celestron Advanced VX</strong> equatorial mount. With the help of his close friend and photographer, <strong>Giuseppe</strong>, he learned the ropes of using an uncooled <strong>ZWO ASI 183MC</strong> camera&mdash;dedicating countless nights under the skies of Potenza to refine guiding, calibration, and processing.
               </p>
               <p>
-                In June 2024, he upgraded to his first cooled CMOS camera, a <strong>ToupTek ATR294C Pro</strong>, soon joined by a wide-field apochromatic refractor, the <strong>Sky-Watcher Evostar 72ED</strong>, along with dedicated guiding optics and narrowband/light-pollution filtration.
+                In June 2024, he purchased his first cooled CMOS camera, a <strong>ToupTek ATR294 C Pro</strong>, soon joined by a wide-field apochromatic refractor, the <strong>Sky-Watcher Evostar 72ED</strong>, and dedicated guiding and filtration hardware.
               </p>
               <p>
-                His goal for the future is to continue integrating ever-deeper signal to reveal the faintest structures in the universe, while documenting every acquisition openly for those approaching this discipline.
+                His goal for the future is to continue integrating ever-deeper signal to reveal the faintest structures in the universe, while sharing calibrated data and field guides openly with the community.
               </p>
-              <p class="font-editorial italic text-xl text-gallery-sand pt-2">
+              <p class="font-editorial italic text-2xl text-gallery-sand pt-2">
                 Thank you for taking the time to visit, and clear skies wherever you observe.
               </p>
             </div>
@@ -668,7 +649,7 @@
         <!-- Structured Instrumentation Inventory Table -->
         <div class="pt-14">
           <div class="mono-label text-gallery-sand mb-2">Observatory Log</div>
-          <h2 class="font-editorial text-3xl font-light text-gallery-ivory mb-8">Instrumentation Inventory</h2>
+          <h2 class="font-editorial text-3xl font-light text-gallery-ivory mb-8">Equipment &amp; Optics</h2>
 
           <div class="overflow-x-auto rule-t rule-b">
             <table class="w-full text-left border-collapse min-w-[600px]">
@@ -683,32 +664,27 @@
                 <tr>
                   <td class="py-4 pr-4 mono-label text-gallery-sand align-top">Optics</td>
                   <td class="py-4 px-4 text-gallery-ivory font-medium">Celestron C8 XLT (203mm f/10 SCT)</td>
-                  <td class="py-4 pl-4 text-gallery-stone">Paired with 0.63&times; Focal Reducer (~1280mm f/6.3) for galaxies, planetary nebulae &amp; lunar studies</td>
+                  <td class="py-4 pl-4 text-gallery-stone">Paired with 0.63&times; Focal Reducer (~1280mm f/6.3) for spiral galaxies and compact planetary nebulae</td>
                 </tr>
                 <tr>
                   <td class="py-4 pr-4 mono-label text-gallery-sand align-top">Optics</td>
                   <td class="py-4 px-4 text-gallery-ivory font-medium">Sky-Watcher Evostar 72ED (72mm f/5.8)</td>
-                  <td class="py-4 pl-4 text-gallery-stone">Paired with 0.80&times; Reducer/Flattener (~336mm f/4.6) for wide-field nebulae &amp; large galaxies</td>
+                  <td class="py-4 pl-4 text-gallery-stone">Paired with 0.80&times; Reducer/Flattener (~336mm f/4.6) for wide-field nebulae, mosaics, and large galaxies</td>
                 </tr>
                 <tr>
-                  <td class="py-4 pr-4 mono-label text-gallery-sand align-top">Mount &amp; Guiding</td>
+                  <td class="py-4 pr-4 mono-label text-gallery-sand align-top">Mount</td>
                   <td class="py-4 px-4 text-gallery-ivory font-medium">Celestron Advanced VX (AVX)</td>
                   <td class="py-4 pl-4 text-gallery-stone">German Equatorial GoTo mount, guided via PHD2 &amp; N.I.N.A.</td>
                 </tr>
                 <tr>
-                  <td class="py-4 pr-4 mono-label text-gallery-sand align-top">Mount &amp; Guiding</td>
-                  <td class="py-4 px-4 text-gallery-ivory font-medium">60mm Guide Scope / SVBONY SV165 + ZWO ASI 120MC</td>
-                  <td class="py-4 pl-4 text-gallery-stone">Dedicated autoguiding train for 180&Prime;&ndash;300&Prime; sub-exposures</td>
+                  <td class="py-4 pr-4 mono-label text-gallery-sand align-top">Imaging Camera</td>
+                  <td class="py-4 px-4 text-gallery-ivory font-medium">ToupTek ATR294 C Pro (Cooled OSC)</td>
+                  <td class="py-4 pl-4 text-gallery-stone">Primary deep-sky cooled CMOS camera (IMX294, 4128&times;2808, 4.63&mu;m pixels)</td>
                 </tr>
                 <tr>
-                  <td class="py-4 pr-4 mono-label text-gallery-sand align-top">Imaging Cameras</td>
-                  <td class="py-4 px-4 text-gallery-ivory font-medium">ToupTek ATR294C Pro (IMX294 Cooled OSC)</td>
-                  <td class="py-4 pl-4 text-gallery-stone">Primary deep-sky cooled CMOS camera (4128&times;2808, 4.63&mu;m pixels)</td>
-                </tr>
-                <tr>
-                  <td class="py-4 pr-4 mono-label text-gallery-sand align-top">Imaging Cameras</td>
-                  <td class="py-4 px-4 text-gallery-ivory font-medium">ZWO ASI 183MC (Uncooled OSC)</td>
-                  <td class="py-4 pl-4 text-gallery-stone">High-resolution lunar, planetary lucky imaging &amp; early deep-sky captures</td>
+                  <td class="py-4 pr-4 mono-label text-gallery-sand align-top">Guiding</td>
+                  <td class="py-4 px-4 text-gallery-ivory font-medium">ZWO ASI 120 MC + 60mm / SVBONY SV165</td>
+                  <td class="py-4 pl-4 text-gallery-stone">Dedicated autoguiding train for 180&Prime;&ndash;300&Prime; deep-sky sub-exposures</td>
                 </tr>
                 <tr>
                   <td class="py-4 pr-4 mono-label text-gallery-sand align-top">Filters</td>
@@ -736,7 +712,7 @@
     </div>
   </footer>
 
-  <!-- ==================== PROJECT DETAIL MODAL (EXHIBITION PLATE) ==================== -->
+  <!-- ==================== PROJECT DETAIL MODAL ==================== -->
   <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/85">
     <div class="bg-gallery-surface rule-all max-w-5xl w-full max-h-[92vh] overflow-y-auto relative">
       <div class="sticky top-0 z-20 bg-gallery-surface rule-b px-5 sm:px-8 py-3.5 flex items-center justify-between">
@@ -745,506 +721,271 @@
           Close [ESC]
         </button>
       </div>
-      <div id="project-modal-body" class="p-5 sm:p-8 lg:p-10">
-        <!-- Populated by JS -->
-      </div>
+      <div id="project-modal-body" class="p-5 sm:p-8 lg:p-10"></div>
     </div>
   </div>
 
   <!-- ==================== FULLSCREEN LIGHTBOX ==================== -->
   <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-[70] hidden items-center justify-center bg-[#060607] p-4 sm:p-8 cursor-zoom-out">
-    <img id="lightbox-img" src="" alt="Fullscreen plate view" class="max-w-full max-h-[90vh] object-contain" />
-    <div class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-1.5 bg-gallery-surface rule-all mono-label text-gallery-stone">
-      Click anywhere or press ESC to return
+    <img id="lightbox-img" src="" alt="Fullscreen plate view" class="max-w-full max-h-[86vh] object-contain" />
+    <div id="lightbox-caption" class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-1.5 bg-gallery-surface rule-all mono-label text-gallery-stone text-center max-w-[90vw] truncate">
+      Click anywhere or press ESC to close
     </div>
   </div>
-
-  <!-- ==================== SUBTLE ARCHIVAL TOAST ==================== -->
-  <div id="toast" class="fixed bottom-5 right-5 z-[80] hidden max-w-md bg-gallery-elevated rule-all border-l-2 border-l-gallery-sand p-4">
-    <div id="toast-title" class="mono-label text-gallery-sand mb-1"></div>
-    <div id="toast-msg" class="text-xs text-gallery-alabaster leading-relaxed font-light"></div>
-  </div>
-
-  <!-- Hidden file input for local photo previews -->
-  <input id="local-photo-input" type="file" accept="image/*" class="hidden" />
 
   <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script>
     /* =========================================================================
-       1. LUCA'S REAL ASTROPHOTOGRAPHY PROJECTS (19 CATALOGED WORKS · 16 LIVE RAW LINKS)
-       - Place your photos inside the "images/" folder on GitHub (subfolders supported).
-       - All 16 public Google Drive folders are linked below.
+       1. LUCA'S 16 DEEP-SKY PROJECTS (EXACT IMAGE PATHS & GOOGLE DRIVE LINKS)
        ========================================================================= */
     const PROJECTS = [
       {
-        id: 'veil-mosaic',
-        catalog: 'CYGNUS LOOP',
-        title: 'Veil Nebula (Mosaic)',
-        image: 'images/Anteprime/Velo_finale.jpg',
-        type: 'Supernova Remnant Mosaic',
-        category: 'Supernova Remnants',
-        date: '2026',
-        integration: 'Multi-Panel Mosaic',
-        optics: 'Sky-Watcher Evostar 72ED',
-        mount: 'Celestron Advanced VX (AVX)',
-        camera: 'ToupTek ATR294C Pro',
-        guiding: '60mm Guide Scope + ZWO ASI 120MC',
-        filters: 'Narrowband / Dual-Band',
-        frames: 'Multi-panel mosaic acquisition details ready to be updated.',
-        description: 'A high-definition multi-panel mosaic capturing the sweeping filaments of the Cygnus Loop supernova remnant—uniting the Western Veil (NGC 6960), Pickering’s Triangle, and the Eastern Veil (NGC 6992/6995) in a single deep frame. Forged by the cataclysmic explosion of a massive star roughly 8,000 years ago, its shockwaves glow intensely in hydrogen Balmer H-alpha and doubly ionized oxygen [O III].',
-        pendingNote: 'New 2026 mosaic: send over the exact panel count, integration time, and filters to update this technical sheet.',
-        featured: true,
-        raw: {
-          format: '.FITS / .XISF',
-          stage: 'Linear Stack',
-          filename: 'Veil Nebula (Mosaic) — Google Drive Folder',
-          url: 'https://drive.google.com/drive/folders/13M8yjFnHNjRAvQ5rDZL4jNCyldfmQMzc'
-        },
-        art: { kind: 'filament', seed: 6992 }
-      },
-      {
-        id: 'm-51',
-        catalog: 'M 51',
-        title: 'Whirlpool Galaxy',
-        image: 'images/Anteprime/Whirlpool%20Galaxy-M51.jpg',
-        type: 'Spiral Galaxy',
-        category: 'Galaxies',
-        date: 'May 25 – Jun 3, 2025',
-        integration: '15h 50m',
-        optics: 'Celestron C8 XLT (0.63x Focal Reducer)',
-        mount: 'Celestron Advanced VX (AVX)',
-        camera: 'ToupTek ATR294C Pro',
-        guiding: '60mm Guide Scope + ZWO ASI 120MC',
-        filters: 'SVBONY CLS 1.25"',
-        frames: 'Lights: 316 × 180" · Darks: 10 × 300" · Flats: 25 × 2.75" · DarkFlats: 25 × 2.75" (15h 50m)',
-        description: 'Messier 51, commonly known as the Whirlpool Galaxy, is a grand-design spiral galaxy located in the constellation Canes Venatici approximately 31 million light-years from Earth. Discovered by Charles Messier in 1773, M 51 is famous for its gravitational interaction with the dwarf companion galaxy NGC 5195, which has sculpted its sweeping spiral arms and ignited intense star formation.',
-        featured: true,
-        raw: {
-          format: '.XISF',
-          stage: 'Linear Stack',
-          filename: 'integration_totale_.xisf',
-          url: 'https://drive.google.com/drive/folders/1m0rJXkxXMlkBE5yUfWN2wxRbjI4deYTU'
-        },
-        art: { kind: 'spiral', seed: 5101, tilt: 0.85, companion: true }
-      },
-      {
-        id: 'm-33',
-        catalog: 'M 33',
-        title: 'Triangulum Galaxy',
-        image: 'images/Anteprime/M33%20fine.jpg',
-        type: 'Spiral Galaxy',
-        category: 'Galaxies',
-        date: 'Nov 23 – 24, 2024',
-        integration: '19h 00m',
-        optics: 'Sky-Watcher Evostar 72ED (0.80x Reducer)',
-        mount: 'Celestron Advanced VX (AVX)',
-        camera: 'ToupTek ATR294C Pro',
-        guiding: '60mm Guide Scope + ZWO ASI 120MC',
-        filters: 'SVBONY UHC 1.25"',
-        frames: 'Lights: 90 × 300" · Darks: 10 × 300" · Flats: 25 × 2.75" · DarkFlats: 25 × 2.75" (7h 30m) + Collaborative C11 HyperStar V4 data (11h 30m) = 19h Total',
-        description: 'The Triangulum Galaxy (M 33) is a face-on spiral galaxy about 3 million light-years away in Triangulum and the third-largest member of the Local Group. Moving toward Andromeda at roughly 190 km/s, it boasts a high star-formation rate rich in glowing H II regions, including NGC 604—one of the largest star-forming complexes in the Local Group. Collaboration with The Inner Octaves.',
-        featured: true,
-        raw: {
-          format: '.FITS',
-          stage: 'Linear Stack',
-          filename: 'M33_full.fit',
-          url: 'https://drive.google.com/drive/folders/1zT5StKRA_-jh5MJvi1BM-jws4xUfAu9a'
-        },
-        art: { kind: 'spiral', seed: 3302, tilt: 0.72, companion: false }
-      },
-      {
-        id: 'ngc-7635',
-        catalog: 'NGC 7635',
-        title: 'Bubble Nebula',
-        image: 'images/Anteprime/Bolla.jpg',
-        type: 'Emission Nebula',
-        category: 'Nebulae',
-        date: '2025 – 2026',
-        integration: 'TBD',
-        optics: 'Sky-Watcher Evostar 72ED / C8 XLT',
-        mount: 'Celestron Advanced VX (AVX)',
-        camera: 'ToupTek ATR294C Pro',
-        guiding: '60mm Guide Scope + ZWO ASI 120MC',
-        filters: 'TBD',
-        frames: 'Acquisition log ready to be updated.',
-        description: 'Situated roughly 7,100 light-years away in Cassiopeia, the Bubble Nebula (NGC 7635) is an expanding 7-light-year-wide cavity sculpted in surrounding molecular gas by the fierce stellar wind of the massive O-type star BD+60°2522—an incandescent stellar powerhouse roughly 45 times the mass of the Sun.',
-        pendingNote: 'New Drive dataset linked: share your exact date, optics, filters, and frame count whenever ready.',
-        featured: false,
-        raw: {
-          format: '.FITS / .XISF',
-          stage: 'Linear Stack',
-          filename: 'Bubble Nebula — Google Drive Folder',
-          url: 'https://drive.google.com/drive/folders/1403MWMRDirfDI2pr4HyrVFv0Hz5_6UAf'
-        },
-        art: { kind: 'shell', seed: 7635 }
-      },
-      {
-        id: 'ic-1396',
-        catalog: 'IC 1396',
-        title: "Elephant's Trunk Nebula",
-        image: 'images/Anteprime/VdB%20142%20copia.jpg',
-        type: 'Emission Nebula / Dark Globule',
-        category: 'Nebulae',
-        date: '2025 – 2026',
-        integration: 'TBD',
-        optics: 'Sky-Watcher Evostar 72ED',
-        mount: 'Celestron Advanced VX (AVX)',
-        camera: 'ToupTek ATR294C Pro',
-        guiding: '60mm Guide Scope + ZWO ASI 120MC',
-        filters: 'TBD',
-        frames: 'Acquisition log ready to be updated.',
-        description: 'Embedded within the expansive ionized hydrogen complex IC 1396 in Cepheus (~2,400 light-years away), the Elephant’s Trunk (IC 1396A) is a dense pillar of interstellar gas and dust compressed by intense ultraviolet radiation from the nearby massive O-star system HD 206267, actively sheltering newly forming protostars within its rim.',
-        pendingNote: 'New Drive dataset linked: share your exact date, optics, filters, and frame count whenever ready.',
-        featured: false,
-        raw: {
-          format: '.FITS / .XISF',
-          stage: 'Linear Stack',
-          filename: 'Elephant Trunk Nebula — Google Drive Folder',
-          url: 'https://drive.google.com/drive/folders/1NsmV5bURyRYJnCaxSEM0t0Oaj2rHlxlD'
-        },
-        art: { kind: 'nebula', seed: 1396 }
-      },
-      {
-        id: 'ic-63',
-        catalog: 'IC 63 / IC 59',
-        title: 'Ghosts of Cassiopeia',
-        image: 'images/Anteprime/ic63.jpg',
-        type: 'Emission & Reflection Nebula',
-        category: 'Nebulae',
-        date: '2025 – 2026',
-        integration: 'TBD',
-        optics: 'Sky-Watcher Evostar 72ED',
-        mount: 'Celestron Advanced VX (AVX)',
-        camera: 'ToupTek ATR294C Pro',
-        guiding: '60mm Guide Scope + ZWO ASI 120MC',
-        filters: 'TBD',
-        frames: 'Acquisition log ready to be updated.',
-        description: 'Located ~550 light-years away in Cassiopeia, the ghostly clouds IC 63 and IC 59 are relentlessly sculpted and photoionized by the blazing blue-white subgiant Gamma Cassiopeiae (γ Cas), producing a delicate interplay of crimson hydrogen H-alpha emission and dusty blue reflection.',
-        pendingNote: 'New Drive dataset linked: share your exact date, optics, filters, and frame count whenever ready.',
-        featured: false,
-        raw: {
-          format: '.FITS / .XISF',
-          stage: 'Linear Stack',
-          filename: 'Ghosts of Cassiopeia — Google Drive Folder',
-          url: 'https://drive.google.com/drive/folders/1kje2ihmmLt5dKUR88aFrSGcRcU1Ic68B'
-        },
-        art: { kind: 'nebula', seed: 6359 }
-      },
-      {
-        id: 'ngc-7380',
-        catalog: 'NGC 7380',
+        id: 'ngc7380',
         title: 'Wizard Nebula',
-        image: 'images/Anteprime/Mago.jpg',
-        type: 'Emission Nebula & Open Cluster',
-        category: 'Nebulae',
-        date: 'Aug – Sep 2026',
-        integration: '23h 20m',
-        optics: 'Sky-Watcher Evostar 72ED (0.80x Reducer/Flattener)',
-        mount: 'Celestron Advanced VX (AVX)',
-        camera: 'ToupTek ATR294C Pro (-5°C)',
-        guiding: '60mm Guide Scope + ZWO ASI 120MC',
-        filters: 'SVBONY SV220 Dual-Band (Hα/OIII & SII/OIII)',
-        frames: 'Dual-band SHO integration: 11h 40m Hα/OIII + 11h 40m SII/OIII = 23h 20m Total',
-        description: 'Discovered by Caroline Herschel in 1787, the Wizard Nebula (NGC 7380) surrounds a young open star cluster roughly 7,200 light-years away in Cepheus. Ionizing radiation from the massive O-type binary system DH Cephei carves dramatic ridges and dark pillars across glowing hydrogen, oxygen, and sulfur, rendered here in the Hubble SHO palette.',
-        featured: false,
-        raw: {
-          format: '.FITS / .XISF',
-          stage: 'Linear Stack',
-          filename: 'Wizard Nebula — Google Drive Folder',
-          url: 'https://drive.google.com/drive/folders/1sdQrF93xMoIoLANk8hG8fr-O55lsxtL4'
-        },
-        art: { kind: 'nebula', seed: 7380 }
-      },
-      {
-        id: 'ngc-6888',
-        catalog: 'NGC 6888',
-        title: 'Crescent Nebula',
-        image: 'images/Anteprime/NGC%206888.jpg',
-        type: 'Supernova Remnant',
-        category: 'Supernova Remnants',
-        date: 'Sep 7, 2024',
-        integration: '3h 35m',
-        optics: 'Sky-Watcher Evostar 72ED',
-        mount: 'Celestron Advanced VX (AVX)',
-        camera: 'ToupTek ATR294C Pro',
-        guiding: '60mm Guide Scope + ZWO ASI 120MC',
-        filters: 'SVBONY UHC 1.25"',
-        frames: 'Lights: 43 × 300" · Darks: 10 × 300" · Flats: 25 × 2.75" · DarkFlats: 25 × 2.75" (3h 35m)',
-        description: 'NGC 6888 is a glowing shell in Cygnus about 4,700 light-years away, sculpted as fast stellar winds from the central Wolf-Rayet star WR 136 collide with material ejected during its earlier red-giant phase. Its shockwaves emit strongly in H-alpha (Balmer series), doubly ionized oxygen [O III], and sulfur [S II]. Wolf-Rayet stars rapidly shed mass rich in elements like fluorine before their eventual supernova explosion.',
-        featured: false,
-        raw: {
-          format: '.FITS / .XISF',
-          stage: 'Pre-processed',
-          filename: 'drizzle_integration1_GraXpert.fits / .xisf',
-          url: 'https://drive.google.com/drive/folders/1ay-E2GRf_JSd55Bwj6JIvCsLAeaa0yJv'
-        },
-        art: { kind: 'shell', seed: 6888 }
-      },
-      {
-        id: 'm-63',
-        catalog: 'M 63',
-        title: 'Sunflower Galaxy',
-        image: 'images/Anteprime/m63.jpg',
-        type: 'Spiral Galaxy',
-        category: 'Galaxies',
-        date: 'May 25 – Jun 3, 2025',
-        integration: '7h 00m',
-        optics: 'Celestron C8 XLT (0.63x Focal Reducer)',
-        mount: 'Celestron Advanced VX (AVX)',
-        camera: 'ToupTek ATR294C Pro',
-        guiding: '60mm Guide Scope + ZWO ASI 120MC',
-        filters: 'SVBONY CLS 1.25"',
-        frames: 'Lights: 140 × 180" · Darks: 10 × 180" · Flats: 25 × 2.75" · DarkFlats: 25 × 2.75" (7h)',
-        description: 'Messier 63, the Sunflower Galaxy, lies roughly 31 million light-years away in Canes Venatici and belongs to the M 51 Group. Spanning ~100,000 light-years, its flocculent spiral arms form a patchy tapestry of star-forming knots, dust lanes, and an extended stellar halo with faint tidal streams left by past galactic mergers.',
-        featured: false,
-        raw: null,
-        art: { kind: 'spiral', seed: 6304, tilt: 0.62, companion: false }
-      },
-      {
-        id: 'm-101',
-        catalog: 'M 101',
-        title: 'Pinwheel Galaxy',
-        image: 'images/Anteprime/m101.png',
-        type: 'Spiral Galaxy',
-        category: 'Galaxies',
-        date: 'Apr 25, 2025',
-        integration: '4h 00m',
-        optics: 'Celestron C8 XLT (0.63x Focal Reducer)',
-        mount: 'Celestron Advanced VX (AVX)',
-        camera: 'ToupTek ATR294C Pro',
-        guiding: '60mm Guide Scope + ZWO ASI 120MC',
-        filters: 'SVBONY CLS 1.25"',
-        frames: 'Lights: 9 × 300", 5 × 240", 60 × 180" · Darks: 10 × 300" · Flats: 25 × 2.75" · DarkFlats: 25 × 2.75" (4h)',
-        description: 'Discovered by Pierre Méchain in 1781, the Pinwheel Galaxy (M 101) is a colossal face-on spiral in Ursa Major about 21 million light-years away. Stretching over 170,000 light-years across—significantly larger than the Milky Way—its asymmetric arms reflect past tidal interactions with neighboring satellite galaxies.',
-        featured: false,
-        raw: {
-          format: '.XISF',
-          stage: 'Pre-processed',
-          filename: 'm101_gradiente_blurx_fotometria_denoise_blurx.xisf',
-          url: 'https://drive.google.com/drive/folders/1oN4KClPI-PARzyp2fnOlA7ZBc1WchRXt'
-        },
-        art: { kind: 'spiral', seed: 1015, tilt: 0.92, companion: false }
-      },
-      {
-        id: 'ngc-7000',
-        catalog: 'NGC 7000',
-        title: 'North America & Pelican Nebulae',
-        image: 'images/Anteprime/NGC7000.jpg',
+        catalog: 'NGC 7380',
         type: 'Emission Nebula',
-        category: 'Nebulae',
-        date: 'Pending update',
-        integration: 'TBD',
-        optics: 'Sky-Watcher Evostar 72ED',
-        mount: 'Celestron Advanced VX (AVX)',
-        camera: 'ToupTek ATR294C Pro',
-        guiding: '60mm Guide Scope + ZWO ASI 120MC',
-        filters: 'SVBONY UHC / CLS 1.25"',
-        frames: 'Acquisition log pending update (RAW Google Drive folder is live).',
-        description: 'Located in Cygnus near Deneb, the North America Nebula (NGC 7000) and Pelican Nebula (IC 5070) form a vast ionized hydrogen emission complex separated visually by a dark foreground molecular dust cloud.',
-        pendingNote: 'RAW link connected: send over your actual NGC 7000 dates and frame counts to complete the technical sheet.',
-        featured: false,
-        raw: {
-          format: '.FITS / .XISF',
-          stage: 'Linear Stack',
-          filename: 'North America Nebula — Google Drive Folder',
-          url: 'https://drive.google.com/drive/folders/1a5ZY5wEUTQwt3JJwcn0WAF6Hd-QvgEgK'
-        },
-        art: { kind: 'nebula', seed: 7000 }
+        date: '2026',
+        integration: 'Log Pending',
+        image: 'images/Anteprime/Mago.jpg',
+        driveUrl: 'https://drive.google.com/drive/folders/1sdQrF93xMoIoLANk8hG8fr-O55lsxtL4',
+        equipment: 'Acquisition log pending update',
+        frames: 'Acquisition log pending update',
+        rawNote: 'Google Drive RAW Folder (.FITS / .XISF)',
+        featured: true,
+        description: 'NGC 7380, commonly known as the Wizard Nebula, is an active star-forming region in the constellation Cepheus located roughly 8,000 light-years from Earth. Sculpted by radiation and stellar winds from the young open cluster within, its pillars of ionized hydrogen, oxygen, and sulfur form intricate glowing ridges against dark dust lanes.'
       },
       {
-        id: 'm-45',
-        catalog: 'M 45',
+        id: 'veil-mosaic',
+        title: 'Veil Nebula Complex (Mosaic)',
+        catalog: 'Cygnus Loop',
+        type: 'Supernova Remnant',
+        date: '2026',
+        integration: 'Log Pending',
+        image: 'images/Anteprime/Velo_finale.jpg',
+        driveUrl: 'https://drive.google.com/drive/folders/13M8yjFnHNjRAvQ5rDZL4jNCyldfmQMzc',
+        equipment: 'Acquisition log pending update',
+        frames: 'Acquisition log pending update',
+        rawNote: 'Google Drive RAW Folder (.FITS / .XISF)',
+        featured: true,
+        description: 'A wide-field mosaic capturing the entire Veil Nebula Complex (Cygnus Loop), the expanding remnant of a massive star that exploded roughly 8,000 years ago at a distance of ~1,470 light-years. Shockwaves colliding with the interstellar medium ignite delicate filaments of Hα and doubly ionized OIII.'
+      },
+      {
+        id: 'ngc7635',
+        title: 'Bubble Nebula',
+        catalog: 'NGC 7635',
+        type: 'Emission Nebula',
+        date: '2026',
+        integration: 'Log Pending',
+        image: 'images/Anteprime/Bolla.jpg',
+        driveUrl: 'https://drive.google.com/drive/folders/1403MWMRDirfDI2pr4HyrVFv0Hz5_6UAf',
+        equipment: 'Acquisition log pending update',
+        frames: 'Acquisition log pending update',
+        rawNote: 'Google Drive RAW Folder (.FITS / .XISF)',
+        featured: false,
+        description: 'NGC 7635, the Bubble Nebula in Cassiopeia, is an HII emission nebula roughly 7,100 light-years away. Its iconic 7-light-year-wide spherical shell is blown outward by fierce stellar winds from the massive O-type star SAO 20575.'
+      },
+      {
+        id: 'ic1396',
+        title: "Elephant's Trunk Nebula",
+        catalog: 'IC 1396 / vdB 142',
+        type: 'Emission Nebula',
+        date: '2026',
+        integration: 'Log Pending',
+        image: 'images/Anteprime/VdB 142 copia.jpg',
+        driveUrl: 'https://drive.google.com/drive/folders/1NsmV5bURyRYJnCaxSEM0t0Oaj2rHlxlD',
+        equipment: 'Acquisition log pending update',
+        frames: 'Acquisition log pending update',
+        rawNote: 'Google Drive RAW Folder (.FITS / .XISF)',
+        featured: false,
+        description: 'IC 1396A (vdB 142) is a dense concentration of interstellar gas and dust within the much larger ionized region IC 1396 in Cepheus, around 2,400 light-years from Earth. Its bright rim is illuminated and eroded by the massive star HD 206267, harboring newly forming protostars inside the dark pillar.'
+      },
+      {
+        id: 'ic59',
+        title: 'Ghosts of Cassiopeia',
+        catalog: 'IC 59 & IC 63',
+        type: 'Emission Nebula',
+        date: '2026',
+        integration: 'Log Pending',
+        image: 'images/Anteprime/ic59.jpg',
+        altImages: ['images/Anteprime/IC59.jpg', 'images/Anteprime/ic59.png'],
+        driveUrl: 'https://drive.google.com/drive/folders/1kje2ihmmLt5dKUR88aFrSGcRcU1Ic68B',
+        equipment: 'Acquisition log pending update',
+        frames: 'Acquisition log pending update',
+        rawNote: 'Google Drive RAW Folder (.FITS / .XISF)',
+        featured: false,
+        description: 'IC 59 and IC 63 are faint reflection and emission nebulae located about 600 light-years away in Cassiopeia. Both clouds are shaped and illuminated by intense ultraviolet radiation from the nearby luminous variable star Gamma Cassiopeiae.'
+      },
+      {
+        id: 'ngc7000',
+        title: 'North America & Pelican Nebulae',
+        catalog: 'NGC 7000 / IC 5070',
+        type: 'Emission Nebula',
+        date: '2025',
+        integration: 'Log Pending',
+        image: 'images/Anteprime/NGC7000.jpg',
+        driveUrl: 'https://drive.google.com/drive/folders/1a5ZY5wEUTQwt3JJwcn0WAF6Hd-QvgEgK',
+        equipment: 'Acquisition log pending update',
+        frames: 'Acquisition log pending update',
+        rawNote: 'Google Drive RAW Folder (.FITS / .XISF)',
+        featured: false,
+        description: 'NGC 7000 (North America Nebula) and the adjacent IC 5070 (Pelican Nebula) are part of a single vast HII emission region in Cygnus, located approximately 2,590 light-years away near Deneb and separated visually by a thick foreground band of absorbing interstellar dust.'
+      },
+      {
+        id: 'm51',
+        title: 'Whirlpool Galaxy',
+        catalog: 'M 51',
+        type: 'Spiral Galaxy',
+        date: 'May 25 – Jun 3, 2025',
+        integration: '15h 48m',
+        image: 'images/Anteprime/Whirlpool Galaxy-M51.jpg',
+        driveUrl: 'https://drive.google.com/drive/folders/1m0rJXkxXMlkBE5yUfWN2wxRbjI4deYTU',
+        equipment: 'Celestron C8 XLT (Focal Reducer x0.63) · Guide 60mm · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVBONY CLS 1.25"',
+        frames: 'Lights: 316 × 180" · Darks: 10 × 300" · Flats: 25 × 2.75" · DarkFlats: 25 × 2.75" = 15h 48m',
+        rawNote: 'integration_totale_.xisf',
+        featured: true,
+        description: 'Messier 51, commonly known as the Whirlpool Galaxy, is a grand-design spiral galaxy located in Canes Venatici, approximately 31 million light-years from Earth. Discovered by Charles Messier in 1773, M51 is famous for its gravitational interaction with the dwarf companion galaxy NGC 5195, which distorts its spiral arms and triggers vigorous star formation.'
+      },
+      {
+        id: 'm101',
+        title: 'Pinwheel Galaxy',
+        catalog: 'M 101',
+        type: 'Spiral Galaxy',
+        date: 'Apr 25, 2025',
+        integration: '4h 05m',
+        image: 'images/Anteprime/m101.png',
+        driveUrl: 'https://drive.google.com/drive/folders/1oN4KClPI-PARzyp2fnOlA7ZBc1WchRXt',
+        equipment: 'Celestron C8 XLT (Focal Reducer x0.63) · Guide 60mm · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVBONY CLS 1.25"',
+        frames: 'Lights: (9 × 300") + (5 × 240") + (60 × 180") · Darks: 10 × 300" · Flats: 25 × 2.75" · DarkFlats: 25 × 2.75" = 4h 05m',
+        rawNote: 'm101_gradiente_blurx_fotometria_denoise_blurx.xisf (Pre-processed)',
+        featured: false,
+        description: 'Messier 101, the Pinwheel Galaxy, is a face-on spiral galaxy in Ursa Major approximately 21 million light-years away. Spanning over 170,000 light-years in diameter—nearly twice the Milky Way—its extended, asymmetric spiral arms are rich in giant HII star-forming regions sculpted by tidal interactions with satellite galaxies.'
+      },
+      {
+        id: 'm45',
         title: 'Pleiades Open Cluster',
-        image: 'images/Anteprime/M45.jpg',
-        type: 'Open Cluster with Nebulosity',
-        category: 'Clusters',
+        catalog: 'M 45',
+        type: 'Cluster',
         date: 'Dec 30, 2024',
         integration: '2h 50m',
-        optics: 'Sky-Watcher Evostar 72ED (0.80x Reducer)',
-        mount: 'Celestron Advanced VX (AVX)',
-        camera: 'ToupTek ATR294C Pro',
-        guiding: '60mm Guide Scope + ZWO ASI 120MC',
-        filters: 'SVBONY CLS 1.25"',
-        frames: 'Lights: 34 × 300" · Darks: 10 × 300" · Flats: 25 × 2.75" · DarkFlats: 25 × 2.75" (2h 50m)',
-        description: 'Known in Greek mythology as the Seven Sisters pursued by Orion—and in Japan as Subaru—the Pleiades (M 45) is an open cluster of hot, luminous B-type stars passing through a veil of interstellar dust that scatters starlight into delicate reflection nebulosity.',
+        image: 'images/Anteprime/M45.jpg',
+        driveUrl: 'https://drive.google.com/drive/folders/1Nx4gkEmTARVLD0rsq7uSvSXmgGvlCQdt',
+        equipment: 'Sky-Watcher ED 72 (Focal Reducer x0.80) · Guide 60mm · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVBONY CLS 1.25"',
+        frames: 'Lights: 34 × 300" · Darks: 10 × 300" · Flats: 25 × 2.75" · DarkFlats: 25 × 2.75" = 2h 50m',
+        rawNote: 'masterLight_BIN-1_4128x2808_EXPOSURE-300.00s_RGB_graxpert_bge.fits',
         featured: false,
-        raw: {
-          format: '.FITS',
-          stage: 'Pre-processed',
-          filename: 'masterLight_BIN-1_4128x2808_EXPOSURE-300.00s_RGB_graxpert_bge.fits',
-          url: 'https://drive.google.com/drive/folders/1Nx4gkEmTARVLD0rsq7uSvSXmgGvlCQdt'
-        },
-        art: { kind: 'pleiades', seed: 4507 }
+        description: 'Known in Greek mythology as the Seven Sisters pursued across the sky by Orion—and in Japan as Subaru—the Pleiades (M45) is a nearby open cluster of hot, luminous B-type stars in Taurus passing through an interstellar dust cloud that glows with delicate blue reflection nebulosity.'
       },
       {
-        id: 'ic-1805',
-        catalog: 'IC 1805',
+        id: 'm33',
+        title: 'Triangulum Galaxy',
+        catalog: 'M 33',
+        type: 'Spiral Galaxy',
+        date: 'Nov 23 – Nov 24, 2024',
+        integration: '19h 00m',
+        image: 'images/Anteprime/M33 fine.jpg',
+        driveUrl: 'https://drive.google.com/drive/folders/1zT5StKRA_-jh5MJvi1BM-jws4xUfAu9a',
+        equipment: 'Sky-Watcher ED 72 (Focal Reducer x0.80) · Guide 60mm · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVBONY UHC 1.25" (+ collab C11 Hyperstar V4)',
+        frames: 'Lights: 90 × 300" (7h 30m) + The Inner Octaves data (11h 30m, C11 Hyperstar V4) · Darks: 10 × 300" · Flats: 25 × 2.75" · DarkFlats: 25 × 2.75" = 19h 00m Total',
+        collabUrl: 'https://theinneroctaves.art.blog/',
+        rawNote: 'M33_full.fit',
+        featured: false,
+        description: 'Located about 3 million light-years away in Triangulum, M33 is the third-largest galaxy in the Local Group after Andromeda and the Milky Way. Rich in glowing HII nurseries—including the giant region NGC 604—recent dynamical studies suggest M33 and the LMC may delay the Milky Way–M31 merger.'
+      },
+      {
+        id: 'ic1805',
         title: 'Heart Nebula',
-        image: 'images/Anteprime/cuore.jpg',
-        type: 'H II Region',
-        category: 'Nebulae',
+        catalog: 'IC 1805',
+        type: 'Emission Nebula',
         date: 'Sep 30, 2024',
         integration: '5h 35m',
-        optics: 'Sky-Watcher Evostar 72ED',
-        mount: 'Celestron Advanced VX (AVX)',
-        camera: 'ToupTek ATR294C Pro',
-        guiding: '60mm Guide Scope + ZWO ASI 120MC',
-        filters: 'SVBONY UHC 1.25"',
-        frames: 'Lights: 51 × 300" · Darks: 15 × 300" · Flats: 25 × 2.75" · DarkFlats: 25 × 2.75" (4h 15m) + Collaborative C11 HyperStar V4 data (1h 20m) = 5h 35m Total',
-        description: 'The Heart Nebula (IC 1805) is a vast active star-forming region spanning roughly twice the apparent diameter of the full Moon. Ultraviolet radiation and fierce stellar winds from the young open cluster Melotte 15 at its core ionize surrounding hydrogen and sculpt towering pillars of gas and dust. Collaboration with The Inner Octaves.',
+        image: 'images/Anteprime/cuore.jpg',
+        driveUrl: 'https://drive.google.com/drive/folders/1fy2N2J4B_RZUL4x9ZXNEmJMVNxPoPc3s',
+        equipment: 'Sky-Watcher ED 72 · Guide 60mm · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVBONY UHC 1.25" (+ collab C11 Hyperstar V4)',
+        frames: 'Lights: 51 × 300" (4h 15m) + The Inner Octaves data (1h 20m, C11 Hyperstar V4) · Darks: 15 × 300" · Flats: 25 × 2.75" · DarkFlats: 25 × 2.75" = 5h 35m Total',
+        collabUrl: 'https://theinneroctaves.art.blog/',
+        rawNote: 'integration.fit',
         featured: false,
-        raw: {
-          format: '.FITS',
-          stage: 'Linear Stack',
-          filename: 'integration.fit',
-          url: 'https://drive.google.com/drive/folders/1fy2N2J4B_RZUL4x9ZXNEmJMVNxPoPc3s'
-        },
-        art: { kind: 'nebula', seed: 1805 }
+        description: 'An active star-forming HII region spanning twice the apparent diameter of the full Moon in Cassiopeia. Intense ultraviolet radiation and stellar winds from the massive young stars in its central cluster sculpt pillars and glowing hydrogen filaments.'
       },
       {
-        id: 'm-31',
-        catalog: 'M 31',
+        id: 'ngc6888',
+        title: 'Crescent Nebula',
+        catalog: 'NGC 6888',
+        type: 'Supernova Remnant',
+        date: 'Sep 7, 2024',
+        integration: '3h 35m',
+        image: 'images/Anteprime/NGC 6888.jpg',
+        driveUrl: 'https://drive.google.com/drive/folders/1ay-E2GRf_JSd55Bwj6JIvCsLAeaa0yJv',
+        equipment: 'Sky-Watcher ED 72 · Guide 60mm · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVBONY UHC 1.25"',
+        frames: 'Lights: 43 × 300" · Darks: 10 × 300" · Flats: 25 × 2.75" · DarkFlats: 25 × 2.75" = 3h 35m',
+        rawNote: 'drizzle_integration1_GraXpert.fits & .xisf',
+        featured: false,
+        description: 'Located about 4,700 light-years away in Cygnus, NGC 6888 formed when fast stellar winds from the central Wolf-Rayet star WR 136 slammed into slower-moving material shed during its earlier red giant phase. Shining strongly in Hα (Balmer), OIII, and SII, Wolf-Rayet stars like WR 136 are major cosmic factories of elements such as fluorine before eventually exploding as supernovae.'
+      },
+      {
+        id: 'm31',
         title: 'Andromeda Galaxy',
-        image: 'images/Anteprime/M31.jpg',
-        type: 'Barred Spiral Galaxy',
-        category: 'Galaxies',
+        catalog: 'M 31',
+        type: 'Spiral Galaxy',
         date: 'Aug 30, 2024',
         integration: '3h 20m',
-        optics: 'Sky-Watcher Evostar 72ED',
-        mount: 'Celestron Advanced VX (AVX)',
-        camera: 'ToupTek ATR294C Pro',
-        guiding: '60mm Guide Scope + ZWO ASI 120MC',
-        filters: 'SVBONY UHC 1.25"',
-        frames: 'Lights: 40 × 300" · Darks: 10 × 300" · Flats: 25 × 2.75" · DarkFlats: 25 × 2.75" (3h 20m)',
-        description: 'Messier 31, the Andromeda Galaxy, is our nearest major galactic neighbor and the largest member of the Local Group. Defined by a luminous central bulge, sweeping dust-laced spiral arms packed with young star clusters, and a vast dark-matter halo, it spans over six full Moons across the autumn sky.',
+        image: 'images/Anteprime/M31.jpg',
+        driveUrl: 'https://drive.google.com/drive/folders/16L3DjLz2gPs651FfS4PEvL_x0uWZl-mI',
+        equipment: 'Sky-Watcher ED 72 · Guide 60mm · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVBONY UHC 1.25"',
+        frames: 'Lights: 40 × 300" · Darks: 10 × 300" · Flats: 25 × 2.75" · DarkFlats: 25 × 2.75" = 3h 20m',
+        rawNote: 'Andromeda_Master.fits',
         featured: false,
-        raw: {
-          format: '.FITS',
-          stage: 'Linear Stack',
-          filename: 'Andromeda_Master.fits',
-          url: 'https://drive.google.com/drive/folders/16L3DjLz2gPs651FfS4PEvL_x0uWZl-mI'
-        },
-        art: { kind: 'spiral', seed: 3109, tilt: 0.42, companion: true }
+        description: 'Our nearest major galactic neighbor and the largest member of the Local Group. Characterized by a luminous central bulge, sweeping dust-laced spiral arms packed with young stars, and a vast dark matter halo.'
       },
       {
-        id: 'm-27',
-        catalog: 'M 27',
+        id: 'm27',
         title: 'Dumbbell Nebula',
-        image: 'images/Anteprime/M27%20finale.jpg',
+        catalog: 'M 27',
         type: 'Planetary Nebula',
-        category: 'Nebulae',
         date: 'Jul 27, 2024',
         integration: '1h 30m',
-        optics: 'Sky-Watcher Evostar 72ED',
-        mount: 'Celestron Advanced VX (AVX)',
-        camera: 'ToupTek ATR294C Pro',
-        guiding: 'SVBONY SV165 + ZWO ASI 120MC',
-        filters: 'SVBONY UHC 1.25"',
-        frames: 'Lights: 30 × 180" · Darks: 10 × 180" · Flats: 25 × 2.75" · DarkFlats: 25 × 2.75" (1h 30m)',
-        description: 'Situated 1,360 light-years away in Vulpecula, Messier 27 is a bright planetary nebula born roughly 10,000 years ago. Its dense gaseous knots stretch tens of millions of kilometers across and hold several Earth masses each, illuminated from within by a compact central white dwarf roughly half the mass of the Sun.',
+        image: 'images/Anteprime/M27 finale.jpg',
+        driveUrl: 'https://drive.google.com/drive/folders/1JGSCu_HwLpK7o7r6KR9M8vKSeY3wnQFN',
+        equipment: 'Sky-Watcher ED 72 · Guide SV165 · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVBONY UHC 1.25"',
+        frames: 'Lights: 30 × 180" · Darks: 10 × 180" · Flats: 25 × 2.75" · DarkFlats: 25 × 2.75" = 1h 30m',
+        rawNote: 'M27_Masterlight.fit',
         featured: false,
-        raw: {
-          format: '.FITS',
-          stage: 'Linear Stack',
-          filename: 'M27_Masterlight.fit',
-          url: 'https://drive.google.com/drive/folders/1JGSCu_HwLpK7o7r6KR9M8vKSeY3wnQFN'
-        },
-        art: { kind: 'dumbbell', seed: 2712 }
+        description: 'A bright planetary nebula 1,360 light-years away in Vulpecula, born roughly 10,000 years ago. Seen from an equatorial perspective, its glowing shell spans 8 arcminutes and reveals dense gas knots and the hot central white dwarf—about 20 times smaller than the Sun yet half its mass.'
       },
       {
-        id: 'm-13',
-        catalog: 'M 13',
+        id: 'm13',
         title: 'Hercules Globular Cluster',
-        image: 'images/Anteprime/ERCOLE.jpg',
-        type: 'Globular Cluster',
-        category: 'Clusters',
+        catalog: 'M 13',
+        type: 'Cluster',
         date: 'May 6, 2024',
         integration: '1h 00m',
-        optics: 'Sky-Watcher Evostar 72ED',
-        mount: 'Celestron Advanced VX (AVX)',
-        camera: 'ToupTek ATR294C Pro',
-        guiding: 'SVBONY SV165 + ZWO ASI 120MC',
-        filters: 'SVBONY UHC 1.25"',
-        frames: 'Lights: 120 × 30" · Darks: 30 × 30" · Flats: 30 × 1.5" · DarkFlats: 100 × 1.5" (1h)',
-        description: 'Messier 13 is an ancient globular cluster in Hercules roughly 22,000 light-years away, packing ~300,000 stars aged 12–13 billion years into a dense gravitational sphere. On November 16, 1974, Frank Drake and the Arecibo Observatory beamed a binary interstellar message toward M 13.',
+        image: 'images/Anteprime/ERCOLE.jpg',
+        driveUrl: 'https://drive.google.com/drive/folders/1pp1AaZlyd6p-VZ9XbtwNUgvN6C8dnySR',
+        equipment: 'Sky-Watcher ED 72 · Guide SV165 · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVBONY UHC 1.25"',
+        frames: 'Lights: 120 × 30" · Darks: 30 × 30" · Flats: 30 × 1.5" · DarkFlats: 100 × 1.5" = 1h 00m',
+        rawNote: 'Hercules.fit',
         featured: false,
-        raw: {
-          format: '.FITS',
-          stage: 'Linear Stack',
-          filename: 'Hercules.fit',
-          url: 'https://drive.google.com/drive/folders/1pp1AaZlyd6p-VZ9XbtwNUgvN6C8dnySR'
-        },
-        art: { kind: 'globular', seed: 1313 }
+        description: 'One of the oldest globular clusters in the Milky Way (12–13 billion years old), packing around 300,000 stars at a distance of 22,000 light-years in Hercules. On November 16, 1974, M13 was the target of the famous Arecibo binary radio message devised by Frank Drake.'
       },
       {
-        id: 'm-57',
-        catalog: 'M 57',
+        id: 'm57',
         title: 'Ring Nebula',
-        image: 'images/Anteprime/Anellofinale.jpg',
+        catalog: 'M 57',
         type: 'Planetary Nebula',
-        category: 'Nebulae',
         date: 'Aug 8, 2023',
-        integration: '11m',
-        optics: 'Celestron C8 XLT',
-        mount: 'Celestron Advanced VX (AVX)',
-        camera: 'ZWO ASI 183MC (Uncooled)',
-        guiding: 'Unguided (15" sub-exposures)',
-        filters: 'SVBONY UHC 1.25"',
-        frames: 'Lights: 45 × 15" · Darks: 16 × 15" · Flats: 25 × 1.0" · DarkFlats: 25 × 1.0" (11m)',
-        description: 'Located ~2,000 light-years away in Lyra, the Ring Nebula (M 57) is the expanding glowing shell cast off by a dying Sun-like star, leaving behind a hot carbon-oxygen white dwarf at its center. In deep exposures, the faint background barred spiral galaxy IC 1296 can be glimpsed just off the ring.',
+        integration: '11m 15s',
+        image: 'images/Anteprime/Anellofinale.jpg',
+        driveUrl: 'https://drive.google.com/drive/folders/1iy_NJKhcrY5Xv7iqo31lTPyC5oihXoBl',
+        equipment: 'Celestron C8 XLT · Celestron AVX · ZWO ASI 183 MC · SVBONY UHC 1.25"',
+        frames: 'Lights: 45 × 15" · Darks: 16 × 15" · Flats: 25 × 1.0" · DarkFlats: 25 × 1.0" = 11m 15s',
+        rawNote: 'Light_Stack_1.fit',
         featured: false,
-        raw: {
-          format: '.FITS',
-          stage: 'Linear Stack',
-          filename: 'Light_Stack_1.fit',
-          url: 'https://drive.google.com/drive/folders/1iy_NJKhcrY5Xv7iqo31lTPyC5oihXoBl'
-        },
-        art: { kind: 'ring', seed: 5714 }
-      },
-      {
-        id: 'moon-series',
-        catalog: 'LUNA',
-        title: 'Lunar Surface Studies',
-        image: 'images/Anteprime/moon.jpg',
-        type: 'Lunar Photography',
-        category: 'Lunar & Planetary',
-        date: '2022 – 2025',
-        integration: 'High-FPS SER Video',
-        optics: 'Celestron C8 XLT',
-        mount: 'Celestron Advanced VX (AVX)',
-        camera: 'ToupTek ATR294C Pro / ZWO ASI 183MC',
-        guiding: 'Lunar Tracking Rate',
-        filters: 'UV/IR Cut',
-        frames: 'High-speed video streams stacked via AutoStakkert! & sharpened with RegiStax wavelets',
-        description: 'A curated ongoing collection of high-resolution lunar terminator mosaics, crater studies, and full-disc lucky-imaging captures acquired through the 203mm Schmidt-Cassegrain.',
-        featured: false,
-        raw: null,
-        art: { kind: 'moon', seed: 9001 }
-      },
-      {
-        id: 'solar-system',
-        catalog: 'PLANETS',
-        title: 'Solar System Series',
-        image: 'images/Anteprime/planets.jpg',
-        type: 'Planetary Photography',
-        category: 'Lunar & Planetary',
-        date: '2022 – 2025',
-        integration: 'High-FPS SER Video',
-        optics: 'Celestron C8 XLT',
-        mount: 'Celestron Advanced VX (AVX)',
-        camera: 'ToupTek ATR294C Pro / ZWO ASI 183MC',
-        guiding: 'Sidereal Tracking Rate',
-        filters: 'UV/IR Cut',
-        frames: 'High-speed ROI video captures processed through PIPP, AutoStakkert! & RegiStax',
-        description: 'Planetary lucky-imaging observations of Jupiter, Saturn, Mars, and inner Solar System targets captured during windows of steady atmospheric seeing from Potenza.',
-        featured: false,
-        raw: null,
-        art: { kind: 'planet', seed: 9002 }
+        description: 'A classic planetary nebula about 2,000 light-years away in Lyra, formed when a Sun-like star exhausted its nuclear fuel and shed its outer layers around a carbon-oxygen white dwarf. To the right of the glowing ring, the distant barred spiral galaxy IC 1296 can be glimpsed.'
       }
     ];
 
     /* =========================================================================
-       2. LUCA'S REAL SOFTWARE & TOOLS REVIEWS (10 APPS FROM NOTION CSV)
+       2. SOFTWARE & TOOLS (10 REVIEWED APPLICATIONS)
        ========================================================================= */
     const SOFTWARE_LIST = [
       {
@@ -1305,7 +1046,7 @@
         archived: false,
         url: 'https://www.zwoastro.com/software/',
         summary: 'Streamlined ZWO suite bundling ASIImg (deep-sky), ASICap (planetary), Live Stacking, ASIFitsView, and VideoStack into a beginner-friendly interface.',
-        review: 'Works exclusively with ZWO ASI devices. Great for getting started quickly, though my comparative stacking tests showed ASI Studio rejects fewer sub-frames at the expense of slightly weaker overall signal in the final master light.'
+        review: 'Works exclusively with ZWO ASI devices. Great for getting started quickly, though comparative stacking tests showed ASI Studio rejects fewer sub-frames at the expense of slightly weaker overall signal in the final master light.'
       },
       {
         name: 'AutoStakkert!',
@@ -1343,58 +1084,79 @@
         price: 'Free (Archived)',
         isPaid: false,
         archived: true,
-        url: 'https://web.archive.org/web/2023/https://sites.google.com/site/astropipp/',
+        url: 'https://github.com/ChrisGarry/PIPP',
         summary: 'Pre-processing utility for centering drifting planetary/lunar targets, cropping wasted black borders, and pre-sorting high-FPS video frames before stacking.',
-        review: 'Does not produce a final stacked image, but dramatically accelerates AutoStakkert! workflows. Official support and the original site were discontinued, though archived builds remain widely used by the community.'
+        review: 'Does not produce a final stacked image, but dramatically accelerates AutoStakkert! workflows. Official support and the original site were discontinued, though archived community repositories remain widely used.'
       }
     ];
 
     /* =========================================================================
-       3. LUCA'S REAL BILINGUAL ARTICLES (EN + IT FROM NOTION EXPORT)
+       3. CLEAN IMAGE HELPERS & FALLBACKS (NO UPLOAD BUTTONS)
        ========================================================================= */
-    const articleFigureImages = {};
-    const figureMetadata = {};
+    function safeURI(path) {
+      return encodeURI(path);
+    }
 
-    function renderFigurePlaceholderHTML(figId) {
-      const meta = figureMetadata[figId];
-      if (!meta) return '';
+    function escapeAttr(str) {
+      return String(str).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    function renderDarkFallbackPlate(label, title) {
       return `
-        <div class="py-12 px-6 text-center flex flex-col items-center justify-center min-h-[200px]">
-          <div class="mono-label text-gallery-sand mb-2">${meta.plateCode}</div>
-          <div class="font-editorial italic text-xl text-gallery-ivory/90 max-w-md leading-snug mb-3">${meta.caption}</div>
-          <div class="font-mono text-[11px] text-gallery-muted break-all max-w-md mb-5">images/${meta.filename}</div>
-          <button onclick="triggerPhotoUpload('fig:${figId}')" class="px-4 py-2 rule-all mono-label text-gallery-sand hover:border-gallery-sand hover:text-gallery-ivory transition-colors">
-            Preview Local Image
-          </button>
+        <div class="w-full h-full min-h-[180px] bg-[#0A0A0C] flex flex-col items-center justify-center p-6 text-center select-none">
+          <div class="mono-label text-[#C8A97E] mb-2">${label}</div>
+          <div class="font-editorial italic text-xl text-[#EAEAEA]/85 max-w-xs leading-snug">${title}</div>
         </div>
       `;
     }
 
-    function handleFigureError(imgEl, figId) {
+    function handleProjectImgError(imgEl, projectId) {
+      const p = PROJECTS.find((item) => item.id === projectId);
+      if (!p) return;
+
+      // Graceful multi-extension fallback (e.g., ic59.jpg -> IC59.jpg -> ic59.png)
+      if (p.altImages && p.altImages.length) {
+        const tried = parseInt(imgEl.dataset.fallbackIdx || '0', 10);
+        if (tried < p.altImages.length) {
+          imgEl.dataset.fallbackIdx = String(tried + 1);
+          imgEl.src = safeURI(p.altImages[tried]);
+          return;
+        }
+      }
+
       imgEl.onerror = null;
       if (imgEl.parentElement) {
-        imgEl.parentElement.innerHTML = renderFigurePlaceholderHTML(figId);
+        imgEl.parentElement.innerHTML = renderDarkFallbackPlate(p.catalog, p.title);
       }
     }
 
-    function buildFigurePlate(figId, plateCode, filename, caption) {
-      figureMetadata[figId] = { plateCode, filename, caption };
-      const imgSrc = articleFigureImages[figId] || `images/${filename}`;
+    function handleFigureImgError(imgEl, plateCode, caption) {
+      imgEl.onerror = null;
+      if (imgEl.parentElement) {
+        imgEl.parentElement.innerHTML = renderDarkFallbackPlate(plateCode, caption);
+      }
+    }
+
+    function buildFigurePlate(plateCode, relPath, caption) {
+      const encodedSrc = safeURI(`images/${relPath}`);
+      const safeCap = escapeAttr(caption);
+      const safeCode = escapeAttr(plateCode);
       return `
         <figure class="my-10 rule-all bg-gallery-surface p-4 sm:p-5">
-          <div id="fig-box-${figId}" class="bg-[#0B0B0D] rule-all overflow-hidden">
-            <img src="${imgSrc}" alt="${caption}" onerror="handleFigureError(this, '${figId}')" class="w-full max-h-[460px] object-contain mx-auto" />
+          <div class="bg-[#0A0A0C] rule-all overflow-hidden">
+            <img src="${encodedSrc}" alt="${safeCap}" onclick="openLightboxUrl('${encodedSrc}', '${safeCap}')" onerror="handleFigureImgError(this, '${safeCode}', '${safeCap}')" class="w-full max-h-[460px] object-contain mx-auto cursor-zoom-in" />
           </div>
           <figcaption class="mt-3 pt-3 rule-t flex flex-wrap items-baseline justify-between gap-3">
             <span class="font-editorial italic text-base text-gallery-stone">${caption}</span>
-            <button onclick="triggerPhotoUpload('fig:${figId}')" class="mono-label text-gallery-sand hover:text-gallery-ivory transition-colors underline underline-offset-4">
-              Preview Local Image
-            </button>
+            <span class="mono-label text-gallery-muted">${plateCode}</span>
           </figcaption>
         </figure>
       `;
     }
 
+    /* =========================================================================
+       4. LUCA'S 4 REAL BILINGUAL ARTICLES (EN + IT)
+       ========================================================================= */
     const ARTICLES = [
       {
         id: 'brera-martians',
@@ -1404,7 +1166,7 @@
         en: {
           category: 'History & Heritage',
           readTime: '9 min read',
-          title: 'Astronomy Before Digital and Martians',
+          title: 'Astronomy before digital and Martians',
           deck: 'A walk through Milan’s Museo Astronomico di Brera (MusAB): from Jesuit origins and 19th-century brass micrometers to Giovanni Schiaparelli’s great Merz refractors and the accidental birth of Martian “canals.”',
           toc: [
             { id: 'brera-origins', label: 'The Origins' },
@@ -1439,7 +1201,7 @@
             <p>
               Schiaparelli served as director from 1862 to 1900, modernizing the observatory by importing two refracting telescopes on German equatorial mounts equipped with German <strong>Merz</strong> lenses—the finest optics of their time.
             </p>
-            ${buildFigurePlate('brera-1', 'Archive Plate 01', 'Brera/schiaparelli.png', 'Photograph of Giovanni Virginio Schiaparelli (Historical Archives of the Brera Observatory).')}
+            ${buildFigurePlate('Archive Plate 01', 'Brera/schiaparelli.png', 'Photograph of Giovanni Virginio Schiaparelli (Historical Archives of the Brera Observatory).')}
 
             <h2 id="brera-gallery">Inside the Instrument Gallery</h2>
             <p>
@@ -1448,54 +1210,54 @@
             <p>
               <strong>Filar micrometers</strong> attach to the eyepiece and use hair-thin silver wires forming a reticle—at least one movable wire driven by a graduated micrometer screw perpendicular to fixed reference wires. By rotating the entire unit around the optical axis with a graduated position circle, astronomers could measure tiny angular separations in double stars or surface features on planets, illuminating the wires at night with external lamps reflected down the tube.
             </p>
-            ${buildFigurePlate('brera-2', 'Archive Plate 02', 'Brera/brera2.png', 'Filar micrometers on display in the Brera Instrument Gallery.')}
+            ${buildFigurePlate('Archive Plate 02', 'Brera/brera2.png', 'Filar micrometers on display in the Brera Instrument Gallery.')}
             <p>
-              The <strong>transit (passage) instrument</strong> is mounted on a rigid east–west horizontal axis so that it sweeps exclusively along the local meridian. By timing the exact instant a star crosses the central vertical wire of its reticle, astronomers calculated right ascension, calibrated sidereal pendulum clocks, and determined geographic longitude differences.
+              The <strong>passage (transit) instrument</strong> is mounted on a rigid east–west horizontal axis so that it sweeps exclusively along the local meridian. By timing the exact instant a star crosses the central vertical wire of its reticle, astronomers calculated right ascension, calibrated sidereal pendulum clocks, and determined geographic longitude differences.
             </p>
-            ${buildFigurePlate('brera-3', 'Archive Plate 03', 'Brera/brera1.png', 'Transit instruments installed in the Flower Dome (Historical Archives of the Brera Observatory).')}
+            ${buildFigurePlate('Archive Plate 03', 'Brera/brera1.png', 'Transit instruments installed in the Flower Dome (Historical Archives of the Brera Observatory).')}
             <p>
               The <strong>chronograph recorder</strong> eliminated human reaction lag by feeding a paper strip at constant speed beneath electromagnet-driven pens: one pen ticked continuously from the master pendulum clock, while a second pen marked the exact instant the observer pressed a key at meridian transit. Alongside these sit the Newtonian tube of the Gualtieri telescope, early spectrographs, an early CCD, planispheres, and precision pendulum clocks.
             </p>
-            ${buildFigurePlate('brera-4', 'Archive Plate 04', 'Brera/brera4.png', 'A mechanical Chronograph Recorder.')}
+            ${buildFigurePlate('Archive Plate 04', 'Brera/brera4.png', 'A mechanical Chronograph Recorder.')}
 
             <h2 id="brera-flower">A Large Flower in Milan</h2>
-            ${buildFigurePlate('brera-5', 'Archive Plate 05', 'Brera/fiore.png', 'Modern structure of the Flower Dome (Cupola a Fiore).')}
+            ${buildFigurePlate('Archive Plate 05', 'Brera/fiore.png', 'Modern structure of the Flower Dome (Cupola a Fiore).')}
             <p>
               The visit continued to the <strong>“Flower Dome”</strong>, built on the very spot where Boscovich erected Brera’s original turret in 1764 (later replaced in 1880 for the 50 cm Merz-Repsold). Severely damaged by aerial bombing on the night of August 7–8, 1943, it was rebuilt in 1956 for the Observatory’s Chronometry Center with an ingenious non-rotating cover of four triangular hydraulic metal “petals” that opened outward to expose north–south and east–west observing slits.
             </p>
-            ${buildFigurePlate('brera-6', 'Archive Plate 06', 'Brera/fiore2.png', 'Detail of the hydraulic opening mechanism of the Flower Dome.')}
-            ${buildFigurePlate('brera-6b', 'Archive Plate 07', 'Brera/brera6.png', 'The effects of the aerial bombardment that hit the Brera Palace on the night of August 7–8, 1943.')}
+            ${buildFigurePlate('Archive Plate 06', 'Brera/fiore2.png', 'Detail of the hydraulic opening mechanism of the Flower Dome.')}
+            ${buildFigurePlate('Archive Plate 07', 'Brera/brera6.png', 'The effects of the aerial bombardment that hit the Brera Palace on the night of August 7–8, 1943.')}
             <p>
               After the Timekeeping Center closed in 1971, architect Adalberto Caccia Dominioni restored the dome in 1995 as a conference room, permanently locking the four petals half-open with portholes for daylight. Today it hosts INAF educational and public outreach events.
             </p>
 
             <h2 id="brera-schiaparelli">The Schiaparelli Dome</h2>
-            ${buildFigurePlate('brera-7', 'Archive Plate 08', 'Brera/brera.png', 'Exterior view of the Schiaparelli Dome against the Milan skyline.')}
+            ${buildFigurePlate('Archive Plate 08', 'Brera/brera.png', 'Exterior view of the Schiaparelli Dome against the Milan skyline.')}
             <p>
               Stepping out onto the observatory rooftop led us into the <strong>Schiaparelli Dome</strong>, constructed between 1873 and 1874 to house an 8-inch (218 mm) Merz refractor ordered in 1862, with a focal length of <strong>3.15 meters (f/14.5)</strong> and a mahogany-veneered fir optical tube resting on a 3.2-meter stone pier isolated from the wooden dome floor.
             </p>
-            ${buildFigurePlate('brera-8', 'Field Photo 09', 'Brera/brera11.jpeg', 'The 22 cm Merz Refractor inside the Schiaparelli Dome.')}
+            ${buildFigurePlate('Field Photo 09', 'Brera/brera11.jpeg', 'The 22 cm Merz Refractor inside the Schiaparelli Dome.')}
             <p>
               Its automatic sidereal tracking ran purely on gravity: two heavy lead-filled brass cylinders hung from cables wound around drums, turning a worm gear connected to the hour axis and governed by spinning brass brake discs. Every fifteen minutes the weights had to be wound back up by hand. Despite weighing roughly 300 kg, fine balance and steel rollers allowed smooth slewing, with jointed rods enabling manual fine corrections without removing the eye from the eyepiece—though Schiaparelli often complained about its drift.
             </p>
-            ${buildFigurePlate('brera-9a', 'Field Photo 10', 'Brera/brera9.jpeg', 'Details of the oil lamp holders mounted on the mahogany optical tube.')}
-            ${buildFigurePlate('brera-9', 'Field Photo 11', 'Brera/brera10.jpeg', 'Details of the gravity-driven brass gear and tracking regulator.')}
+            ${buildFigurePlate('Field Photo 10', 'Brera/brera9.jpeg', 'Details of the oil lamp holders mounted on the mahogany optical tube.')}
+            ${buildFigurePlate('Field Photo 11', 'Brera/brera10.jpeg', 'Details of the gravity-driven brass gear and tracking regulator.')}
 
             <h2 id="brera-giant">A Giant Telescope and the Birth of the Martians</h2>
             <p>
               The true jewel of Brera’s history is the monumental <strong>Merz-Repsold refractor</strong>—49 cm (18 French inches) of aperture and <strong>6.98 meters of focal length (f/14.3)</strong>—requested by Schiaparelli in 1878 and funded by an act of Parliament for 250,000 Italian lire (~€1 million today). The lens was crafted by Merz in Munich and the precision German equatorial mount by Repsold in Hamburg (with Merz also supplying a 16 cm refractor as a price adjustment, mounted in Padua by Giuseppe Cavignato).
             </p>
-            ${buildFigurePlate('brera-10', 'Archive Plate 12', 'Brera/brera8.png', 'The 49 cm Merz-Repsold refractor around 1925.')}
-            ${buildFigurePlate('brera-10b', 'Archive Plate 13', 'Brera/brera3.jpg', 'The Merz-Cavignato refractor in the dome on the western terrace beside the Merz-Repsold dome.')}
+            ${buildFigurePlate('Archive Plate 12', 'Brera/brera8.png', 'The 49 cm Merz-Repsold refractor around 1925.')}
+            ${buildFigurePlate('Archive Plate 13', 'Brera/brera3.jpg', 'The Merz-Cavignato refractor in the dome on the western terrace beside the Merz-Repsold dome.')}
             <p>
               Starting in 1877, Schiaparelli mapped Mars with the rigor of a cartographer, charting 62 surface features with the filar micrometer to build the first complete Martian planisphere—using yellow or orange filters to tame the blue chromatic fringe of 19th-century achromats. He named linear features <em>“canali”</em> (natural channels), which English translations rendered as <strong>“canals”</strong>, igniting a worldwide frenzy over intelligent Martian civilizations—a speculation Schiaparelli never endorsed scientifically.
             </p>
-            ${buildFigurePlate('brera-11', 'Archive Plate 14', 'Brera/manifesto.jpg', 'Cover of La Domenica del Corriere dedicated to Schiaparelli upon his retirement in October 1900.')}
+            ${buildFigurePlate('Archive Plate 14', 'Brera/manifesto.jpg', 'Cover of La Domenica del Corriere dedicated to Schiaparelli upon his retirement in October 1900.')}
             <p>
               Driven out of Milan by growing smog and light pollution, the Merz-Repsold was relocated to Merate in 1936, decommissioned in the 1960s, and finally restored starting in 2010. Today it stands preserved in its dedicated gallery at Milan’s Leonardo da Vinci National Museum of Science and Technology (MNST).
             </p>
-            ${buildFigurePlate('brera-11b', 'Archive Plate 15', 'Brera/brera5.jpg', 'The Merz-Repsold refractor installed in its new dome at Merate.')}
-            ${buildFigurePlate('brera-12', 'Field Photo 16', 'Brera/brera7.png', 'The restored Merz-Repsold refractor on permanent display at MNST.')}
+            ${buildFigurePlate('Archive Plate 15', 'Brera/brera5.jpg', 'The Merz-Repsold refractor installed in its new dome at Merate.')}
+            ${buildFigurePlate('Field Photo 16', 'Brera/brera7.png', 'The restored Merz-Repsold refractor on permanent display at MNST.')}
 
             <h2 id="brera-conclusions">Conclusions</h2>
             <blockquote class="my-8 pl-6 border-l border-gallery-sand font-editorial italic text-2xl text-gallery-ivory leading-snug font-light">
@@ -1541,7 +1303,7 @@
             <p>
               Nel 1773 passò sotto il controllo dello Stato austriaco e con Napoleone I divenne Istituto Nazionale di Astronomia durante la Repubblica Cisalpina. Attorno al 1860, dopo un periodo di stagnazione, si decise di risollevare la struttura nominando direttore l’astronomo <strong>Giovanni Virginio Schiaparelli</strong> (in carica dal 1862 al 1900), che riammodernò il parco strumenti importando due rifrattori su montatura equatoriale alla tedesca con lenti <strong>Merz</strong>, all’epoca le migliori ottiche in circolazione.
             </p>
-            ${buildFigurePlate('brera-1', 'Tavola 01', 'Brera/schiaparelli.png', 'Fotografia di Giovanni Virginio Schiaparelli (Archivio storico dell’Osservatorio di Brera).')}
+            ${buildFigurePlate('Tavola 01', 'Brera/schiaparelli.png', 'Fotografia di Giovanni Virginio Schiaparelli (Archivio storico dell’Osservatorio di Brera).')}
 
             <h2 id="brera-gallery">Dentro la Galleria degli Strumenti</h2>
             <p>
@@ -1550,51 +1312,51 @@
             <p>
               I <strong>micrometri filari</strong>, applicati all’oculare per misurare distanze angolari piccolissime tra stelle doppie o dettagli planetari grazie a sottilissimi fili d’argento mossi da una vite micrometrica graduata e illuminati di notte da lampade esterne.
             </p>
-            ${buildFigurePlate('brera-2', 'Tavola 02', 'Brera/brera2.png', 'Dei micrometri filari esposti nella Galleria degli Strumenti.')}
+            ${buildFigurePlate('Tavola 02', 'Brera/brera2.png', 'Dei micrometri filari esposti nella Galleria degli Strumenti.')}
             <p>
               Lo <strong>strumento dei passaggi</strong>, montato su un asse orizzontale est–ovest per muoversi esclusivamente lungo il meridiano locale e rilevare l’istante esatto del transito di una stella, fondamentale per calcolare l’ascensione retta, regolare gli orologi a tempo siderale e determinare le longitudini.
             </p>
-            ${buildFigurePlate('brera-3', 'Tavola 03', 'Brera/brera1.png', 'Gli strumenti dei passaggi installati nella Cupola a Fiore (Archivio storico di Brera).')}
+            ${buildFigurePlate('Tavola 03', 'Brera/brera1.png', 'Gli strumenti dei passaggi installati nella Cupola a Fiore (Archivio storico di Brera).')}
             <p>
               Il <strong>cronografo registratore</strong>, che eliminava l’errore umano facendo scorrere una striscia di carta a velocità costante sotto punte azionate da elettromagneti: una collegata al pendolo dell’orologio principale, l’altra premuta dall’osservatore al passaggio dell’astro. La galleria ospita inoltre il tubo Newton del telescopio Gualtieri, vari spettrografi, una vecchia CCD, planisferi e orologi a pendolo.
             </p>
-            ${buildFigurePlate('brera-4', 'Tavola 04', 'Brera/brera4.png', 'Un Cronografo Registratore.')}
+            ${buildFigurePlate('Tavola 04', 'Brera/brera4.png', 'Un Cronografo Registratore.')}
 
             <h2 id="brera-flower">Un grande Fiore a Milano</h2>
-            ${buildFigurePlate('brera-5', 'Tavola 05', 'Brera/fiore.png', 'Struttura moderna della Cupola a Fiore.')}
+            ${buildFigurePlate('Tavola 05', 'Brera/fiore.png', 'Struttura moderna della Cupola a Fiore.')}
             <p>
               La visita è proseguita con la <strong>“Cupola a Fiore”</strong>, eretta dove Boscovich costruì la torretta originale nel 1764 (poi smantellata da Schiaparelli nel 1880 per il Merz-Repsold da 50 cm). Gravemente danneggiata dai bombardamenti della notte tra il 7 e l’8 agosto 1943, fu ricostruita nel 1956 per il Centro di Cronometria con quattro piastre metalliche triangolari ad apertura idraulica simili ai petali di un fiore. Ristrutturata nel 1995 dall’architetto Adalberto Caccia Dominioni, oggi ospita conferenze ed eventi divulgativi dell’INAF.
             </p>
-            ${buildFigurePlate('brera-6', 'Tavola 06', 'Brera/fiore2.png', 'Particolare del meccanismo idraulico di apertura della Cupola a Fiore.')}
-            ${buildFigurePlate('brera-6b', 'Tavola 07', 'Brera/brera6.png', 'Gli effetti del bombardamento aereo che colpì Palazzo di Brera la notte tra il 7 e l’8 agosto 1943.')}
+            ${buildFigurePlate('Tavola 06', 'Brera/fiore2.png', 'Particolare del meccanismo idraulico di apertura della Cupola a Fiore.')}
+            ${buildFigurePlate('Tavola 07', 'Brera/brera6.png', 'Gli effetti del bombardamento aereo che colpì Palazzo di Brera la notte tra il 7 e l’8 agosto 1943.')}
 
             <h2 id="brera-schiaparelli">La Cupola Schiaparelli</h2>
-            ${buildFigurePlate('brera-7', 'Tavola 08', 'Brera/brera.png', 'Vista esterna della Cupola Schiaparelli con lo skyline di Milano.')}
+            ${buildFigurePlate('Tavola 08', 'Brera/brera.png', 'Vista esterna della Cupola Schiaparelli con lo skyline di Milano.')}
             <p>
               Percorrendo il tetto dell’osservatorio siamo entrati nella <strong>Cupola Schiaparelli</strong> (1873–1874), costruita per il rifrattore <strong>Merz da 8 pollici francesi (218 mm)</strong> e <strong>3,15 metri di focale (f/14,5)</strong>, con tubo in legno d’abete impiallacciato in mogano poggiato su una colonna in pietra alta 3,2 metri indipendente dal pavimento.
             </p>
-            ${buildFigurePlate('brera-8', 'Foto sul campo 09', 'Brera/brera11.jpeg', 'Il Telescopio Merz da 22 cm nella Cupola Schiaparelli.')}
+            ${buildFigurePlate('Foto sul campo 09', 'Brera/brera11.jpeg', 'Il Telescopio Merz da 22 cm nella Cupola Schiaparelli.')}
             <p>
               L’inseguimento automatico era azionato da due cilindri di ottone riempiti di piombo appesi a cavi metallici, con una carica di circa quindici minuti e un regolatore a dischi rotanti. Nonostante il peso di circa 300 kg, il bilanciamento e i rulli d’acciaio rendevano fluido il puntamento, con aste snodate per le correzioni fini senza staccare l’occhio dall’oculare — anche se Schiaparelli si lamentava spesso della necessità di regolarlo frequentemente.
             </p>
-            ${buildFigurePlate('brera-9a', 'Foto sul campo 10', 'Brera/brera9.jpeg', 'Dettaglio dei porta lampade ad olio lungo il tubo in mogano.')}
-            ${buildFigurePlate('brera-9', 'Foto sul campo 11', 'Brera/brera10.jpeg', 'Dettagli del sistema di inseguimento meccanico a pesi.')}
+            ${buildFigurePlate('Foto sul campo 10', 'Brera/brera9.jpeg', 'Dettaglio dei porta lampade ad olio lungo il tubo in mogano.')}
+            ${buildFigurePlate('Foto sul campo 11', 'Brera/brera10.jpeg', 'Dettagli del sistema di inseguimento meccanico a pesi.')}
 
             <h2 id="brera-giant">Un Telescopio gigante e la nascita dei Marziani</h2>
             <p>
               Il vero fiore all’occhiello è l’enorme <strong>rifrattore Merz-Repsold</strong> da <strong>49 cm di apertura e 6,98 m di focale (f/14,3)</strong>, richiesto da Schiaparelli nel 1878 e finanziato dal Parlamento con 250.000 lire (circa un milione di euro attuali), con lente costruita da Merz a Monaco e montatura da Repsold ad Amburgo.
             </p>
-            ${buildFigurePlate('brera-10', 'Tavola 12', 'Brera/brera8.png', 'Il Merz-Repsold attorno al 1925.')}
-            ${buildFigurePlate('brera-10b', 'Tavola 13', 'Brera/brera3.jpg', 'Il rifrattore Merz-Cavignato nella cupola sul terrazzino occidentale a lato del Merz-Repsold.')}
+            ${buildFigurePlate('Tavola 12', 'Brera/brera8.png', 'Il Merz-Repsold attorno al 1925.')}
+            ${buildFigurePlate('Tavola 13', 'Brera/brera3.jpg', 'Il rifrattore Merz-Cavignato nella cupola sul terrazzino occidentale a lato del Merz-Repsold.')}
             <p>
               Dal 1877 Schiaparelli esplorò Marte con la meticolosità di un cartografo, identificando 62 strutture superficiali e creando il primo planisfero completo del pianeta (usando filtri gialli o arancioni per ridurre il cromatismo blu degli obiettivi acromatici). I suoi celebri <em>“canali”</em> — tradotti in inglese come <em>“canals”</em> anziché <em>“channels”</em> — scatenarono il mito della vita marziana, pur senza mai essere rivendicati da Schiaparelli come opere artificiali.
             </p>
-            ${buildFigurePlate('brera-11', 'Tavola 14', 'Brera/manifesto.jpg', 'La copertina de La Domenica del Corriere dedicata a Schiaparelli nell’ottobre 1900.')}
+            ${buildFigurePlate('Tavola 14', 'Brera/manifesto.jpg', 'La copertina de La Domenica del Corriere dedicata a Schiaparelli nell’ottobre 1900.')}
             <p>
               Trasferito a Merate nel 1936 a causa dello smog e dell’inquinamento luminoso di Milano, dismesso negli anni ’60 e restaurato a partire dal 2010, il Merz-Repsold è oggi esposto in una galleria dedicata presso il Museo Nazionale della Scienza e della Tecnologia Leonardo da Vinci (MNST).
             </p>
-            ${buildFigurePlate('brera-11b', 'Tavola 15', 'Brera/brera5.jpg', 'Il rifrattore Merz-Repsold installato nella sua nuova cupola a Merate.')}
-            ${buildFigurePlate('brera-12', 'Foto sul campo 16', 'Brera/brera7.png', 'Il Merz-Repsold restaurato al MNST di Milano.')}
+            ${buildFigurePlate('Tavola 15', 'Brera/brera5.jpg', 'Il rifrattore Merz-Repsold installato nella sua nuova cupola a Merate.')}
+            ${buildFigurePlate('Foto sul campo 16', 'Brera/brera7.png', 'Il Merz-Repsold restaurato al MNST di Milano.')}
 
             <h2 id="brera-conclusions">Conclusioni</h2>
             <blockquote class="my-8 pl-6 border-l border-gallery-sand font-editorial italic text-2xl text-gallery-ivory leading-snug font-light">
@@ -1614,7 +1376,7 @@
         en: {
           category: "Beginner's Guide · Part I",
           readTime: '5 min read',
-          title: 'A Complete Guide to Buying Your First Telescope — Part I: The Basics',
+          title: 'Buying Your First Telescope — Part 1: The Basics',
           deck: 'How to dodge “hobby-killer” instruments and master the three numbers that define every telescope: aperture diameter, focal length, and focal ratio—with a little help from Mr. Spock.',
           toc: [
             { id: 'p1-intro', label: 'Avoiding the Hobby-Killer' },
@@ -1637,7 +1399,7 @@
             <p>
               Online you will find plenty of so-called <strong><em>“hobby-killer”</em></strong> instruments—telescopes that look promising in product photos yet turn out to be little more than unstable toys unsuitable for a beginner, and sometimes frustrating even for an experienced observer.
             </p>
-            ${buildFigurePlate('p1-lego-1', 'Illustration 01 · Pop Interlude', 'Telescopi/lego1.png', 'Extremely accurate image of an astrophile undecided about which telescope to buy.')}
+            ${buildFigurePlate('Illustration 01', 'Telescopi/lego1.png', 'Extremely accurate image of an astrophile undecided about which telescope to buy.')}
 
             <blockquote class="my-8 pl-6 border-l border-gallery-sand font-editorial italic text-2xl sm:text-3xl text-gallery-ivory leading-snug font-light">
               “What do I want to observe? What fascinates me most about the night sky?”
@@ -1650,7 +1412,7 @@
             <p>
               The diameter (aperture) of a telescope is the width of the objective lens (in refractors) or primary mirror (in reflectors). It determines how much light the instrument can gather.
             </p>
-            ${buildFigurePlate('p1-diameters', 'Diagram 02', 'Telescopi/confronto.jpeg', 'Comparison of telescopes with different aperture diameters.')}
+            ${buildFigurePlate('Diagram 02', 'Telescopi/confronto.jpeg', 'Comparison of telescopes with different aperture diameters.')}
             <p>
               Think of aperture like the width of a rain bucket: the wider the opening, the more photons it collects. For faint deep-sky targets such as galaxies and nebulae, larger aperture translates directly into more detail and contrast.
             </p>
@@ -1666,7 +1428,7 @@
               Magnification = Telescope Focal Length &divide; Eyepiece Focal Length<br/>
               <span class="text-gallery-sand">Example: 1000 mm &divide; 5 mm eyepiece = 200&times;</span>
             </div>
-            ${buildFigurePlate('p1-focal-scheme', 'Diagram 03', 'Telescopi/schema.png', 'Basic diagram of focal length and light convergence inside a telescope.')}
+            ${buildFigurePlate('Diagram 03', 'Telescopi/schema.png', 'Basic diagram of focal length and light convergence inside a telescope.')}
 
             <h2 id="p1-ratio">The Focal Ratio</h2>
             <p>
@@ -1677,7 +1439,7 @@
               <li><strong>High focal ratios (f/10, f/12, f/14) — “Slow” optics:</strong> require longer exposures for deep-sky work, but excel at high-resolution lunar and planetary imaging.</li>
               <li><strong>Dedicated astrographs (f/&lt;3):</strong> engineered exclusively for photography and unsuitable for traditional visual observing.</li>
             </ul>
-            ${buildFigurePlate('p1-spock', 'Illustration 04 · Star Trek LEGO', 'Telescopi/spock.png', 'Mr. Spock taking his first astrophotography session (he used a low focal ratio telescope).')}
+            ${buildFigurePlate('Illustration 04 · Star Trek LEGO', 'Telescopi/spock.png', 'Mr. Spock taking his first astrophotography session (he used a low focal ratio telescope).')}
             <p>
               For visual observing alone, focal ratio does not alter perceived image brightness at equal magnification. In <strong>Part II</strong>, we compare the major optical designs—refractors, reflectors, and catadioptrics—to see which tube fits your sky.
             </p>
@@ -1686,7 +1448,7 @@
         it: {
           category: 'Guida Principianti · Parte I',
           readTime: '5 min di lettura',
-          title: 'La Guida Completa all’Acquisto del Primo Telescopio — Parte I: Le Basi',
+          title: 'Acquisto del Primo Telescopio — Parte 1: Le Basi',
           deck: 'Come evitare gli strumenti “ammazza-hobby” e padroneggiare i tre numeri che definiscono ogni telescopio: diametro, lunghezza focale e rapporto focale — con l’aiuto del signor Spock.',
           toc: [
             { id: 'p1-intro', label: 'Evitare gli Ammazza-Hobby' },
@@ -1709,7 +1471,7 @@
             <p>
               Sul web si trovano molti strumenti cosiddetti <strong><em>“ammazza-hobby”</em></strong>: telescopi che, pur sembrando promettenti, si rivelano poco più che giocattoli o dispositivi inadatti a un neofita… e talvolta persino a un utente esperto.
             </p>
-            ${buildFigurePlate('p1-lego-1', 'Illustrazione 01 · Intermezzo Pop', 'Telescopi/lego1.png', 'Immagine estremamente accurata di un astrofilo indeciso sul telescopio da comprare.')}
+            ${buildFigurePlate('Illustrazione 01', 'Telescopi/lego1.png', 'Immagine estremamente accurata di un astrofilo indeciso sul telescopio da comprare.')}
 
             <blockquote class="my-8 pl-6 border-l border-gallery-sand font-editorial italic text-2xl sm:text-3xl text-gallery-ivory leading-snug font-light">
               “Cosa voglio osservare? Cosa mi affascina di più del cielo?”
@@ -1722,7 +1484,7 @@
             <p>
               Il diametro è la grandezza della lente (nei rifrattori) o dello specchio primario (nei riflettori) e determina quanta luce il telescopio può raccogliere.
             </p>
-            ${buildFigurePlate('p1-diameters', 'Schema 02', 'Telescopi/confronto.jpeg', 'Schema di telescopi con diametri differenti.')}
+            ${buildFigurePlate('Schema 02', 'Telescopi/confronto.jpeg', 'Schema di telescopi con diametri differenti.')}
             <p>
               Immagina il diametro come un secchio: più grande è l’apertura, più luce riesce a raccogliere, fondamentale per galassie e nebulose. Il diametro fissa anche il massimo ingrandimento teorico, pari circa a <strong>2 &times; diametro in mm</strong> (un 150 mm arriva teoricamente a 300&times;), ma nella pratica il <em>seeing</em> atmosferico fa sì che ingrandimenti medi o bassi restituiscano spesso immagini più nitide, stabili e luminose.
             </p>
@@ -1735,7 +1497,7 @@
               Ingrandimento = Focale Telescopio &divide; Focale Oculare<br/>
               <span class="text-gallery-sand">Esempio: 1000 mm &divide; oculare da 5 mm = 200&times;</span>
             </div>
-            ${buildFigurePlate('p1-focal-scheme', 'Schema 03', 'Telescopi/schema.png', 'Schema di funzionamento e percorso ottico di un telescopio.')}
+            ${buildFigurePlate('Schema 03', 'Telescopi/schema.png', 'Schema di funzionamento e percorso ottico di un telescopio.')}
 
             <h2 id="p1-ratio">Il Rapporto Focale</h2>
             <p>
@@ -1746,7 +1508,7 @@
               <li><strong>Rapporti alti (f/10, f/12, f/14) — Ottiche “lente”:</strong> richiedono pose più lunghe nel deep-sky, ma offrono alta risoluzione su Luna e pianeti.</li>
               <li><strong>Astrografi (f/&lt;3):</strong> progettati esclusivamente per la fotografia astronomica, non adatti al visuale tradizionale.</li>
             </ul>
-            ${buildFigurePlate('p1-spock', 'Illustrazione 04 · Star Trek LEGO', 'Telescopi/spock.png', 'Il signor Spock mentre è alle prese con la sua prima sessione di astrofotografia (ha usato un telescopio veloce).')}
+            ${buildFigurePlate('Illustrazione 04 · Star Trek LEGO', 'Telescopi/spock.png', 'Il signor Spock mentre è alle prese con la sua prima sessione di astrofotografia (ha usato un telescopio veloce).')}
             <p>
               Nel visuale il rapporto focale non cambia la luminosità percepita a parità di ingrandimento. Nella <strong>Parte II</strong> confrontiamo tutti i principali schemi ottici con i loro pro e contro.
             </p>
@@ -1761,7 +1523,7 @@
         en: {
           category: "Beginner's Guide · Part II",
           readTime: '6 min read',
-          title: 'A Complete Guide to Buying Your First Telescope — Part II: Optical Schemes',
+          title: 'Buying Your First Telescope — Part 2: Optical Schemes',
           deck: 'Refractors, reflectors, and catadioptrics decoded—plus a candid warning about Bird-Jones hobby-killers, Captain Kirk’s off-duty telescope, and a complete comparison table.',
           toc: [
             { id: 'p2-refractors', label: 'Refractors (Ach & APO)' },
@@ -1787,24 +1549,23 @@
             <p>
               Refractors use glass lenses as their primary optical elements—direct heirs to Galileo’s telescope. The most affordable type is the <strong>Fraunhofer Achromatic doublet</strong>, which suffers from <em>chromatic aberration</em>: blue and red wavelengths focus at slightly different points, creating colored fringes around bright objects like planets.
             </p>
-            ${buildFigurePlate('p2-ach-apo', 'Diagram 01', 'Telescopi/schema2.jpg', 'Optical schemes of an Achromatic (top) and Apochromatic (bottom) refractor.')}
+            ${buildFigurePlate('Diagram 01', 'Telescopi/schema2.jpg', 'Optical schemes of an Achromatic (top) and Apochromatic (bottom) refractor.')}
             <p>
               <strong>Apochromatic (APO) refractors</strong>—doublets, triplets, or quintuplets using ED glass—virtually eliminate color fringing. They are versatile across visual and photographic work, though cost rises steeply past 150–200 mm aperture.
             </p>
-            ${buildFigurePlate('p2-apo', 'Equipment Plate 02', 'Telescopi/rifrattore.png', 'An Apochromatic (APO) refractor optical tube.')}
+            ${buildFigurePlate('Equipment Plate 02', 'Telescopi/rifrattore.png', 'An Apochromatic (APO) refractor optical tube.')}
 
             <h2 id="p2-reflectors">Reflectors</h2>
             <p>
               Reflectors replace expensive large lenses with mirrors. The classic <strong>Newtonian</strong> pairs a parabolic primary mirror at the base of the tube with a 45&deg; flat secondary mirror directing light to the side focuser—delivering huge apertures (even 300 mm+) at accessible prices, though requiring regular mirror alignment (<em>collimation</em>).
             </p>
 
-            <!-- Editorial Warning Callout -->
             <div class="my-8 p-6 rule-all bg-gallery-surface border-l-2 border-l-gallery-sand">
               <div class="mono-label text-gallery-sand mb-2">Warning &middot; Newton-Bird-Jones: The Hobby-Killers</div>
-              <p class="!mb-3 !text-sm">
+              <p class="!mb-3 !text-base">
                 A compact variant known as the <strong>Newton-Bird-Jones</strong> hides an internal Barlow lens (usually 2&times;) right behind the secondary mirror to squeeze a long focal length into a short tube. In practice it is a collimation nightmare, because the corrector lens must be removed just to align the mirrors.
               </p>
-              <p class="!mb-0 !text-sm !text-gallery-ivory">
+              <p class="!mb-0 !text-base !text-gallery-ivory">
                 <em>I speak from personal experience: my first telescope was a Celestron PowerSeeker 127 and I often wanted to throw it off the balcony (I live on the third floor). You will find plenty of warnings online—including the entire <strong>r/dontbuyapowerseeker</strong> subreddit.</em>
               </p>
             </div>
@@ -1812,16 +1573,16 @@
             <p>
               More advanced reflectors such as <strong>Cassegrain</strong> (parabolic mirrors) and <strong>Ritchey-Chrétien (RC)</strong> (hyperbolic mirrors correcting spherical aberration) use a perforated primary mirror and are primarily tailored for advanced deep-sky astrophotography.
             </p>
-            ${buildFigurePlate('p2-rc', 'Equipment Plate 03', 'Telescopi/mak.png', 'A Ritchey-Chrétien (RC) optical tube.')}
+            ${buildFigurePlate('Equipment Plate 03', 'Telescopi/mak.png', 'A Ritchey-Chrétien (RC) optical tube.')}
 
             <h2 id="p2-catadioptric">Catadioptrics</h2>
             <p>
               Catadioptric designs combine mirrors and corrective lenses—most notably <strong>Schmidt-Cassegrain (SC)</strong> and <strong>Maksutov-Cassegrain (Mak)</strong> telescopes. Sealed, compact, and holding collimation well, they excel at visual and planetary work, though their long cooldown times (up to 2 hours) and slow native focal ratios (f/10 for SCs, f/12 for Maks) mean deep-sky photography benefits strongly from focal reducers/flatteners and accurate autoguiding.
             </p>
-            ${buildFigurePlate('p2-sc', 'Equipment Plate 04', 'Telescopi/sc.png', 'An 11-inch Schmidt-Cassegrain optical tube assembly (OTA).')}
+            ${buildFigurePlate('Equipment Plate 04', 'Telescopi/sc.png', 'An 11-inch Schmidt-Cassegrain optical tube assembly (OTA).')}
 
             <h2 id="p2-summary">Conclusions &amp; Comparison</h2>
-            ${buildFigurePlate('p2-kirk', 'Illustration 05 · Star Trek LEGO', 'Telescopi/kirk.png', 'Few people know that Captain Kirk loves discovering new worlds with his amateur telescope when off duty.')}
+            ${buildFigurePlate('Illustration 05 · Star Trek LEGO', 'Telescopi/kirk.png', 'Few people know that Captain Kirk loves discovering new worlds with his amateur telescope when off duty.')}
             <p>
               There is no “absolute best” optical design—only the one aligned with how you observe. Use the reference matrix below before moving on to <strong>Part III: Mounts</strong>.
             </p>
@@ -1887,7 +1648,7 @@
         it: {
           category: 'Guida Principianti · Parte II',
           readTime: '6 min di lettura',
-          title: 'La Guida Completa all’Acquisto del Primo Telescopio — Parte II: Schemi Ottici',
+          title: 'Acquisto del Primo Telescopio — Parte 2: Schemi Ottici',
           deck: 'Rifrattori, riflettori e catadiottrici spiegati con chiarezza — con un avviso spassionato sui Newton Bird-Jones, il telescopio del Capitano Kirk e la tabella riassuntiva completa.',
           toc: [
             { id: 'p2-refractors', label: 'Rifrattori (Acr & APO)' },
@@ -1913,11 +1674,11 @@
             <p>
               Utilizzano lenti come elementi principali e sono gli eredi diretti del cannocchiale di Galileo. La versione più economica è il <strong>Rifrattore Acromatico di Fraunhofer</strong>, che soffre però di <em>aberrazione cromatica</em> (frange blu e rosse attorno agli oggetti luminosi).
             </p>
-            ${buildFigurePlate('p2-ach-apo', 'Schema 01', 'Telescopi/schema2.jpg', 'Schemi ottici di un telescopio Acromatico (in alto) e di un Apocromatico (in basso).')}
+            ${buildFigurePlate('Schema 01', 'Telescopi/schema2.jpg', 'Schemi ottici di un telescopio Acromatico (in alto) e di un Apocromatico (in basso).')}
             <p>
               I <strong>Rifrattori Apocromatici (APO)</strong>, doppietti, tripletti o quintupletti in vetro ED, eliminano quasi del tutto il cromatismo: sono versatili sia in visuale che in astrofotografia, ma il costo cresce rapidamente oltre i 150–200 mm.
             </p>
-            ${buildFigurePlate('p2-apo', 'Tavola 02', 'Telescopi/rifrattore.png', 'Un telescopio rifrattore Apocromatico (APO).')}
+            ${buildFigurePlate('Tavola 02', 'Telescopi/rifrattore.png', 'Un telescopio rifrattore Apocromatico (APO).')}
 
             <h2 id="p2-reflectors">Riflettori</h2>
             <p>
@@ -1926,10 +1687,10 @@
 
             <div class="my-8 p-6 rule-all bg-gallery-surface border-l-2 border-l-gallery-sand">
               <div class="mono-label text-gallery-sand mb-2">Attenzione &middot; Newton-Bird-Jones: l’Ammazza-Hobby</div>
-              <p class="!mb-3 !text-sm">
+              <p class="!mb-3 !text-base">
                 Il <strong>Newton-Bird-Jones</strong> inserisce una lente di Barlow (di solito 2&times;) subito dopo il secondario per avere una lunga focale in un tubo corto. In pratica è un incubo: la lente rende la collimazione complicatissima anche per i più esperti.
               </p>
-              <p class="!mb-0 !text-sm !text-gallery-ivory">
+              <p class="!mb-0 !text-base !text-gallery-ivory">
                 <em>Parlo per esperienza personale: il mio primo telescopio era un Celestron PowerSeeker 127 e spesso ho voluto lanciarlo dal balcone (abito al terzo piano). Su Internet troverete moltissimi avvertimenti, incluso il subreddit <strong>r/dontbuyapowerseeker</strong>.</em>
               </p>
             </div>
@@ -1937,16 +1698,16 @@
             <p>
               Schemi più avanzati come <strong>Cassegrain</strong> (specchi parabolici) e <strong>Ritchey-Chrétien (RC)</strong> (specchi iperbolici) sfruttano un primario forato e sono pensati soprattutto per l’astrofotografia avanzata.
             </p>
-            ${buildFigurePlate('p2-rc', 'Tavola 03', 'Telescopi/mak.png', 'Un telescopio Ritchey-Chrétien.')}
+            ${buildFigurePlate('Tavola 03', 'Telescopi/mak.png', 'Un telescopio Ritchey-Chrétien.')}
 
             <h2 id="p2-catadioptric">Catadiottrici</h2>
             <p>
               Combinano specchi e lenti: i più comuni sono <strong>Schmidt-Cassegrain (SC)</strong> e <strong>Maksutov-Cassegrain (Mak)</strong>. Compatti, chiusi e stabili nella collimazione, brillano su Luna e pianeti, ma hanno lunghi tempi di acclimatazione (fino a 2 ore) e rapporti focali lenti (f/10 e f/12): per il deep-sky giovano molto di riduttori/spianatori e autoguida precisa.
             </p>
-            ${buildFigurePlate('p2-sc', 'Tavola 04', 'Telescopi/sc.png', 'Uno Schmidt-Cassegrain da 11”.')}
+            ${buildFigurePlate('Tavola 04', 'Telescopi/sc.png', 'Uno Schmidt-Cassegrain da 11”.')}
 
             <h2 id="p2-summary">Conclusioni &amp; Tabella Riassuntiva</h2>
-            ${buildFigurePlate('p2-kirk', 'Illustrazione 05 · Star Trek LEGO', 'Telescopi/kirk.png', 'In pochi sanno che il Capitano Kirk ama scoprire nuovi mondi con il suo telescopio amatoriale quando non è in missione.')}
+            ${buildFigurePlate('Illustrazione 05 · Star Trek LEGO', 'Telescopi/kirk.png', 'In pochi sanno che il Capitano Kirk ama scoprire nuovi mondi con il suo telescopio amatoriale quando non è in missione.')}
             <p>
               Non esiste uno schema “migliore in assoluto”, ma solo quello più adatto al tuo utilizzo. Qui sotto trovi la tabella riassuntiva prima di passare alla <strong>Parte III: Montature</strong>.
             </p>
@@ -2018,7 +1779,7 @@
         en: {
           category: "Beginner's Guide · Part III",
           readTime: '7 min read',
-          title: 'A Complete Guide to Buying Your First Telescope — Part III: Mounts',
+          title: 'Buying Your First Telescope — Part 3: Mounts',
           deck: 'Engineer Scotty meets Earth’s rotation: Altazimuth, Dobsonian, German Equatorial, and GoTo mounts explained, ending with the master Pros & Cons wrap-up for the entire guide.',
           toc: [
             { id: 'p3-earth', label: 'The Antagonist: Earth’s Rotation' },
@@ -2043,23 +1804,23 @@
             <p>
               Because Earth spins around its axis, the celestial vault appears to rotate around the celestial pole. Point a stationary telescope at a target and within a single minute it will already have drifted by roughly a quarter of a degree across the field of view.
             </p>
-            ${buildFigurePlate('p3-scotty', 'Illustration 01 · Star Trek LEGO', 'Telescopi/scotty.png', 'Mr. Scotty also has to choose which mount is right for him.')}
+            ${buildFigurePlate('Illustration 01 · Star Trek LEGO', 'Telescopi/scotty.png', 'Mr. Scotty also has to choose which mount is right for him.')}
 
             <h2 id="p3-altaz">Altazimuth &amp; Dobsonian Mounts</h2>
             <p>
               <strong>Altazimuth mounts</strong> move along intuitive Cartesian axes—up–down (altitude) and left–right (azimuth)—equipped with micro-movement slow-motion knobs. They excel at visual observation, but suffer from <strong>field rotation</strong> during long photographic exposures.
             </p>
-            ${buildFigurePlate('p3-altaz-img', 'Equipment Plate 02', 'Telescopi/altaz.png', 'A manual altazimuth mount.')}
+            ${buildFigurePlate('Equipment Plate 02', 'Telescopi/altaz.png', 'A manual altazimuth mount.')}
             <p>
               The <strong>Dobsonian</strong> is a brilliantly simple, usually wooden altazimuth rocker box supporting large Newtonian reflectors (almost always &gt;150 mm aperture). By keeping mount costs low, it puts the maximum budget directly into light-gathering aperture for visual observing.
             </p>
-            ${buildFigurePlate('p3-dob', 'Equipment Plate 03', 'Telescopi/dob.jpg', 'A Dobsonian mount paired with a Newtonian reflector.')}
+            ${buildFigurePlate('Equipment Plate 03', 'Telescopi/dob.jpg', 'A Dobsonian mount paired with a Newtonian reflector.')}
 
             <h2 id="p3-eq">Equatorial Mounts</h2>
             <p>
               <strong>Equatorial mounts</strong> tilt one axis to match your site’s latitude so that the <strong>Right Ascension (RA)</strong> axis points directly at the celestial pole, with the <strong>Declination (DEC)</strong> axis perpendicular to it. Once polar-aligned, tracking the sky requires rotating only the single RA axis—completely eliminating field rotation and making German Equatorial Mounts (GEMs) the gold standard for deep-sky astrophotography.
             </p>
-            ${buildFigurePlate('p3-gem', 'Equipment Plate 04', 'Telescopi/eq_manu.jpg', 'A manual German Equatorial Mount (GEM).')}
+            ${buildFigurePlate('Equipment Plate 04', 'Telescopi/eq_manu.jpg', 'A manual German Equatorial Mount (GEM).')}
 
             <h2 id="p3-goto">GoTo Mounts</h2>
             <p>
@@ -2072,7 +1833,7 @@
               <li><strong>Enter coordinates, date, and time</strong> into the hand controller or imaging computer.</li>
               <li><strong>Run 2- or 3-star alignment</strong> so the mount models residual pointing offset and tracks automatically.</li>
             </ul>
-            ${buildFigurePlate('p3-avx', 'Equipment Plate 05', 'Telescopi/eq_goto.jpg', 'A GoTo Equatorial Mount (Celestron Advanced VX).')}
+            ${buildFigurePlate('Equipment Plate 05', 'Telescopi/eq_goto.jpg', 'A GoTo Equatorial Mount (Celestron Advanced VX).')}
 
             <h2 id="p3-conclusions">Conclusions: Master Pros &amp; Cons</h2>
             <p>
@@ -2093,7 +1854,7 @@
               <li><strong>Moon, planets &amp; manual star-hopping</strong> &rarr; <strong>Manual equatorial or altazimuth mount</strong> (a solid, tactile middle ground).</li>
               <li><strong>Relaxed visual observing</strong> &rarr; <strong>Altazimuth GoTo mount</strong> (lightweight, fast setup, comfortable).</li>
             </ul>
-            <p class="font-editorial italic text-xl text-gallery-sand pt-2">
+            <p class="font-editorial italic text-2xl text-gallery-sand pt-2">
               There is no one-size-fits-all telescope, but there is one that is perfect for you. Clear skies and happy stargazing!
             </p>
           `
@@ -2101,7 +1862,7 @@
         it: {
           category: 'Guida Principianti · Parte III',
           readTime: '7 min di lettura',
-          title: 'La Guida Completa all’Acquisto del Primo Telescopio — Parte III: Montature',
+          title: 'Acquisto del Primo Telescopio — Parte 3: Montature',
           deck: 'L’Ingegnere Scotty sfida la rotazione terrestre: montature Altazimutali, Dobsoniane, Equatoriali e GoTo spiegate passo passo, fino al riepilogo finale di pro e contro dell’intera guida.',
           toc: [
             { id: 'p3-earth', label: 'L’Antagonista: la Rotazione Terrestre' },
@@ -2116,7 +1877,7 @@
             { num: '3', text: 'Strumenti consigliati per lo star hopping: Stellarium, SkySafari, Uranometria e Sky Atlas 2000.' }
           ],
           references: [
-            'Stellarium Planetarium: https://stellarium.org/it/',
+            'Stellarium Planetarium: https://stellarium.org/',
             'Serie: La Guida Completa all’Acquisto del Primo Telescopio (Parti I–III) — Luca Pennella, Maggio 2025.'
           ],
           buildBody: () => `
@@ -2126,27 +1887,27 @@
             <p>
               Ruotando attorno al proprio asse, la Terra fa sì che la volta celeste compia un moto apparente attorno al polo celeste: dopo appena un minuto, l’oggetto puntato si sarà già spostato di circa un quarto di grado nel campo visivo.
             </p>
-            ${buildFigurePlate('p3-scotty', 'Illustrazione 01 · Star Trek LEGO', 'Telescopi/scotty.png', 'Anche Scotty deve scegliere quale montatura fa al suo caso.')}
+            ${buildFigurePlate('Illustrazione 01 · Star Trek LEGO', 'Telescopi/scotty.png', 'Anche Scotty deve scegliere quale montatura fa al suo caso.')}
 
             <h2 id="p3-altaz">Altazimutali &amp; Dobsoniani</h2>
             <p>
               Le <strong>Altazimutali</strong> si muovono su assi cartesiani intuitivi (altezza e azimut) con manopole micrometriche: ideali per il visuale, ma inadatte alle lunghe pose fotografiche a causa della <strong>rotazione di campo</strong>.
             </p>
-            ${buildFigurePlate('p3-altaz-img', 'Tavola 02', 'Telescopi/altaz.png', 'Una montatura altazimutale manuale.')}
+            ${buildFigurePlate('Tavola 02', 'Telescopi/altaz.png', 'Una montatura altazimutale manuale.')}
             <p>
               Il <strong>Dobsoniano</strong> è una variante robusta ed economica (solitamente in legno) pensata quasi sempre per riflettori Newton oltre i 150 mm, concentrando tutto il budget sull’apertura ottica per l’osservazione visuale.
             </p>
-            ${buildFigurePlate('p3-dob', 'Tavola 03', 'Telescopi/dob.jpg', 'Una montatura Dobson con un riflettore Newton.')}
+            ${buildFigurePlate('Tavola 03', 'Telescopi/dob.jpg', 'Una montatura Dobson con un riflettore Newton.')}
 
             <h2 id="p3-eq">Equatoriali</h2>
             <p>
               Le montature <strong>Equatoriali</strong> inclinano l’asse di <strong>Ascensione Retta (AR)</strong> secondo la latitudine del sito puntandolo al polo celeste, con l’asse di <strong>Declinazione (DEC)</strong> perpendicolare ad esso. Correttamente stazionate, inseguono il cielo muovendo un solo asse (AR) senza rotazione di campo: sono le montature d’elezione per l’<strong>astrofotografia</strong>.
             </p>
-            ${buildFigurePlate('p3-gem', 'Tavola 04', 'Telescopi/eq_manu.jpg', 'Una montatura equatoriale alla tedesca (GEM) manuale.')}
+            ${buildFigurePlate('Tavola 04', 'Telescopi/eq_manu.jpg', 'Una montatura equatoriale alla tedesca (GEM) manuale.')}
 
             <h2 id="p3-goto">Montature GoTo</h2>
             <p>
-              Ogni montatura può essere <strong>manuale</strong> (sfruttando lo <em>star hopping</em> con mappe o app come <a href="https://stellarium.org/it/" target="_blank" rel="noopener noreferrer">Stellarium</a> e SkySafari) oppure motorizzata <strong>GoTo</strong>. Le montature GoTo semplificano la serata, seguendo 5 passaggi preliminari:
+              Ogni montatura può essere <strong>manuale</strong> (sfruttando lo <em>star hopping</em> con mappe o app come <a href="https://stellarium.org/" target="_blank" rel="noopener noreferrer">Stellarium</a> e SkySafari) oppure motorizzata <strong>GoTo</strong>. Le montature GoTo semplificano la serata, seguendo 5 passaggi preliminari:
             </p>
             <ul>
               <li><strong>Livellare il treppiede</strong> perfettamente in bolla.</li>
@@ -2155,7 +1916,7 @@
               <li><strong>Inserire coordinate, data e ora</strong> nella pulsantiera o nel PC.</li>
               <li><strong>Allineamento a 2 o più stelle</strong> per far apprendere alla montatura l’offset residuo.</li>
             </ul>
-            ${buildFigurePlate('p3-avx', 'Tavola 05', 'Telescopi/eq_goto.jpg', 'Una montatura equatoriale con GoTo (Celestron Advanced VX).')}
+            ${buildFigurePlate('Tavola 05', 'Telescopi/eq_goto.jpg', 'Una montatura equatoriale con GoTo (Celestron Advanced VX).')}
 
             <h2 id="p3-conclusions">Conclusioni: Pro e Contro</h2>
             <p>
@@ -2176,7 +1937,7 @@
               <li><strong>Luna, pianeti e star-hopping manuale</strong> &rarr; <strong>Equatoriale o altazimutale manuale</strong> (solido compromesso).</li>
               <li><strong>Osservazione visuale comoda e veloce</strong> &rarr; <strong>Altazimutale con GoTo</strong> (leggera e immediata).</li>
             </ul>
-            <p class="font-editorial italic text-xl text-gallery-sand pt-2">
+            <p class="font-editorial italic text-2xl text-gallery-sand pt-2">
               Non esiste un telescopio universale, ma ce n’è uno perfetto per te. Cieli sereni e buone osservazioni!
             </p>
           `
@@ -2185,316 +1946,18 @@
     ];
 
     /* =========================================================================
-       4. APPLICATION STATE
+       5. APPLICATION STATE
        ========================================================================= */
     let activeGalleryCategory = 'All';
-    let activeRawFilter = 'All';
+    let activeRawCategory = 'All';
     let activeArticleCategory = 'All';
     let activeArticleLang = 'en';
     let currentOpenArticleId = null;
     let activeSoftwareCat = 'All';
-    let activeSoftwarePrice = 'All';
-    let currentModalProjectId = null;
-    let pendingUploadTarget = null; // 'hero' | 'portrait' | 'fig:<id>' | projectId
-    const projectThumbnails = {};
-    const fallbackPlates = {};
+    let activeSoftwareFreeOnly = false;
 
     /* =========================================================================
-       5. FINE-ART MONOCHROME / MUTED GLASS PLATE GENERATOR & IMAGE FALLBACKS
-       ========================================================================= */
-    function seededRandom(seed) {
-      let s = seed % 2147483647;
-      if (s <= 0) s += 2147483646;
-      return () => {
-        s = (s * 16807) % 2147483647;
-        return (s - 1) / 2147483646;
-      };
-    }
-
-    function generateGlassPlate(project) {
-      const canvas = document.createElement('canvas');
-      canvas.width = 800;
-      canvas.height = 600;
-      const ctx = canvas.getContext('2d');
-      const w = canvas.width;
-      const h = canvas.height;
-      const rand = seededRandom(project.art.seed || 101);
-
-      // Matte dark plate base
-      ctx.fillStyle = '#0B0B0D';
-      ctx.fillRect(0, 0, w, h);
-
-      // Fine silver-halide starfield
-      const starCount = (project.art.kind === 'moon' || project.art.kind === 'planet') ? 55 : 240;
-      for (let i = 0; i < starCount; i++) {
-        const x = rand() * w;
-        const y = rand() * h;
-        const r = rand() < 0.88 ? rand() * 0.95 + 0.25 : rand() * 1.5 + 0.6;
-        const alpha = rand() * 0.55 + 0.12;
-        ctx.fillStyle = rand() > 0.25 ? '#EAEAEA' : '#C8A97E';
-        ctx.globalAlpha = alpha;
-        ctx.beginPath();
-        ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-
-      const cx = w / 2;
-      const cy = h / 2;
-
-      if (project.art.kind === 'spiral') {
-        const tilt = project.art.tilt || 0.72;
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate((rand() - 0.5) * 0.9);
-        ctx.scale(1, tilt);
-
-        const halo = ctx.createRadialGradient(0, 0, 8, 0, 0, 215);
-        halo.addColorStop(0, 'rgba(234,234,234,0.65)');
-        halo.addColorStop(0.22, 'rgba(200,169,126,0.22)');
-        halo.addColorStop(0.6, 'rgba(148,148,155,0.08)');
-        halo.addColorStop(1, 'rgba(11,11,13,0)');
-        ctx.fillStyle = halo;
-        ctx.beginPath();
-        ctx.arc(0, 0, 215, 0, Math.PI * 2);
-        ctx.fill();
-
-        for (let arm = 0; arm < 2; arm++) {
-          const offset = arm * Math.PI;
-          for (let i = 0; i < 360; i++) {
-            const t = i / 360;
-            const angle = offset + t * Math.PI * 3.0;
-            const radius = 14 + t * 185 + (rand() - 0.5) * (16 + t * 28);
-            const x = Math.cos(angle) * radius;
-            const y = Math.sin(angle) * radius;
-            const size = (1 - t * 0.6) * (rand() * 2.8 + 0.8);
-            ctx.fillStyle = rand() > 0.3 ? '#D4D4D8' : '#C8A97E';
-            ctx.globalAlpha = (1 - t * 0.78) * (rand() * 0.32 + 0.08);
-            ctx.beginPath();
-            ctx.arc(x, y, size, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-        ctx.globalAlpha = 1;
-
-        const core = ctx.createRadialGradient(0, 0, 0, 0, 0, 34);
-        core.addColorStop(0, 'rgba(244,240,232,0.92)');
-        core.addColorStop(0.45, 'rgba(200,169,126,0.35)');
-        core.addColorStop(1, 'rgba(11,11,13,0)');
-        ctx.fillStyle = core;
-        ctx.beginPath();
-        ctx.arc(0, 0, 34, 0, Math.PI * 2);
-        ctx.fill();
-
-        if (project.art.companion) {
-          const comp = ctx.createRadialGradient(142, -72, 2, 142, -72, 48);
-          comp.addColorStop(0, 'rgba(234,234,234,0.75)');
-          comp.addColorStop(0.4, 'rgba(200,169,126,0.2)');
-          comp.addColorStop(1, 'rgba(11,11,13,0)');
-          ctx.fillStyle = comp;
-          ctx.beginPath();
-          ctx.arc(142, -72, 48, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.restore();
-      } else if (project.art.kind === 'nebula' || project.art.kind === 'shell' || project.art.kind === 'filament') {
-        const count = project.art.kind === 'filament' ? 22 : 34;
-        for (let i = 0; i < count; i++) {
-          const angle = rand() * Math.PI * 2;
-          const dist = project.art.kind === 'shell' ? 68 + rand() * 65 : rand() * 155;
-          const x = cx + Math.cos(angle) * dist * 1.15;
-          const y = cy + Math.sin(angle) * dist * 0.85;
-          const r = 45 + rand() * 105;
-          const grad = ctx.createRadialGradient(x, y, 4, x, y, r);
-          const tone = rand() > 0.45 ? 'rgba(200,169,126,' : 'rgba(180,185,195,';
-          grad.addColorStop(0, tone + '0.18)');
-          grad.addColorStop(0.55, tone + '0.06)');
-          grad.addColorStop(1, 'rgba(11,11,13,0)');
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(x, y, r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.strokeStyle = 'rgba(234,234,234,0.16)';
-        ctx.lineWidth = 1.1;
-        for (let f = 0; f < 9; f++) {
-          ctx.beginPath();
-          const sx = cx + (rand() - 0.5) * 280;
-          const sy = cy + (rand() - 0.5) * 180;
-          ctx.moveTo(sx, sy);
-          ctx.bezierCurveTo(
-            sx + (rand() - 0.5) * 160, sy + (rand() - 0.5) * 120,
-            sx + (rand() - 0.5) * 160, sy + (rand() - 0.5) * 120,
-            sx + (rand() - 0.5) * 220, sy + (rand() - 0.5) * 140
-          );
-          ctx.stroke();
-        }
-      } else if (project.art.kind === 'pleiades') {
-        const sisters = [
-          [cx - 105, cy - 40, 18], [cx - 40, cy - 75, 15], [cx + 25, cy - 25, 22],
-          [cx + 95, cy - 55, 14], [cx - 30, cy + 45, 20], [cx + 60, cy + 50, 16], [cx + 130, cy + 15, 13]
-        ];
-        sisters.forEach(([sx, sy, sr]) => {
-          const glow = ctx.createRadialGradient(sx, sy, 2, sx, sy, sr * 4.5);
-          glow.addColorStop(0, 'rgba(234,234,234,0.85)');
-          glow.addColorStop(0.25, 'rgba(180,192,208,0.22)');
-          glow.addColorStop(1, 'rgba(11,11,13,0)');
-          ctx.fillStyle = glow;
-          ctx.beginPath();
-          ctx.arc(sx, sy, sr * 4.5, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.strokeStyle = 'rgba(234,234,234,0.35)';
-          ctx.lineWidth = 0.9;
-          ctx.beginPath();
-          ctx.moveTo(sx - sr * 1.9, sy); ctx.lineTo(sx + sr * 1.9, sy);
-          ctx.moveTo(sx, sy - sr * 1.9); ctx.lineTo(sx, sy + sr * 1.9);
-          ctx.stroke();
-        });
-      } else if (project.art.kind === 'globular') {
-        const glow = ctx.createRadialGradient(cx, cy, 3, cx, cy, 165);
-        glow.addColorStop(0, 'rgba(234,234,234,0.85)');
-        glow.addColorStop(0.25, 'rgba(200,169,126,0.22)');
-        glow.addColorStop(1, 'rgba(11,11,13,0)');
-        ctx.fillStyle = glow;
-        ctx.beginPath();
-        ctx.arc(cx, cy, 165, 0, Math.PI * 2);
-        ctx.fill();
-
-        for (let i = 0; i < 520; i++) {
-          const angle = rand() * Math.PI * 2;
-          const dist = Math.pow(rand(), 1.95) * 160;
-          ctx.fillStyle = rand() > 0.35 ? '#EAEAEA' : '#C8A97E';
-          ctx.globalAlpha = Math.max(0.12, 0.9 - dist / 185);
-          ctx.beginPath();
-          ctx.arc(cx + Math.cos(angle) * dist, cy + Math.sin(angle) * dist, rand() * 1.3 + 0.35, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.globalAlpha = 1;
-      } else if (project.art.kind === 'ring') {
-        const ring = ctx.createRadialGradient(cx, cy, 26, cx, cy, 98);
-        ring.addColorStop(0, 'rgba(180,190,200,0.08)');
-        ring.addColorStop(0.5, 'rgba(212,212,216,0.48)');
-        ring.addColorStop(0.75, 'rgba(200,169,126,0.42)');
-        ring.addColorStop(1, 'rgba(11,11,13,0)');
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.scale(1.16, 0.9);
-        ctx.fillStyle = ring;
-        ctx.beginPath();
-        ctx.arc(0, 0, 98, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-        ctx.fillStyle = '#EAEAEA';
-        ctx.beginPath();
-        ctx.arc(cx, cy, 2, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (project.art.kind === 'dumbbell') {
-        const drawLobe = (ox, oy, rx, ry, col) => {
-          const g = ctx.createRadialGradient(cx + ox, cy + oy, 6, cx + ox, cy + oy, rx);
-          g.addColorStop(0, col);
-          g.addColorStop(1, 'rgba(11,11,13,0)');
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.ellipse(cx + ox, cy + oy, rx, ry, 0, 0, Math.PI * 2);
-          ctx.fill();
-        };
-        drawLobe(0, 0, 125, 95, 'rgba(200,169,126,0.32)');
-        drawLobe(-34, -18, 78, 58, 'rgba(212,212,216,0.28)');
-        drawLobe(34, 18, 78, 58, 'rgba(212,212,216,0.28)');
-      } else if (project.art.kind === 'moon') {
-        const r = 170;
-        const grad = ctx.createRadialGradient(cx - 50, cy - 40, 18, cx, cy, r);
-        grad.addColorStop(0, '#D4D4D8');
-        grad.addColorStop(0.6, '#71717A');
-        grad.addColorStop(1, '#18181B');
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.clip();
-        for (let m = 0; m < 10; m++) {
-          ctx.fillStyle = 'rgba(14,14,16,0.32)';
-          ctx.beginPath();
-          ctx.arc(cx + (rand() - 0.5) * 210, cy + (rand() - 0.5) * 210, 22 + rand() * 44, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        for (let c = 0; c < 30; c++) {
-          ctx.strokeStyle = 'rgba(234,234,234,0.22)';
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.arc(cx + (rand() - 0.5) * 250, cy + (rand() - 0.5) * 250, 4 + rand() * 14, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-        ctx.restore();
-      } else if (project.art.kind === 'planet') {
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(-0.28);
-        ctx.strokeStyle = 'rgba(200,169,126,0.38)';
-        ctx.lineWidth = 18;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, 185, 48, 0, Math.PI, Math.PI * 2);
-        ctx.stroke();
-        const pg = ctx.createRadialGradient(-24, -20, 8, 0, 0, 84);
-        pg.addColorStop(0, '#E4D8C5');
-        pg.addColorStop(0.55, '#8A765C');
-        pg.addColorStop(1, '#1A1714');
-        ctx.fillStyle = pg;
-        ctx.beginPath();
-        ctx.arc(0, 0, 84, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(200,169,126,0.52)';
-        ctx.lineWidth = 18;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, 185, 48, 0, 0, Math.PI);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      return canvas.toDataURL('image/png');
-    }
-
-    function getFallbackPlate(projectId) {
-      if (!fallbackPlates[projectId]) {
-        const p = PROJECTS.find((item) => item.id === projectId);
-        if (p) fallbackPlates[projectId] = generateGlassPlate(p);
-      }
-      return fallbackPlates[projectId];
-    }
-
-    function handlePlateError(imgEl, projectId) {
-      imgEl.onerror = null;
-      const fallback = getFallbackPlate(projectId);
-      if (fallback) {
-        projectThumbnails[projectId] = fallback;
-        imgEl.src = fallback;
-      }
-    }
-
-    function handlePortraitError(imgEl) {
-      imgEl.onerror = null;
-      if (imgEl.parentElement) {
-        imgEl.parentElement.innerHTML = `
-          <span class="font-editorial text-6xl font-light text-gallery-sand/80 tracking-widest">LP</span>
-          <span class="mono-label text-gallery-muted mt-3">40.6404&deg; N, 15.8056&deg; E</span>
-        `;
-      }
-    }
-
-    function initThumbnails() {
-      PROJECTS.forEach((p) => {
-        projectThumbnails[p.id] = p.image;
-      });
-      const heroImg = document.getElementById('hero-plate-img');
-      if (heroImg) heroImg.src = projectThumbnails['ngc-7380'];
-    }
-
-    /* =========================================================================
-       6. NAVIGATION & SCROLL PROGRESS
+       6. NAVIGATION & READING PROGRESS
        ========================================================================= */
     function navigateTo(view) {
       document.querySelectorAll('.view-section').forEach((sec) => sec.classList.remove('active'));
@@ -2542,7 +2005,7 @@
     window.addEventListener('scroll', updateReadingProgress, { passive: true });
 
     /* =========================================================================
-       7. LUNAR EPHEMERIS (REF: JAN 11, 2024 11:57 UTC)
+       7. REAL-TIME LUNAR EPHEMERIS WIDGET
        ========================================================================= */
     function initMoonWidget() {
       const now = new Date();
@@ -2565,11 +2028,11 @@
 
       let tip = '';
       if (illumination <= 20) {
-        tip = 'Broadband LRGB window. Optimal dark skies for faint spiral galaxies (M 51, M 63, M 101) and reflection dust.';
+        tip = 'Broadband LRGB window. Optimal dark skies for faint spiral galaxies (M 51, M 101, M 33) and reflection dust.';
       } else if (illumination <= 60) {
-        tip = 'Moderate lunar glow. Favorable for UHC / narrowband Hα & [O III] emission nebulae, or high-resolution lunar terminator studies.';
+        tip = 'Moderate lunar glow. Favorable for UHC / narrowband Hα & [O III] emission nebulae and supernova remnants.';
       } else {
-        tip = 'Narrowband Hα / [O III] recommended well away from the Moon, or switch to C8 XLT lucky-imaging planetary & lunar sessions.';
+        tip = 'Bright lunar sky. Narrowband Hα / [O III] targets well away from the Moon are strongly recommended over broadband galaxies.';
       }
 
       document.getElementById('moon-date-label').textContent = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
@@ -2592,31 +2055,35 @@
     }
 
     /* =========================================================================
-       8. RENDER HOME & GALLERY PLATES
+       8. HOME & GALLERY RENDERERS
        ========================================================================= */
     function createGalleryPlateHTML(p) {
       return `
         <article onclick="openProjectModal('${p.id}')" class="plate-card group cursor-pointer flex flex-col">
           <div class="bg-gallery-surface rule-all p-3.5 sm:p-4 mb-4 transition-colors group-hover:border-gallery-sand/50">
-            <div class="aspect-[4/3] bg-[#0B0B0D] overflow-hidden">
-              <img src="${projectThumbnails[p.id]}" alt="${p.title}" onerror="handlePlateError(this, '${p.id}')" class="plate-img w-full h-full object-cover" />
+            <div class="aspect-[4/3] bg-[#0A0A0C] overflow-hidden">
+              <img src="${safeURI(p.image)}" alt="${escapeAttr(p.title)}" onerror="handleProjectImgError(this, '${p.id}')" class="plate-img w-full h-full object-cover" />
             </div>
           </div>
           <div class="flex items-center justify-between gap-2 mb-1">
             <span class="mono-label text-gallery-sand">${p.catalog} &middot; ${p.type}</span>
-            ${p.raw ? `<span class="mono-label text-gallery-muted">RAW</span>` : ''}
+            <span class="mono-label text-gallery-muted">RAW</span>
           </div>
           <h3 class="font-editorial text-2xl font-normal text-gallery-ivory group-hover:text-gallery-sand transition-colors leading-snug">
             ${p.title}
           </h3>
           <div class="mono-label text-gallery-muted mt-1.5">
-            ${p.integration} &middot; ${p.optics.split(' (')[0]}
+            ${p.integration} &middot; ${p.date}
           </div>
         </article>
       `;
     }
 
     function renderHome() {
+      document.getElementById('stat-projects').textContent = PROJECTS.length;
+      document.getElementById('stat-raws').textContent = PROJECTS.length;
+      document.getElementById('stat-articles').textContent = ARTICLES.length;
+
       const featured = PROJECTS.filter((p) => p.featured);
       document.getElementById('home-featured-grid').innerHTML = featured.map(createGalleryPlateHTML).join('');
 
@@ -2640,7 +2107,7 @@
     }
 
     function renderGalleryFilters() {
-      const cats = ['All', 'Galaxies', 'Nebulae', 'Supernova Remnants', 'Clusters', 'Lunar & Planetary'];
+      const cats = ['All', 'Emission Nebula', 'Spiral Galaxy', 'Supernova Remnant', 'Planetary Nebula', 'Cluster'];
       document.getElementById('gallery-filters').innerHTML = cats.map((cat) => {
         const active = cat === activeGalleryCategory;
         return `
@@ -2654,8 +2121,8 @@
     function renderGallery() {
       const q = (document.getElementById('gallery-search')?.value || '').toLowerCase().trim();
       const filtered = PROJECTS.filter((p) => {
-        const matchCat = activeGalleryCategory === 'All' || p.category === activeGalleryCategory;
-        const matchQ = !q || (p.catalog + ' ' + p.title + ' ' + p.type + ' ' + p.optics + ' ' + p.filters + ' ' + p.description).toLowerCase().includes(q);
+        const matchCat = activeGalleryCategory === 'All' || p.type === activeGalleryCategory;
+        const matchQ = !q || (p.catalog + ' ' + p.title + ' ' + p.type + ' ' + p.equipment + ' ' + p.description).toLowerCase().includes(q);
         return matchCat && matchQ;
       });
       const grid = document.getElementById('gallery-grid');
@@ -2670,64 +2137,61 @@
     }
 
     /* =========================================================================
-       9. PROJECT DETAIL MODAL, LIGHTBOX & LOCAL PHOTO UPLOAD
+       9. PROJECT DETAIL MODAL & FULLSCREEN LIGHTBOX
        ========================================================================= */
     function openProjectModal(id) {
       const p = PROJECTS.find((item) => item.id === id);
       if (!p) return;
-      currentModalProjectId = id;
+
       document.getElementById('modal-catalog-header').textContent = `${p.catalog} · ${p.type} · ${p.date}`;
+      const encodedSrc = safeURI(p.image);
+      const safeTitle = escapeAttr(`${p.catalog} — ${p.title}`);
 
       document.getElementById('project-modal-body').innerHTML = `
-        <!-- Matte-framed Plate -->
-        <div class="bg-[#0B0B0D] rule-all p-3 sm:p-5 mb-4">
-          <img id="modal-project-img" src="${projectThumbnails[p.id]}" alt="${p.title}" onerror="handlePlateError(this, '${p.id}')" onclick="openLightbox('${p.id}')" class="w-full max-h-[460px] object-contain mx-auto cursor-zoom-in" />
+        <div class="bg-[#0A0A0C] rule-all p-3 sm:p-5 mb-3">
+          <img id="modal-project-img" src="${encodedSrc}" alt="${escapeAttr(p.title)}" onerror="handleProjectImgError(this, '${p.id}')" onclick="openLightboxUrl(this.src, '${safeTitle}')" class="w-full max-h-[480px] object-contain mx-auto cursor-zoom-in" />
         </div>
-        <div class="flex flex-wrap items-center justify-end gap-5 mb-8">
-          <button onclick="triggerPhotoUpload('${p.id}')" class="mono-label text-gallery-sand hover:text-gallery-ivory transition-colors underline underline-offset-4">
-            Upload Your Real Photo
-          </button>
-          <button onclick="openLightbox('${p.id}')" class="mono-label text-gallery-stone hover:text-gallery-ivory transition-colors">
+        <div class="flex justify-end mb-8">
+          <button onclick="const el=document.getElementById('modal-project-img'); if(el) openLightboxUrl(el.src, '${safeTitle}');" class="mono-label text-gallery-stone hover:text-gallery-sand transition-colors">
             Fullscreen Lightbox &nearr;
           </button>
         </div>
 
-        <!-- 2-Column Editorial Notes & Technical Sheet -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-8 rule-b">
           <div class="lg:col-span-6">
             <div class="mono-label text-gallery-sand mb-2">${p.catalog}</div>
             <h2 class="font-editorial text-3xl sm:text-4xl font-light text-gallery-ivory mb-4">${p.title}</h2>
-            ${p.pendingNote ? `<div class="mb-4 p-3.5 rule-all border-l-2 border-l-gallery-sand text-xs font-mono text-gallery-sand">${p.pendingNote}</div>` : ''}
             <p class="text-sm sm:text-base text-gallery-alabaster leading-[1.85] font-light">${p.description}</p>
+            ${p.collabUrl ? `
+              <div class="mt-4 mono-label text-gallery-stone">
+                Collaboration: <a href="${p.collabUrl}" target="_blank" rel="noopener noreferrer" class="text-gallery-sand hover:text-gallery-ivory underline underline-offset-4">The Inner Octaves &nearr;</a>
+              </div>
+            ` : ''}
           </div>
 
           <div class="lg:col-span-6">
             <div class="rule-all bg-gallery-bg p-5">
-              <div class="mono-label text-gallery-muted pb-3 rule-b mb-3">Acquisition &amp; Technical Sheet</div>
+              <div class="mono-label text-gallery-muted pb-3 rule-b mb-3">Acquisition Metadata</div>
               <dl class="divide-y divide-gallery-border text-xs font-mono">
                 <div class="py-2.5 grid grid-cols-3 gap-2">
-                  <dt class="text-gallery-muted uppercase">Optical Tube</dt>
-                  <dd class="col-span-2 text-gallery-ivory">${p.optics}</dd>
+                  <dt class="text-gallery-muted uppercase">Catalog ID</dt>
+                  <dd class="col-span-2 text-gallery-ivory">${p.catalog}</dd>
                 </div>
                 <div class="py-2.5 grid grid-cols-3 gap-2">
-                  <dt class="text-gallery-muted uppercase">Mount</dt>
-                  <dd class="col-span-2 text-gallery-ivory">${p.mount}</dd>
+                  <dt class="text-gallery-muted uppercase">Date</dt>
+                  <dd class="col-span-2 text-gallery-ivory">${p.date}</dd>
                 </div>
                 <div class="py-2.5 grid grid-cols-3 gap-2">
-                  <dt class="text-gallery-muted uppercase">Imaging Camera</dt>
-                  <dd class="col-span-2 text-gallery-ivory">${p.camera}</dd>
-                </div>
-                <div class="py-2.5 grid grid-cols-3 gap-2">
-                  <dt class="text-gallery-muted uppercase">Guiding</dt>
-                  <dd class="col-span-2 text-gallery-ivory">${p.guiding}</dd>
-                </div>
-                <div class="py-2.5 grid grid-cols-3 gap-2">
-                  <dt class="text-gallery-muted uppercase">Filters</dt>
-                  <dd class="col-span-2 text-gallery-ivory">${p.filters}</dd>
+                  <dt class="text-gallery-muted uppercase">Object Type</dt>
+                  <dd class="col-span-2 text-gallery-ivory">${p.type}</dd>
                 </div>
                 <div class="py-2.5 grid grid-cols-3 gap-2">
                   <dt class="text-gallery-muted uppercase">Integration</dt>
                   <dd class="col-span-2 text-gallery-sand">${p.integration}</dd>
+                </div>
+                <div class="py-2.5">
+                  <dt class="text-gallery-muted uppercase mb-1">Equipment</dt>
+                  <dd class="text-gallery-alabaster leading-relaxed">${p.equipment}</dd>
                 </div>
                 <div class="pt-2.5">
                   <dt class="text-gallery-muted uppercase mb-1">Calibration Frames</dt>
@@ -2738,28 +2202,18 @@
           </div>
         </div>
 
-        <!-- Dedicated RAW Master Download Box -->
+        <!-- Direct Google Drive RAW Box -->
         <div class="pt-8">
-          ${p.raw ? `
-            <div class="rule-all bg-gallery-bg p-5 sm:p-6 border-l-2 border-l-gallery-sand flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-3 mb-1.5">
-                  <span class="mono-label text-gallery-sand">RAW Master Dataset</span>
-                  <span class="mono-label px-2 py-0.5 rule-all text-gallery-ivory">${p.raw.format}</span>
-                  <span class="mono-label px-2 py-0.5 rule-all text-gallery-stone">${p.raw.stage}</span>
-                </div>
-                <div class="font-mono text-xs text-gallery-alabaster truncate">${p.raw.filename}</div>
-                <div class="text-xs text-gallery-muted mt-1.5">CC BY-NC 4.0 &mdash; Free for non-commercial practice with credit to Luca Pennella.</div>
-              </div>
-              <button onclick="handleRawDownload('${p.id}')" class="shrink-0 px-5 py-3 bg-gallery-ivory text-gallery-bg mono-label font-medium hover:bg-gallery-sand transition-colors">
-                Download RAW &darr;
-              </button>
+          <div class="rule-all bg-gallery-bg p-5 sm:p-6 border-l-2 border-l-gallery-sand flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <div class="min-w-0">
+              <div class="mono-label text-gallery-sand mb-1">Open RAW Master Archive</div>
+              <div class="font-mono text-xs text-gallery-alabaster truncate">${p.rawNote || 'Calibrated Master Stack'}</div>
+              <div class="text-xs text-gallery-muted mt-1.5">CC BY-NC 4.0 &mdash; Free for non-commercial practice with credit to Luca Pennella.</div>
             </div>
-          ` : `
-            <div class="rule-all bg-gallery-bg p-4 mono-label text-gallery-muted">
-              No single calibrated deep-sky master stack available for this entry.
-            </div>
-          `}
+            <a href="${p.driveUrl}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-5 py-3 bg-gallery-ivory text-gallery-bg mono-label font-medium hover:bg-gallery-sand transition-colors text-center">
+              Open RAW Folder on Google Drive &nearr;
+            </a>
+          </div>
         </div>
       `;
 
@@ -2776,8 +2230,11 @@
       document.body.style.overflow = '';
     }
 
-    function openLightbox(id) {
-      document.getElementById('lightbox-img').src = projectThumbnails[id];
+    function openLightboxUrl(src, captionText) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = captionText
+        ? `${captionText} · Click anywhere or press ESC to close`
+        : 'Click anywhere or press ESC to close';
       const lb = document.getElementById('lightbox-modal');
       lb.classList.remove('hidden');
       lb.classList.add('flex');
@@ -2789,94 +2246,50 @@
       lb.classList.remove('flex');
     }
 
-    function triggerPhotoUpload(target) {
-      pendingUploadTarget = target;
-      document.getElementById('local-photo-input').click();
-    }
-
-    document.getElementById('local-photo-input').addEventListener('change', function (e) {
-      const file = e.target.files[0];
-      if (!file || !pendingUploadTarget) return;
-      const url = URL.createObjectURL(file);
-
-      if (pendingUploadTarget === 'hero') {
-        document.getElementById('hero-plate-img').src = url;
-        showToast('Hero Plate Updated', `Previewing "${file.name}" in the exhibition frame.`);
-      } else if (pendingUploadTarget === 'portrait') {
-        document.getElementById('about-portrait-box').innerHTML = `<img src="${url}" alt="Luca Pennella Portrait" class="w-full h-full object-cover" />`;
-        showToast('Portrait Updated', `Previewing "${file.name}" in your biography.`);
-      } else if (pendingUploadTarget.startsWith('fig:')) {
-        const figId = pendingUploadTarget.slice(4);
-        articleFigureImages[figId] = url;
-        if (currentOpenArticleId) openArticleReader(currentOpenArticleId, true);
-        showToast('Article Figure Updated', `Previewing "${file.name}" inside the article layout.`);
-      } else {
-        projectThumbnails[pendingUploadTarget] = url;
-        const modalImg = document.getElementById('modal-project-img');
-        if (modalImg && currentModalProjectId === pendingUploadTarget) modalImg.src = url;
-        if (pendingUploadTarget === 'ngc-7380') document.getElementById('hero-plate-img').src = url;
-        renderHome();
-        renderGallery();
-        showToast('Plate Updated', `Previewing "${file.name}" inside this catalog entry and lightbox.`);
-      }
-      e.target.value = '';
-    });
-
     /* =========================================================================
        10. RAW DATA HUB
        ========================================================================= */
     function renderRawHub() {
-      const filters = ['All', '.FITS', '.XISF', 'Linear Stack', 'Pre-processed'];
-      document.getElementById('raw-filters').innerHTML = filters.map((f) => {
-        const active = f === activeRawFilter;
+      const cats = ['All', 'Emission Nebula', 'Spiral Galaxy', 'Supernova Remnant', 'Planetary Nebula', 'Cluster'];
+      document.getElementById('raw-filters').innerHTML = cats.map((c) => {
+        const active = c === activeRawCategory;
         return `
-          <button onclick="activeRawFilter='${f}'; renderRawHub();" class="mono-label pb-1.5 transition-colors ${active ? 'text-gallery-sand border-b border-gallery-sand' : 'text-gallery-stone hover:text-gallery-ivory'}">
-            ${f}
+          <button onclick="activeRawCategory='${c}'; renderRawHub();" class="mono-label pb-1.5 transition-colors ${active ? 'text-gallery-sand border-b border-gallery-sand' : 'text-gallery-stone hover:text-gallery-ivory'}">
+            ${c}
           </button>
         `;
       }).join('');
 
+      const q = (document.getElementById('raw-search')?.value || '').toLowerCase().trim();
       const rows = PROJECTS.filter((p) => {
-        if (!p.raw) return false;
-        if (activeRawFilter === 'All') return true;
-        if (activeRawFilter === '.FITS') return p.raw.format.includes('.FITS');
-        if (activeRawFilter === '.XISF') return p.raw.format.includes('.XISF');
-        return p.raw.stage === activeRawFilter;
+        const matchCat = activeRawCategory === 'All' || p.type === activeRawCategory;
+        const matchQ = !q || (p.catalog + ' ' + p.title + ' ' + p.type + ' ' + (p.rawNote || '')).toLowerCase().includes(q);
+        return matchCat && matchQ;
       });
 
       document.getElementById('raw-table-body').innerHTML = rows.map((p) => `
         <tr class="hover:bg-gallery-surface/60 transition-colors">
           <td class="py-4 pr-4">
-            <button onclick="openProjectModal('${p.id}')" class="text-left group">
-              <span class="mono-label text-gallery-sand block">${p.catalog}</span>
-              <span class="font-editorial text-xl text-gallery-ivory group-hover:text-gallery-sand transition-colors">${p.title}</span>
+            <button onclick="openProjectModal('${p.id}')" class="flex items-center gap-3.5 text-left group">
+              <div class="w-14 h-10 bg-[#0A0A0C] rule-all overflow-hidden shrink-0">
+                <img src="${safeURI(p.image)}" alt="${escapeAttr(p.title)}" onerror="handleProjectImgError(this, '${p.id}')" class="w-full h-full object-cover" />
+              </div>
+              <div>
+                <span class="mono-label text-gallery-sand block">${p.catalog}</span>
+                <span class="font-editorial text-xl text-gallery-ivory group-hover:text-gallery-sand transition-colors">${p.title}</span>
+              </div>
             </button>
           </td>
-          <td class="py-4 px-4 font-mono text-xs text-gallery-stone">${p.date}</td>
+          <td class="py-4 px-4 font-mono text-xs text-gallery-stone">${p.type}</td>
           <td class="py-4 px-4 font-mono text-xs text-gallery-ivory">${p.integration}</td>
-          <td class="py-4 px-4"><span class="mono-label px-2 py-0.5 rule-all text-gallery-alabaster">${p.raw.format}</span></td>
-          <td class="py-4 px-4 font-mono text-xs text-gallery-stone">${p.raw.stage}</td>
-          <td class="py-4 px-4 font-mono text-xs text-gallery-muted max-w-[200px] truncate" title="${p.raw.filename}">${p.raw.filename}</td>
+          <td class="py-4 px-4 font-mono text-xs text-gallery-muted max-w-[240px] truncate" title="${escapeAttr(p.rawNote || '')}">${p.rawNote || 'RAW Folder'}</td>
           <td class="py-4 pl-4 text-right">
-            <button onclick="handleRawDownload('${p.id}')" class="mono-label text-gallery-sand hover:text-gallery-ivory transition-colors underline underline-offset-4">
-              Download &darr;
-            </button>
+            <a href="${p.driveUrl}" target="_blank" rel="noopener noreferrer" class="mono-label text-gallery-sand hover:text-gallery-ivory transition-colors underline underline-offset-4">
+              Download Folder &nearr;
+            </a>
           </td>
         </tr>
       `).join('');
-    }
-
-    function handleRawDownload(projectId) {
-      const p = PROJECTS.find((item) => item.id === projectId);
-      if (!p || !p.raw) return;
-      if (p.raw.url && p.raw.url.trim() !== '') {
-        window.open(p.raw.url.trim(), '_blank', 'noopener,noreferrer');
-      } else {
-        showToast(
-          `RAW Link Ready to Connect — ${p.catalog}`,
-          `Paste your public Google Drive link into raw.url for "${p.raw.filename}" in index.html to enable direct downloads.`
-        );
-      }
     }
 
     /* =========================================================================
@@ -2958,7 +2371,6 @@
       reader.classList.remove('hidden');
 
       reader.innerHTML = `
-        <!-- Centered Editorial Masthead -->
         <div class="max-w-3xl mx-auto text-center pb-10 rule-b mb-12">
           <div class="mb-8 flex items-center justify-between gap-4">
             <button onclick="closeArticleReader()" class="mono-label text-gallery-stone hover:text-gallery-sand transition-colors">
@@ -2984,15 +2396,12 @@
           </div>
         </div>
 
-        <!-- 2-Column Magazine Layout -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <!-- Main Reading Column (max-w 65ch) -->
           <div class="lg:col-span-8">
             <div class="editorial-prose max-w-[65ch] mx-auto lg:mx-0">
               ${content.buildBody()}
             </div>
 
-            <!-- References / Notes -->
             <div class="max-w-[65ch] mx-auto lg:mx-0 mt-14 pt-8 rule-t">
               <div class="mono-label text-gallery-sand mb-4">${activeArticleLang === 'it' ? 'Riferimenti & Link' : 'References & Links'}</div>
               <ol class="list-decimal pl-5 space-y-2 text-xs font-mono text-gallery-stone leading-relaxed break-words">
@@ -3000,7 +2409,6 @@
               </ol>
             </div>
 
-            <!-- Next Essay Navigation -->
             <div class="max-w-[65ch] mx-auto lg:mx-0 mt-14 pt-8 rule-t flex items-center justify-between gap-4">
               <button onclick="closeArticleReader()" class="mono-label text-gallery-stone hover:text-gallery-ivory transition-colors">
                 &larr; ${activeArticleLang === 'it' ? 'Tutti gli Articoli' : 'All Articles'}
@@ -3012,7 +2420,6 @@
             </div>
           </div>
 
-          <!-- Right Margin Rail (Sticky TOC + Marginalia) -->
           <aside class="lg:col-span-4 lg:sticky lg:top-28 space-y-8 lg:pl-8 lg:rule-l">
             <div>
               <div class="mono-label text-gallery-muted mb-3">${activeArticleLang === 'it' ? 'Indice' : 'Contents'}</div>
@@ -3060,21 +2467,21 @@
        ========================================================================= */
     function renderSoftware() {
       const cats = ['All', 'Acquisition', 'Processing'];
-      const prices = ['All', 'Free', 'Paid'];
 
       document.getElementById('software-cat-filters').innerHTML = cats.map((c) => {
         const active = c === activeSoftwareCat;
         return `<button onclick="activeSoftwareCat='${c}'; renderSoftware();" class="mono-label pb-1.5 transition-colors ${active ? 'text-gallery-sand border-b border-gallery-sand' : 'text-gallery-stone hover:text-gallery-ivory'}">${c}</button>`;
       }).join('');
 
-      document.getElementById('software-price-filters').innerHTML = prices.map((pr) => {
-        const active = pr === activeSoftwarePrice;
-        return `<button onclick="activeSoftwarePrice='${pr}'; renderSoftware();" class="mono-label pb-1.5 transition-colors ${active ? 'text-gallery-sand border-b border-gallery-sand' : 'text-gallery-stone hover:text-gallery-ivory'}">${pr}</button>`;
-      }).join('');
+      document.getElementById('software-price-filters').innerHTML = `
+        <button onclick="activeSoftwareFreeOnly=!activeSoftwareFreeOnly; renderSoftware();" class="mono-label px-3 py-1.5 rule-all transition-colors ${activeSoftwareFreeOnly ? 'border-gallery-sand text-gallery-sand bg-gallery-surface' : 'text-gallery-stone hover:text-gallery-ivory'}">
+          ${activeSoftwareFreeOnly ? '✓ Free Only' : 'Free Only'}
+        </button>
+      `;
 
       const list = SOFTWARE_LIST.filter((s) => {
         const matchCat = activeSoftwareCat === 'All' || s.category === activeSoftwareCat;
-        const matchPrice = activeSoftwarePrice === 'All' || (activeSoftwarePrice === 'Free' ? !s.isPaid : s.isPaid);
+        const matchPrice = !activeSoftwareFreeOnly || !s.isPaid;
         return matchCat && matchPrice;
       });
 
@@ -3100,7 +2507,7 @@
               Read Full Review +
             </button>
             <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="mono-label text-gallery-ivory hover:text-gallery-sand transition-colors">
-              ${s.archived ? 'Community Archive ↗' : 'Official Link ↗'}
+              ${s.archived ? 'GitHub Archive ↗' : 'Official Link ↗'}
             </a>
           </div>
         </div>
@@ -3114,7 +2521,7 @@
     }
 
     /* =========================================================================
-       13. THEME SWITCHER (DARK / LIGHT), TOAST & KEYBOARD SHORTCUTS
+       13. THEME SWITCHER (DARK / LIGHT) & KEYBOARD SHORTCUTS
        ========================================================================= */
     function applyTheme(theme) {
       const root = document.documentElement;
@@ -3146,18 +2553,8 @@
       try {
         localStorage.setItem('astro-guide-theme', next);
       } catch (err) {
-        /* ignore storage restrictions in sandboxed iframes */
+        /* ignore storage restrictions */
       }
-    }
-
-    let toastTimer = null;
-    function showToast(title, msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-title').textContent = title;
-      document.getElementById('toast-msg').textContent = msg;
-      toast.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.add('hidden'), 5200);
     }
 
     document.addEventListener('keydown', (e) => {
@@ -3173,7 +2570,6 @@
     window.onload = function () {
       initTheme();
       document.getElementById('footer-year').textContent = new Date().getFullYear();
-      initThumbnails();
       initMoonWidget();
       renderHome();
       renderGalleryFilters();
