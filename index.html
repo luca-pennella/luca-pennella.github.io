@@ -125,6 +125,7 @@
       scroll-behavior: smooth;
       background-color: var(--bg);
       font-size: 16px;
+      overflow-x: clip;
     }
 
     body {
@@ -133,7 +134,7 @@
       font-family: var(--font-sans);
       line-height: 1.6;
       min-height: 100vh;
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       transition: background-color 0.3s ease, color 0.25s ease;
@@ -551,6 +552,77 @@
     }
     .mobile-drawer .nav-link:last-child { border-bottom: none; }
 
+    .theme-icon {
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Prevent CSS Grid children (tables, long titles) from causing horizontal overflow on mobile */
+    .hero-grid > *,
+    .about-grid > *,
+    .reader-grid > *,
+    .modal-split > * {
+      min-width: 0;
+    }
+
+    /* Compact Mobile Header & Safe Viewport Fit (Desktop stays 100% unchanged) */
+    @media (max-width: 640px) {
+      .container {
+        padding-left: 0.9rem;
+        padding-right: 0.9rem;
+      }
+
+      .header-inner {
+        height: auto;
+        min-height: 54px;
+        padding: 0.45rem 0;
+        gap: 0.5rem;
+      }
+
+      .wordmark {
+        font-size: 0.8rem;
+        line-height: 1.15;
+        white-space: normal;
+        text-align: left;
+        min-width: 0;
+        flex: 1 1 auto;
+      }
+
+      .header-controls {
+        gap: 0.35rem;
+        flex-shrink: 0;
+      }
+
+      .lang-btn {
+        padding: 0.26rem 0.36rem;
+        gap: 0.24rem;
+        font-size: 0.62rem;
+      }
+
+      .flag-svg {
+        width: 13px;
+        height: 9px;
+      }
+
+      .icon-btn {
+        padding: 0.28rem 0.46rem;
+        font-size: 0.64rem;
+      }
+
+      #theme-toggle-btn {
+        padding: 0.3rem 0.42rem;
+      }
+
+      #theme-toggle-btn .theme-label {
+        display: none;
+      }
+
+      #theme-toggle-btn .theme-icon {
+        display: inline-flex;
+      }
+    }
+
     /* =========================================================================
        5. BUTTONS & INTERACTIVE CONTROLS (UNDERSTATED OPTICAL PRECISION)
        ========================================================================= */
@@ -639,7 +711,7 @@
 
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2.4rem, 5.2vw, 4.1rem);
+      font-size: clamp(1.92rem, 7.4vw, 4.1rem);
       font-weight: 600;
       line-height: 1.04;
       letter-spacing: -0.03em;
@@ -1338,6 +1410,7 @@
     @media (max-width: 560px) {
       .lcars-mid { min-width: 88px; padding: 0.22rem 0.45rem; }
       .lcars-cap { padding: 0 0.55rem 0 0.68rem; }
+      .site-footer { padding-bottom: 4.75rem; }
     }
 
     /* Archival Fallback Plate */
@@ -1761,7 +1834,8 @@
               </button>
             </div>
             <button class="icon-btn" onclick="toggleTheme()" aria-label="Toggle Light and Dark Mode" id="theme-toggle-btn">
-              Light
+              <span class="theme-icon" aria-hidden="true"></span>
+              <span class="theme-label">Light</span>
             </button>
             <button class="icon-btn mobile-toggle" onclick="toggleMobileDrawer()" aria-label="Open Navigation Menu" id="mobile-menu-btn">
               Menu
@@ -3525,8 +3599,7 @@
 
       // Theme & Mobile Menu labels
       const isLight = document.documentElement.classList.contains('light');
-      const themeBtn = document.getElementById('theme-toggle-btn');
-      if (themeBtn) themeBtn.textContent = isLight ? t('theme.dark') : t('theme.light');
+      updateThemeToggleUI(isLight);
 
       const drawer = document.getElementById('mobile-drawer');
       const menuBtn = document.getElementById('mobile-menu-btn');
@@ -4148,12 +4221,26 @@
     /* =========================================================================
        12. THEME TOGGLE & BOOTSTRAP
        ========================================================================= */
+    const THEME_SUN_SVG = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
+    const THEME_MOON_SVG = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+
+    function updateThemeToggleUI(isLight) {
+      const btn = document.getElementById('theme-toggle-btn');
+      if (!btn) return;
+      const label = isLight ? t('theme.dark') : t('theme.light');
+      const iconEl = btn.querySelector('.theme-icon');
+      const labelEl = btn.querySelector('.theme-label');
+      if (iconEl) iconEl.innerHTML = isLight ? THEME_MOON_SVG : THEME_SUN_SVG;
+      if (labelEl) labelEl.textContent = label;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    }
+
     function applyTheme(theme) {
       const isLight = theme === 'light';
       document.documentElement.classList.toggle('light', isLight);
       document.documentElement.classList.toggle('dark', !isLight);
-      const btn = document.getElementById('theme-toggle-btn');
-      if (btn) btn.textContent = isLight ? t('theme.dark') : t('theme.light');
+      updateThemeToggleUI(isLight);
     }
 
     function toggleTheme() {
