@@ -364,11 +364,11 @@
               </div>
               <div class="mt-4 pt-3 rule-t flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <div class="mono-label text-gallery-muted">Plate 01 &middot; NGC 7380 &middot; Emission Nebula</div>
+                  <div class="mono-label text-gallery-muted">NGC 7380 &middot; 23h 12m &middot; Dual-Band SHO</div>
                   <div class="font-editorial text-lg text-gallery-ivory mt-0.5">Wizard Nebula</div>
                 </div>
                 <a href="https://drive.google.com/drive/folders/1sdQrF93xMoIoLANk8hG8fr-O55lsxtL4" target="_blank" rel="noopener noreferrer" class="mono-label text-gallery-sand hover:text-gallery-ivory transition-colors underline underline-offset-4">
-                  Download RAW &nearr;
+                  RAW &darr;
                 </a>
               </div>
             </div>
@@ -382,19 +382,19 @@
           <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-gallery-border">
             <div class="py-7 sm:py-8 lg:pr-8">
               <div id="stat-projects" class="font-editorial text-4xl font-light text-gallery-ivory">16</div>
-              <div class="mono-label text-gallery-stone mt-1.5">Deep-Sky Projects</div>
+              <div class="mono-label text-gallery-stone mt-1.5">Deep-Sky Plates</div>
             </div>
             <div class="py-7 sm:py-8 lg:px-8">
-              <div id="stat-raws" class="font-editorial text-4xl font-light text-gallery-sand">16</div>
-              <div class="mono-label text-gallery-stone mt-1.5">Open RAW Datasets</div>
+              <div class="font-editorial text-4xl font-light text-gallery-sand">148h 17m</div>
+              <div class="mono-label text-gallery-stone mt-1.5">Total Integration</div>
             </div>
             <div class="py-7 sm:py-8 lg:px-8">
-              <div class="font-editorial text-4xl font-light text-gallery-ivory">56h+</div>
-              <div class="mono-label text-gallery-stone mt-1.5">Verified Logged Integration</div>
+              <div id="stat-raws" class="font-editorial text-4xl font-light text-gallery-ivory">16</div>
+              <div class="mono-label text-gallery-stone mt-1.5">RAW Datasets</div>
             </div>
             <div class="py-7 sm:py-8 lg:pl-8">
-              <div id="stat-articles" class="font-editorial text-4xl font-light text-gallery-ivory">4</div>
-              <div class="mono-label text-gallery-stone mt-1.5">Bilingual Guides &amp; Essays</div>
+              <div id="stat-software" class="font-editorial text-4xl font-light text-gallery-ivory">10</div>
+              <div class="mono-label text-gallery-stone mt-1.5">Software Reviews</div>
             </div>
           </div>
         </div>
@@ -455,9 +455,16 @@
             <div class="mono-label text-gallery-sand mb-2">Journal &amp; Monographs</div>
             <h2 class="font-editorial text-3xl sm:text-4xl font-light text-gallery-ivory">Latest Articles</h2>
           </div>
-          <button onclick="navigateTo('articles')" class="mono-label text-gallery-stone hover:text-gallery-sand transition-colors">
-            All Articles (EN / IT) &rarr;
-          </button>
+          <div class="flex items-center gap-4">
+            <div class="inline-flex items-center rule-all bg-gallery-surface" role="group" aria-label="Article Language">
+              <button onclick="setArticleLang('en')" data-lang-btn="en" class="lang-btn px-3 py-1.5 mono-label transition-colors">🇬🇧🇺🇸 EN</button>
+              <span class="h-3.5 rule-l" aria-hidden="true"></span>
+              <button onclick="setArticleLang('it')" data-lang-btn="it" class="lang-btn px-3 py-1.5 mono-label transition-colors">🇮🇹 IT</button>
+            </div>
+            <button onclick="navigateTo('articles')" class="mono-label text-gallery-stone hover:text-gallery-sand transition-colors">
+              All Articles &rarr;
+            </button>
+          </div>
         </div>
 
         <div id="home-articles-list" class="divide-y divide-gallery-border rule-b">
@@ -471,7 +478,7 @@
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-14 sm:py-20">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 rule-b mb-8">
           <div>
-            <div class="mono-label text-gallery-sand mb-2">Deep-Sky Archive &middot; 16 Works</div>
+            <div class="mono-label text-gallery-sand mb-2">Chronological Archive &middot; Oldest &rarr; Latest (2023&ndash;2026)</div>
             <h1 class="font-editorial text-4xl sm:text-5xl font-light text-gallery-ivory">Gallery &amp; Acquisitions</h1>
           </div>
           <div class="w-full md:w-72">
@@ -546,9 +553,9 @@
           </div>
           <!-- Bilingual Switcher -->
           <div class="inline-flex items-center rule-all bg-gallery-surface shrink-0 self-start sm:self-end" role="group" aria-label="Article Language">
-            <button onclick="setArticleLang('en')" data-lang-btn="en" class="lang-btn px-3.5 py-2 mono-label transition-colors">EN</button>
+            <button onclick="setArticleLang('en')" data-lang-btn="en" class="lang-btn px-3.5 py-2 mono-label transition-colors">🇬🇧🇺🇸 EN</button>
             <span class="h-4 rule-l" aria-hidden="true"></span>
-            <button onclick="setArticleLang('it')" data-lang-btn="it" class="lang-btn px-3.5 py-2 mono-label transition-colors">IT</button>
+            <button onclick="setArticleLang('it')" data-lang-btn="it" class="lang-btn px-3.5 py-2 mono-label transition-colors">🇮🇹 IT</button>
           </div>
         </div>
 
@@ -590,22 +597,15 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 rule-b">
-          <!-- Left Column: Clean Astrolabe / Monogram Emblem & Contact -->
+          <!-- Left Column: Framed Portrait & Contact -->
           <div class="lg:col-span-4 space-y-6">
-            <div class="rule-all bg-gallery-surface p-6">
-              <div class="aspect-[4/5] bg-[#0A0A0C] rule-all flex flex-col items-center justify-center p-8 text-center">
-                <!-- Minimal Geometric Astrolabe Emblem -->
-                <svg viewBox="0 0 160 160" class="w-32 h-32 mb-6 text-gallery-sand/85" fill="none" stroke="currentColor" stroke-width="0.9">
-                  <circle cx="80" cy="80" r="68" stroke-opacity="0.45" />
-                  <circle cx="80" cy="80" r="54" stroke-dasharray="2 4" stroke-opacity="0.6" />
-                  <ellipse cx="80" cy="80" rx="68" ry="26" transform="rotate(-24 80 80)" stroke-opacity="0.55" />
-                  <line x1="80" y1="6" x2="80" y2="154" stroke-opacity="0.3" />
-                  <line x1="6" y1="80" x2="154" y2="80" stroke-opacity="0.3" />
-                  <circle cx="80" cy="80" r="3" fill="currentColor" />
-                </svg>
-                <span class="font-editorial text-4xl font-light text-[#EAEAEA] tracking-[0.2em]">L &middot; P</span>
-                <span class="mono-label text-[#9A9AA3] mt-3">40.6404&deg; N, 15.8056&deg; E</span>
-                <span class="mono-label text-[#C8A97E] mt-1">Potenza, Basilicata</span>
+            <div class="rule-all bg-gallery-surface p-4 sm:p-5">
+              <div id="about-portrait-frame" class="aspect-[4/5] bg-[#0A0A0C] rule-all overflow-hidden relative">
+                <img src="images/portrait.jpg" alt="Luca Pennella — Astrophotographer" onerror="handlePortraitError(this)" class="w-full h-full object-cover" />
+              </div>
+              <div class="mt-3 pt-3 rule-t flex items-center justify-between">
+                <span class="mono-label text-gallery-muted">40.6404&deg; N, 15.8056&deg; E</span>
+                <span class="mono-label text-gallery-sand">Potenza, Italy</span>
               </div>
             </div>
 
@@ -688,8 +688,13 @@
                 </tr>
                 <tr>
                   <td class="py-4 pr-4 mono-label text-gallery-sand align-top">Filters</td>
-                  <td class="py-4 px-4 text-gallery-ivory font-medium">SVBONY UHC 1.25&Prime; &amp; SVBONY CLS 1.25&Prime;</td>
-                  <td class="py-4 pl-4 text-gallery-stone">Emission-line contrast enhancement and urban light-pollution suppression</td>
+                  <td class="py-4 px-4 text-gallery-ivory font-medium">SVBONY SV220 7nm H&alpha;/OIII &amp; SII/OIII &middot; UHC &middot; CLS</td>
+                  <td class="py-4 pl-4 text-gallery-stone">Dual-band narrowband SHO/HOO nebulae imaging and urban light-pollution suppression</td>
+                </tr>
+                <tr>
+                  <td class="py-4 pr-4 mono-label text-gallery-sand align-top">Automation</td>
+                  <td class="py-4 px-4 text-gallery-ivory font-medium">Gemini EAF &middot; N.I.N.A. &middot; PHD2</td>
+                  <td class="py-4 pl-4 text-gallery-stone">Automated focusing, plate solving, meridian flips, dithering, and multi-night sequencing</td>
                 </tr>
               </tbody>
             </table>
@@ -736,251 +741,265 @@
   <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script>
     /* =========================================================================
-       1. LUCA'S 16 DEEP-SKY PROJECTS (EXACT IMAGE PATHS & GOOGLE DRIVE LINKS)
+       1. LUCA'S 16 DEEP-SKY PROJECTS (STRICT CHRONOLOGICAL: OLDEST -> NEWEST)
        ========================================================================= */
     const PROJECTS = [
       {
-        id: 'ngc7380',
-        title: 'Wizard Nebula',
-        catalog: 'NGC 7380',
-        type: 'Emission Nebula',
-        date: '2026',
-        integration: 'Log Pending',
-        image: 'images/Anteprime/Mago.jpg',
-        driveUrl: 'https://drive.google.com/drive/folders/1sdQrF93xMoIoLANk8hG8fr-O55lsxtL4',
-        equipment: 'Acquisition log pending update',
-        frames: 'Acquisition log pending update',
-        rawNote: 'Google Drive RAW Folder (.FITS / .XISF)',
-        featured: true,
-        description: 'NGC 7380, commonly known as the Wizard Nebula, is an active star-forming region in the constellation Cepheus located roughly 8,000 light-years from Earth. Sculpted by radiation and stellar winds from the young open cluster within, its pillars of ionized hydrogen, oxygen, and sulfur form intricate glowing ridges against dark dust lanes.'
-      },
-      {
-        id: 'veil-mosaic',
-        title: 'Veil Nebula Complex (Mosaic)',
-        catalog: 'Cygnus Loop',
-        type: 'Supernova Remnant',
-        date: '2026',
-        integration: 'Log Pending',
-        image: 'images/Anteprime/Velo_finale.jpg',
-        driveUrl: 'https://drive.google.com/drive/folders/13M8yjFnHNjRAvQ5rDZL4jNCyldfmQMzc',
-        equipment: 'Acquisition log pending update',
-        frames: 'Acquisition log pending update',
-        rawNote: 'Google Drive RAW Folder (.FITS / .XISF)',
-        featured: true,
-        description: 'A wide-field mosaic capturing the entire Veil Nebula Complex (Cygnus Loop), the expanding remnant of a massive star that exploded roughly 8,000 years ago at a distance of ~1,470 light-years. Shockwaves colliding with the interstellar medium ignite delicate filaments of Hα and doubly ionized OIII.'
-      },
-      {
-        id: 'ngc7635',
-        title: 'Bubble Nebula',
-        catalog: 'NGC 7635',
-        type: 'Emission Nebula',
-        date: '2026',
-        integration: 'Log Pending',
-        image: 'images/Anteprime/Bolla.jpg',
-        driveUrl: 'https://drive.google.com/drive/folders/1403MWMRDirfDI2pr4HyrVFv0Hz5_6UAf',
-        equipment: 'Acquisition log pending update',
-        frames: 'Acquisition log pending update',
-        rawNote: 'Google Drive RAW Folder (.FITS / .XISF)',
+        id: 'm57',
+        title: 'Ring Nebula',
+        catalog: 'M 57',
+        type: 'Planetary Nebula',
+        date: 'August 8, 2023',
+        integration: '11m 15s',
+        image: 'images/Anteprime/Anellofinale.jpg',
+        driveUrl: 'https://drive.google.com/drive/folders/1iy_NJKhcrY5Xv7iqo31lTPyC5oihXoBl',
+        equipment: 'Celestron C8 XLT · Celestron AVX · ZWO ASI 183 MC · SVbony UHC Filter 1.25"',
+        frames: 'Lights (45 × 15") · Darks (16 × 15") · Flats (25 × 1.0") · DarkFlats (25 × 1.0") = 11m 15s',
+        rawNote: 'Light_Stack_1.fit',
         featured: false,
-        description: 'NGC 7635, the Bubble Nebula in Cassiopeia, is an HII emission nebula roughly 7,100 light-years away. Its iconic 7-light-year-wide spherical shell is blown outward by fierce stellar winds from the massive O-type star SAO 20575.'
+        description: 'The Ring Nebula (M 57) is a planetary nebula about 2,000 light-years from Earth in the constellation Lyra. It formed when a Sun-like star depleted the hydrogen in its core and shed its outer gaseous envelope into space, leaving behind a hot, glowing shell around a dense white dwarf composed primarily of carbon and oxygen—a dying star proving that even its final phase is anything but quiet. Just to the right of the glowing ring, the faint, distant barred spiral galaxy IC 1296 can be glimpsed lurking in the background over 200 million light-years away.'
       },
       {
-        id: 'ic1396',
-        title: "Elephant's Trunk Nebula",
-        catalog: 'IC 1396 / vdB 142',
-        type: 'Emission Nebula',
-        date: '2026',
-        integration: 'Log Pending',
-        image: 'images/Anteprime/VdB 142 copia.jpg',
-        driveUrl: 'https://drive.google.com/drive/folders/1NsmV5bURyRYJnCaxSEM0t0Oaj2rHlxlD',
-        equipment: 'Acquisition log pending update',
-        frames: 'Acquisition log pending update',
-        rawNote: 'Google Drive RAW Folder (.FITS / .XISF)',
+        id: 'm13',
+        title: 'Hercules Globular Cluster',
+        catalog: 'M 13',
+        type: 'Globular Cluster',
+        date: 'May 6, 2024',
+        integration: '1h 00m',
+        image: 'images/Anteprime/ERCOLE.jpg',
+        driveUrl: 'https://drive.google.com/drive/folders/1pp1AaZlyd6p-VZ9XbtwNUgvN6C8dnySR',
+        equipment: 'Sky-Watcher ED 72 · Guide SV165 · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVbony UHC Filter 1.25"',
+        frames: 'Lights (120 × 30") · Darks (30 × 30") · Flats (30 × 1.5") · DarkFlats (100 × 1.5") = 1h 00m',
+        rawNote: 'Hercules.fit',
         featured: false,
-        description: 'IC 1396A (vdB 142) is a dense concentration of interstellar gas and dust within the much larger ionized region IC 1396 in Cepheus, around 2,400 light-years from Earth. Its bright rim is illuminated and eroded by the massive star HD 206267, harboring newly forming protostars inside the dark pillar.'
-      },
-      {
-        id: 'ic59',
-        title: 'Ghosts of Cassiopeia',
-        catalog: 'IC 59 & IC 63',
-        type: 'Emission Nebula',
-        date: '2026',
-        integration: 'Log Pending',
-        image: 'images/Anteprime/ic59.jpg',
-        altImages: ['images/Anteprime/IC59.jpg', 'images/Anteprime/ic59.png'],
-        driveUrl: 'https://drive.google.com/drive/folders/1kje2ihmmLt5dKUR88aFrSGcRcU1Ic68B',
-        equipment: 'Acquisition log pending update',
-        frames: 'Acquisition log pending update',
-        rawNote: 'Google Drive RAW Folder (.FITS / .XISF)',
-        featured: false,
-        description: 'IC 59 and IC 63 are faint reflection and emission nebulae located about 600 light-years away in Cassiopeia. Both clouds are shaped and illuminated by intense ultraviolet radiation from the nearby luminous variable star Gamma Cassiopeiae.'
-      },
-      {
-        id: 'ngc7000',
-        title: 'North America & Pelican Nebulae',
-        catalog: 'NGC 7000 / IC 5070',
-        type: 'Emission Nebula',
-        date: '2025',
-        integration: 'Log Pending',
-        image: 'images/Anteprime/NGC7000.jpg',
-        driveUrl: 'https://drive.google.com/drive/folders/1a5ZY5wEUTQwt3JJwcn0WAF6Hd-QvgEgK',
-        equipment: 'Acquisition log pending update',
-        frames: 'Acquisition log pending update',
-        rawNote: 'Google Drive RAW Folder (.FITS / .XISF)',
-        featured: false,
-        description: 'NGC 7000 (North America Nebula) and the adjacent IC 5070 (Pelican Nebula) are part of a single vast HII emission region in Cygnus, located approximately 2,590 light-years away near Deneb and separated visually by a thick foreground band of absorbing interstellar dust.'
-      },
-      {
-        id: 'm51',
-        title: 'Whirlpool Galaxy',
-        catalog: 'M 51',
-        type: 'Spiral Galaxy',
-        date: 'May 25 – Jun 3, 2025',
-        integration: '15h 48m',
-        image: 'images/Anteprime/Whirlpool Galaxy-M51.jpg',
-        driveUrl: 'https://drive.google.com/drive/folders/1m0rJXkxXMlkBE5yUfWN2wxRbjI4deYTU',
-        equipment: 'Celestron C8 XLT (Focal Reducer x0.63) · Guide 60mm · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVBONY CLS 1.25"',
-        frames: 'Lights: 316 × 180" · Darks: 10 × 300" · Flats: 25 × 2.75" · DarkFlats: 25 × 2.75" = 15h 48m',
-        rawNote: 'integration_totale_.xisf',
-        featured: true,
-        description: 'Messier 51, commonly known as the Whirlpool Galaxy, is a grand-design spiral galaxy located in Canes Venatici, approximately 31 million light-years from Earth. Discovered by Charles Messier in 1773, M51 is famous for its gravitational interaction with the dwarf companion galaxy NGC 5195, which distorts its spiral arms and triggers vigorous star formation.'
-      },
-      {
-        id: 'm101',
-        title: 'Pinwheel Galaxy',
-        catalog: 'M 101',
-        type: 'Spiral Galaxy',
-        date: 'Apr 25, 2025',
-        integration: '4h 05m',
-        image: 'images/Anteprime/m101.png',
-        driveUrl: 'https://drive.google.com/drive/folders/1oN4KClPI-PARzyp2fnOlA7ZBc1WchRXt',
-        equipment: 'Celestron C8 XLT (Focal Reducer x0.63) · Guide 60mm · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVBONY CLS 1.25"',
-        frames: 'Lights: (9 × 300") + (5 × 240") + (60 × 180") · Darks: 10 × 300" · Flats: 25 × 2.75" · DarkFlats: 25 × 2.75" = 4h 05m',
-        rawNote: 'm101_gradiente_blurx_fotometria_denoise_blurx.xisf (Pre-processed)',
-        featured: false,
-        description: 'Messier 101, the Pinwheel Galaxy, is a face-on spiral galaxy in Ursa Major approximately 21 million light-years away. Spanning over 170,000 light-years in diameter—nearly twice the Milky Way—its extended, asymmetric spiral arms are rich in giant HII star-forming regions sculpted by tidal interactions with satellite galaxies.'
-      },
-      {
-        id: 'm45',
-        title: 'Pleiades Open Cluster',
-        catalog: 'M 45',
-        type: 'Cluster',
-        date: 'Dec 30, 2024',
-        integration: '2h 50m',
-        image: 'images/Anteprime/M45.jpg',
-        driveUrl: 'https://drive.google.com/drive/folders/1Nx4gkEmTARVLD0rsq7uSvSXmgGvlCQdt',
-        equipment: 'Sky-Watcher ED 72 (Focal Reducer x0.80) · Guide 60mm · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVBONY CLS 1.25"',
-        frames: 'Lights: 34 × 300" · Darks: 10 × 300" · Flats: 25 × 2.75" · DarkFlats: 25 × 2.75" = 2h 50m',
-        rawNote: 'masterLight_BIN-1_4128x2808_EXPOSURE-300.00s_RGB_graxpert_bge.fits',
-        featured: false,
-        description: 'Known in Greek mythology as the Seven Sisters pursued across the sky by Orion—and in Japan as Subaru—the Pleiades (M45) is a nearby open cluster of hot, luminous B-type stars in Taurus passing through an interstellar dust cloud that glows with delicate blue reflection nebulosity.'
-      },
-      {
-        id: 'm33',
-        title: 'Triangulum Galaxy',
-        catalog: 'M 33',
-        type: 'Spiral Galaxy',
-        date: 'Nov 23 – Nov 24, 2024',
-        integration: '19h 00m',
-        image: 'images/Anteprime/M33 fine.jpg',
-        driveUrl: 'https://drive.google.com/drive/folders/1zT5StKRA_-jh5MJvi1BM-jws4xUfAu9a',
-        equipment: 'Sky-Watcher ED 72 (Focal Reducer x0.80) · Guide 60mm · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVBONY UHC 1.25" (+ collab C11 Hyperstar V4)',
-        frames: 'Lights: 90 × 300" (7h 30m) + The Inner Octaves data (11h 30m, C11 Hyperstar V4) · Darks: 10 × 300" · Flats: 25 × 2.75" · DarkFlats: 25 × 2.75" = 19h 00m Total',
-        collabUrl: 'https://theinneroctaves.art.blog/',
-        rawNote: 'M33_full.fit',
-        featured: false,
-        description: 'Located about 3 million light-years away in Triangulum, M33 is the third-largest galaxy in the Local Group after Andromeda and the Milky Way. Rich in glowing HII nurseries—including the giant region NGC 604—recent dynamical studies suggest M33 and the LMC may delay the Milky Way–M31 merger.'
-      },
-      {
-        id: 'ic1805',
-        title: 'Heart Nebula',
-        catalog: 'IC 1805',
-        type: 'Emission Nebula',
-        date: 'Sep 30, 2024',
-        integration: '5h 35m',
-        image: 'images/Anteprime/cuore.jpg',
-        driveUrl: 'https://drive.google.com/drive/folders/1fy2N2J4B_RZUL4x9ZXNEmJMVNxPoPc3s',
-        equipment: 'Sky-Watcher ED 72 · Guide 60mm · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVBONY UHC 1.25" (+ collab C11 Hyperstar V4)',
-        frames: 'Lights: 51 × 300" (4h 15m) + The Inner Octaves data (1h 20m, C11 Hyperstar V4) · Darks: 15 × 300" · Flats: 25 × 2.75" · DarkFlats: 25 × 2.75" = 5h 35m Total',
-        collabUrl: 'https://theinneroctaves.art.blog/',
-        rawNote: 'integration.fit',
-        featured: false,
-        description: 'An active star-forming HII region spanning twice the apparent diameter of the full Moon in Cassiopeia. Intense ultraviolet radiation and stellar winds from the massive young stars in its central cluster sculpt pillars and glowing hydrogen filaments.'
-      },
-      {
-        id: 'ngc6888',
-        title: 'Crescent Nebula',
-        catalog: 'NGC 6888',
-        type: 'Supernova Remnant',
-        date: 'Sep 7, 2024',
-        integration: '3h 35m',
-        image: 'images/Anteprime/NGC 6888.jpg',
-        driveUrl: 'https://drive.google.com/drive/folders/1ay-E2GRf_JSd55Bwj6JIvCsLAeaa0yJv',
-        equipment: 'Sky-Watcher ED 72 · Guide 60mm · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVBONY UHC 1.25"',
-        frames: 'Lights: 43 × 300" · Darks: 10 × 300" · Flats: 25 × 2.75" · DarkFlats: 25 × 2.75" = 3h 35m',
-        rawNote: 'drizzle_integration1_GraXpert.fits & .xisf',
-        featured: false,
-        description: 'Located about 4,700 light-years away in Cygnus, NGC 6888 formed when fast stellar winds from the central Wolf-Rayet star WR 136 slammed into slower-moving material shed during its earlier red giant phase. Shining strongly in Hα (Balmer), OIII, and SII, Wolf-Rayet stars like WR 136 are major cosmic factories of elements such as fluorine before eventually exploding as supernovae.'
-      },
-      {
-        id: 'm31',
-        title: 'Andromeda Galaxy',
-        catalog: 'M 31',
-        type: 'Spiral Galaxy',
-        date: 'Aug 30, 2024',
-        integration: '3h 20m',
-        image: 'images/Anteprime/M31.jpg',
-        driveUrl: 'https://drive.google.com/drive/folders/16L3DjLz2gPs651FfS4PEvL_x0uWZl-mI',
-        equipment: 'Sky-Watcher ED 72 · Guide 60mm · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVBONY UHC 1.25"',
-        frames: 'Lights: 40 × 300" · Darks: 10 × 300" · Flats: 25 × 2.75" · DarkFlats: 25 × 2.75" = 3h 20m',
-        rawNote: 'Andromeda_Master.fits',
-        featured: false,
-        description: 'Our nearest major galactic neighbor and the largest member of the Local Group. Characterized by a luminous central bulge, sweeping dust-laced spiral arms packed with young stars, and a vast dark matter halo.'
+        description: 'M 13, the Great Globular Cluster in Hercules, is a tightly bound sphere of roughly 300,000 ancient stars located about 22,000 light-years away. At an estimated age of 12 to 13 billion years, it is among the oldest structures in the Milky Way; if Earth orbited a star near its core, the night sky would blaze with hundreds of stars brighter than Venus. On November 16, 1974, Frank Drake and Carl Sagan beamed the famous Arecibo binary radio message directly toward M 13—encoding humanity\'s DNA, solar system, and radio dish—in hopes an extraterrestrial civilization might one day decipher it.'
       },
       {
         id: 'm27',
         title: 'Dumbbell Nebula',
         catalog: 'M 27',
         type: 'Planetary Nebula',
-        date: 'Jul 27, 2024',
+        date: 'July 27, 2024',
         integration: '1h 30m',
         image: 'images/Anteprime/M27 finale.jpg',
         driveUrl: 'https://drive.google.com/drive/folders/1JGSCu_HwLpK7o7r6KR9M8vKSeY3wnQFN',
-        equipment: 'Sky-Watcher ED 72 · Guide SV165 · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVBONY UHC 1.25"',
-        frames: 'Lights: 30 × 180" · Darks: 10 × 180" · Flats: 25 × 2.75" · DarkFlats: 25 × 2.75" = 1h 30m',
+        equipment: 'Sky-Watcher ED 72 · Guide SV165 · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVbony UHC Filter 1.25"',
+        frames: 'Lights (30 × 180") · Darks (10 × 180") · Flats (25 × 2.75") · DarkFlats (25 × 2.75") = 1h 30m',
         rawNote: 'M27_Masterlight.fit',
         featured: false,
-        description: 'A bright planetary nebula 1,360 light-years away in Vulpecula, born roughly 10,000 years ago. Seen from an equatorial perspective, its glowing shell spans 8 arcminutes and reveals dense gas knots and the hot central white dwarf—about 20 times smaller than the Sun yet half its mass.'
+        description: 'Located 1,360 light-years away in Vulpecula, M 27 was the very first planetary nebula ever discovered—logged by Charles Messier in 1764 while hunting for comets. Born roughly 10,000 years ago, it shares the same fundamental structure as the Ring Nebula, viewed from an equatorial perspective that gives it its signature hourglass shape. Its bright knots of gas alone stretch tens of millions of kilometers and each pack the mass of several Earths, all illuminated by a central white dwarf roughly 20 times smaller than the Sun yet carrying half its mass.'
       },
       {
-        id: 'm13',
-        title: 'Hercules Globular Cluster',
-        catalog: 'M 13',
-        type: 'Cluster',
-        date: 'May 6, 2024',
-        integration: '1h 00m',
-        image: 'images/Anteprime/ERCOLE.jpg',
-        driveUrl: 'https://drive.google.com/drive/folders/1pp1AaZlyd6p-VZ9XbtwNUgvN6C8dnySR',
-        equipment: 'Sky-Watcher ED 72 · Guide SV165 · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVBONY UHC 1.25"',
-        frames: 'Lights: 120 × 30" · Darks: 30 × 30" · Flats: 30 × 1.5" · DarkFlats: 100 × 1.5" = 1h 00m',
-        rawNote: 'Hercules.fit',
+        id: 'm31',
+        title: 'Andromeda Galaxy',
+        catalog: 'M 31',
+        type: 'Spiral Galaxy',
+        date: 'August 30, 2024',
+        integration: '3h 20m',
+        image: 'images/Anteprime/M31.jpg',
+        driveUrl: 'https://drive.google.com/drive/folders/16L3DjLz2gPs651FfS4PEvL_x0uWZl-mI',
+        equipment: 'Sky-Watcher ED 72 · Guide 60mm · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVbony UHC Filter 1.25"',
+        frames: 'Lights (40 × 300") · Darks (10 × 300") · Flats (25 × 2.75") · DarkFlats (25 × 2.75") = 3h 20m',
+        rawNote: 'Andromeda_Master.fits',
         featured: false,
-        description: 'One of the oldest globular clusters in the Milky Way (12–13 billion years old), packing around 300,000 stars at a distance of 22,000 light-years in Hercules. On November 16, 1974, M13 was the target of the famous Arecibo binary radio message devised by Frank Drake.'
+        description: 'At 2.5 million light-years away, Andromeda (M 31) is the largest galaxy in our Local Group—home to roughly one trillion stars—and the farthest object easily visible to the naked eye from a dark site. Its sweeping dust lanes, luminous central bulge, and satellite galaxies M 32 and M 110 dominate the autumn sky. Recorded as the "Little Cloud" by Persian astronomer Abd al-Rahman al-Sufi in 964 AD, Andromeda remained a cosmic mystery until Edwin Hubble measured Cepheid variables within it in the 1920s, proving that the universe extended far beyond the Milky Way.'
       },
       {
-        id: 'm57',
-        title: 'Ring Nebula',
-        catalog: 'M 57',
-        type: 'Planetary Nebula',
-        date: 'Aug 8, 2023',
-        integration: '11m 15s',
-        image: 'images/Anteprime/Anellofinale.jpg',
-        driveUrl: 'https://drive.google.com/drive/folders/1iy_NJKhcrY5Xv7iqo31lTPyC5oihXoBl',
-        equipment: 'Celestron C8 XLT · Celestron AVX · ZWO ASI 183 MC · SVBONY UHC 1.25"',
-        frames: 'Lights: 45 × 15" · Darks: 16 × 15" · Flats: 25 × 1.0" · DarkFlats: 25 × 1.0" = 11m 15s',
-        rawNote: 'Light_Stack_1.fit',
+        id: 'ngc6888',
+        title: 'Crescent Nebula',
+        catalog: 'NGC 6888',
+        type: 'Supernova Remnant',
+        date: 'September 7, 2024',
+        integration: '3h 35m',
+        image: 'images/Anteprime/NGC 6888.jpg',
+        driveUrl: 'https://drive.google.com/drive/folders/1ay-E2GRf_JSd55Bwj6JIvCsLAeaa0yJv',
+        equipment: 'Sky-Watcher ED 72 · Guide 60mm · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVbony UHC Filter 1.25"',
+        frames: 'Lights (43 × 300") · Darks (10 × 300") · Flats (25 × 2.75") · DarkFlats (25 × 2.75") = 3h 35m',
+        rawNote: 'drizzle_integration1_GraXpert.fits / .xisf',
         featured: false,
-        description: 'A classic planetary nebula about 2,000 light-years away in Lyra, formed when a Sun-like star exhausted its nuclear fuel and shed its outer layers around a carbon-oxygen white dwarf. To the right of the glowing ring, the distant barred spiral galaxy IC 1296 can be glimpsed.'
+        description: 'Located about 4,700 light-years away in Cygnus, NGC 6888 is a cosmic shock bubble carved by the ferocious stellar winds of the Wolf-Rayet star WR 136 slamming into slower gas ejected during its earlier red giant phase. The resulting shockwaves ionize the surrounding shell so it glows intensely in Hydrogen-alpha (Hα Balmer line), doubly ionized Oxygen (OIII), and Sulfur (SII). Fun chemistry note: Wolf-Rayet stars shed mass at astonishing rates and are major cosmic factories of Fluorine—the very element in our toothpaste—before WR 136 eventually reaches its critical limit and detonates as a supernova.'
+      },
+      {
+        id: 'ic1805',
+        title: 'Heart Nebula',
+        catalog: 'IC 1805',
+        type: 'Emission Nebula',
+        date: 'September 30, 2024',
+        integration: '5h 35m',
+        image: 'images/Anteprime/cuore.jpg',
+        driveUrl: 'https://drive.google.com/drive/folders/1fy2N2J4B_RZUL4x9ZXNEmJMVNxPoPc3s',
+        equipment: 'Sky-Watcher ED 72 · Guide 60mm · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVbony UHC Filter 1.25"',
+        frames: 'Lights (51 × 300") · Darks (15 × 300") · Flats (25 × 2.75") · DarkFlats (25 × 2.75") = 4h 15m + The Inner Octaves data (C11 HyperStar V4) 1h 20m = 5h 35m Total',
+        collabUrl: 'https://theinneroctaves.art.blog/',
+        rawNote: 'integration.fit',
+        featured: false,
+        description: 'Lying 7,500 light-years away in the Perseus Arm of our galaxy within Cassiopeia, IC 1805 is a sprawling H II star-forming laboratory spanning nearly twice the apparent diameter of the full Moon. At its core burns Melotte 15, a young cluster of massive, scorching-hot stars whose ultraviolet radiation ionizes surrounding hydrogen into a deep crimson glow while sculpting towering pillars and filaments of interstellar dust. Remarkably, the cluster contains stars up to 50 times the mass of the Sun alongside tiny microquasars expelled millions of years ago.'
+      },
+      {
+        id: 'm33',
+        title: 'Triangulum Galaxy',
+        catalog: 'M 33',
+        type: 'Spiral Galaxy',
+        date: 'November 23–24, 2024',
+        integration: '19h 00m',
+        image: 'images/Anteprime/M33 fine.jpg',
+        driveUrl: 'https://drive.google.com/drive/folders/1zT5StKRA_-jh5MJvi1BM-jws4xUfAu9a',
+        equipment: 'Sky-Watcher ED 72 (Focal Reducer ×0.80) · Guide 60mm · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVbony UHC Filter 1.25"',
+        frames: 'Lights (90 × 300") · Darks (10 × 300") · Flats (25 × 2.75") · DarkFlats (25 × 2.75") = 7h 30m + The Inner Octaves data (C11 HyperStar V4) 11h 30m = 19h 00m Total',
+        collabUrl: 'https://theinneroctaves.art.blog/',
+        rawNote: 'M33_full.fit',
+        featured: false,
+        description: 'Positioned roughly 3 million light-years away in Triangulum, M 33 is the third-largest member of the Local Group after Andromeda and the Milky Way. Despite its modest size, it sustains an unusually high star formation rate, peppered with glowing H II nurseries—most notably NGC 604, a giant star-forming complex nearly 1,500 light-years across, dozens of times larger than the Orion Nebula. Recent dynamical studies (2024) suggest that M 33\'s gravitational pull, combined with that of the Large Magellanic Cloud, could significantly alter or even delay the future Milky Way–Andromeda merger by billions of years.'
+      },
+      {
+        id: 'm45',
+        title: 'Pleiades Open Cluster',
+        catalog: 'M 45',
+        type: 'Open Cluster',
+        date: 'December 30, 2024',
+        integration: '2h 50m',
+        image: 'images/Anteprime/M45.jpg',
+        driveUrl: 'https://drive.google.com/drive/folders/1Nx4gkEmTARVLD0rsq7uSvSXmgGvlCQdt',
+        equipment: 'Sky-Watcher ED 72 (Focal Reducer ×0.80) · Guide 60mm · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVbony CLS Filter 1.25"',
+        frames: 'Lights (34 × 300") · Darks (10 × 300") · Flats (25 × 2.75") · DarkFlats (25 × 2.75") = 2h 50m',
+        rawNote: 'masterLight_M45_RGB_graxpert.fits',
+        featured: false,
+        description: 'Only 444 light-years away in Taurus, the Pleiades (M 45) are a young open cluster of hot, luminous B-type stars plowing through an unrelated interstellar dust cloud, scattering their intense starlight into delicate, sapphire-blue reflection nebulae. In Greek mythology, Zeus turned the seven daughters of Atlas into stars to rescue them from the hunter Orion—placing Taurus right between them in an eternal celestial chase. In Japan, the cluster is known as "Subaru" ("united"), inspiring both the name and the star emblem of the carmaker.'
+      },
+      {
+        id: 'm101',
+        title: 'Pinwheel Galaxy',
+        catalog: 'M 101',
+        type: 'Spiral Galaxy',
+        date: 'April 25, 2025',
+        integration: '4h 05m',
+        image: 'images/Anteprime/m101.png',
+        altImages: ['images/Anteprime/m101.jpg'],
+        driveUrl: 'https://drive.google.com/drive/folders/1oN4KClPI-PARzyp2fnOlA7ZBc1WchRXt',
+        equipment: 'Celestron C8 XLT (Focal Reducer ×0.63) · Guide 60mm · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVbony CLS Filter 1.25"',
+        frames: 'Lights (9 × 300" + 5 × 240" + 60 × 180") · Darks (10 × 300") · Flats (25 × 2.75") · DarkFlats (25 × 2.75") = 4h 05m',
+        rawNote: 'm101_gradiente_blurx_fotometria_denoise_blurx.xisf',
+        featured: false,
+        description: 'Discovered by Pierre Méchain in 1781 and located 21 million light-years away in Ursa Major, the face-on Pinwheel Galaxy (M 101) stretches over 170,000 light-years across—nearly twice the diameter of the Milky Way and packed with roughly a trillion stars. Notice its distinctly lopsided spiral arms and off-center core: these are gravitational scars left by past close encounters with neighboring dwarf galaxies, which compressed its gas clouds and ignited thousands of luminous H II star-forming knots. In May 2023, M 101 also treated amateur astronomers worldwide to SN 2023ixf, the closest supernova seen in a decade.'
+      },
+      {
+        id: 'm51',
+        title: 'Whirlpool Galaxy',
+        catalog: 'M 51',
+        type: 'Spiral Galaxy',
+        date: 'May 25 – June 3, 2025',
+        integration: '15h 48m',
+        image: 'images/Anteprime/Whirlpool Galaxy-M51.jpg',
+        driveUrl: 'https://drive.google.com/drive/folders/1m0rJXkxXMlkBE5yUfWN2wxRbjI4deYTU',
+        equipment: 'Celestron C8 XLT (Focal Reducer ×0.63) · Guide 60mm · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVbony CLS Filter 1.25"',
+        frames: 'Lights (316 × 180") · Darks (10 × 300") · Flats (25 × 2.75") · DarkFlats (25 × 2.75") = 15h 48m',
+        rawNote: 'integration_totale_.xisf',
+        featured: false,
+        description: 'Located 31 million light-years away in Canes Venatici and discovered by Charles Messier in 1773, M 51 is the archetype of a "grand-design" spiral galaxy. Its razor-sharp arms are no coincidence: the gravitational tug of its companion dwarf galaxy, NGC 5195—connected by a luminous tidal bridge—sends density waves rippling through M 51\'s disk, triggering fierce bursts of star formation. In 1845, Lord Rosse sketched M 51 through his giant 72-inch "Leviathan of Parsonstown" reflector in Ireland, making it the very first galaxy ever recognized to have a spiral structure.'
+      },
+      {
+        id: 'ngc7000',
+        title: 'North America & Pelican Nebulae',
+        catalog: 'NGC 7000 / IC 5070',
+        type: 'Emission Nebula',
+        date: 'August 2025',
+        integration: '11h 00m',
+        image: 'images/Anteprime/NGC7000.jpg',
+        driveUrl: 'https://drive.google.com/drive/folders/1a5ZY5wEUTQwt3JJwcn0WAF6Hd-QvgEgK',
+        equipment: 'Sky-Watcher ED 72 (Focal Reducer ×0.80) · Guide 60mm · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVbony SV220 7nm Hα/OIII',
+        frames: 'Lights (132 × 300") · SVbony SV220 7nm Hα/OIII = 11h 00m',
+        rawNote: 'North America Master (Drive Folder)',
+        featured: false,
+        description: 'Positioned about 2,590 light-years away in Cygnus just east of Deneb, the North America (NGC 7000) and Pelican (IC 5070) nebulae are not two separate objects at all, but a single colossal H II emission complex bisected by a dense foreground wall of dark interstellar dust (LDN 935) that carves out the unmistakable "Gulf of Mexico" and "Central America" ridge (the Cygnus Wall). German pioneer Max Wolf named the nebula after photographing it on glass plates in 1890, yet the star powering its glow remained a century-long mystery—until infrared telescopes finally pierced the dark dust in 2004 to reveal a hidden, scorching O3.5-type supergiant star buried behind the curtain.'
+      },
+      {
+        id: 'ic1396',
+        title: "Elephant's Trunk Nebula",
+        catalog: 'IC 1396 / VdB 142',
+        type: 'Emission Nebula',
+        date: 'September 2025',
+        integration: '12h 30m',
+        image: 'images/Anteprime/VdB 142 copia.jpg',
+        driveUrl: 'https://drive.google.com/drive/folders/1NsmV5bURyRYJnCaxSEM0t0Oaj2rHlxlD',
+        equipment: 'Sky-Watcher ED 72 (Focal Reducer ×0.80) · Guide 60mm · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVbony SV220 7nm Hα/OIII',
+        frames: '2-Panel Mosaic · Lights (150 × 300") · SVbony SV220 7nm Hα/OIII = 12h 30m',
+        rawNote: "Elephant's Trunk 2-Panel Mosaic Master (Drive Folder)",
+        featured: false,
+        description: 'Stretching over 20 light-years within the massive IC 1396 star-forming complex in Cepheus (about 2,400 light-years away), the Elephant\'s Trunk (VdB 142) is a dense pillar of cold molecular gas and dust resisting erosion from the fierce ultraviolet radiation and winds of the massive triple star system HD 206267. Its bright, ionized rim is a textbook example of radiative-driven implosion: the very shockwaves tearing the pillar apart also compress its core, igniting dozens of young protostars inside. Just on the northern edge of IC 1396 glows Mu Cephei—William Herschel\'s famous "Garnet Star," a red supergiant so colossal that, placed at the center of our Solar System, it would swallow the orbit of Jupiter.'
+      },
+      {
+        id: 'ic59',
+        title: 'Ghosts of Cassiopeia',
+        catalog: 'IC 59 & IC 63',
+        type: 'Emission Nebula',
+        date: '2025–2026',
+        integration: '21h 01m',
+        image: 'images/Anteprime/ic59.jpg',
+        altImages: [
+          'images/Anteprime/IC59.jpg',
+          'images/Anteprime/ic59.png',
+          'images/Anteprime/IC59.png',
+          'images/Anteprime/ic59.jpeg',
+          'images/Anteprime/IC59.jpeg',
+          'images/Anteprime/IC 59.jpg',
+          'images/Anteprime/ic 59.jpg',
+          'images/Anteprime/IC 59.png',
+          'images/Anteprime/ic59.JPG',
+          'images/Anteprime/IC59.JPG',
+          'images/ic59.jpg',
+          'images/IC59.jpg'
+        ],
+        driveUrl: 'https://drive.google.com/drive/folders/1kje2ihmmLt5dKUR88aFrSGcRcU1Ic68B',
+        equipment: 'Sky-Watcher ED 72 (Focal Reducer ×0.80) · Guide 60mm · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVbony SV220 7nm',
+        frames: 'Lights (158 × 120" [5h 16m] + 189 × 300" [15h 45m]) · SVbony SV220 = 21h 01m',
+        rawNote: 'Ghosts of Cassiopeia Master (Drive Folder)',
+        featured: false,
+        description: 'Drifting roughly 600 light-years away in Cassiopeia, the ethereal clouds IC 59 and IC 63 are slowly being sculpted and photo-evaporated by the blistering radiation of Gamma Cassiopeiae—the central star of the constellation\'s famous "W". Gamma Cas is a true stellar rebel: spinning at roughly 1.6 million km/h (over 300 times faster than the Sun), it bulges dramatically at its equator and flings out rings of hot gas. In 1866, Jesuit astronomer Father Angelo Secchi observed Gamma Cas through his spectroscope in Rome and discovered the very first "Be" emission-line star in history. Lying just a few light-years away, IC 63 absorbs its fierce UV flux to glow in red Hα, while the slightly more distant IC 59 reflects its pale blue starlight like a translucent phantom.'
+      },
+      {
+        id: 'ngc7380',
+        title: 'Wizard Nebula',
+        catalog: 'NGC 7380',
+        type: 'Emission Nebula',
+        date: 'August 2026',
+        integration: '23h 12m',
+        image: 'images/Anteprime/Mago.jpg',
+        driveUrl: 'https://drive.google.com/drive/folders/1sdQrF93xMoIoLANk8hG8fr-O55lsxtL4',
+        equipment: 'Sky-Watcher ED 72 (Focal Reducer ×0.80) · Guide 60mm · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVbony SV220 Hα/OIII & SV220 SII/OIII',
+        frames: 'Dual-Band SHO · 11.6h Hα/OIII (300" subs) + 11.6h SII/OIII (300" subs) = 23h 12m Total',
+        rawNote: 'Wizard Nebula Dual-Band SHO Masters (Drive Folder)',
+        featured: true,
+        description: 'Located around 7,200 light-years away in Cepheus and spanning roughly 100 light-years across, the Wizard Nebula is a swirling H II star-forming cloud energized by the young open cluster NGC 7380—barely 4 to 5 million years old—and anchored by the massive eclipsing binary DH Cephei. The cluster was discovered on August 7, 1787 by Caroline Herschel, the first woman to receive a salary as a scientist and one of astronomy\'s sharpest observers. By combining two complementary dual-band filters (Hα/OIII and SII/OIII) into a full Hubble SHO palette, the ionized sulfur, hydrogen, and oxygen layers separate cleanly, sculpting the billowing dark pillars that give the nebula the silhouette of a sorcerer\'s pointed hat and outstretched arm.'
+      },
+      {
+        id: 'veil-mosaic',
+        title: 'Veil Nebula Complex (Mosaic)',
+        catalog: 'Cygnus Loop',
+        type: 'Supernova Remnant',
+        date: 'December 2026',
+        integration: '9h 45m',
+        image: 'images/Anteprime/Velo_finale.jpg',
+        driveUrl: 'https://drive.google.com/drive/folders/13M8yjFnHNjRAvQ5rDZL4jNCyldfmQMzc',
+        equipment: 'Sky-Watcher ED 72 (Focal Reducer ×0.80) · Guide 60mm · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVbony SV220 7nm Hα/OIII',
+        frames: '2-Panel Mosaic · Panel 1 (50 × 300" = 4h 10m) + Panel 2 (67 × 300" = 5h 35m) · SVbony SV220 7nm Hα/OIII = 9h 45m',
+        rawNote: 'Veil Nebula 2-Panel Mosaic Master (Drive Folder)',
+        featured: true,
+        description: 'Spanning a staggering 3 degrees across Cygnus—six times the apparent diameter of the full Moon—the Cygnus Loop is the shattered expanding shell of a massive star (~20 solar masses) that detonated as a supernova 10,000 to 20,000 years ago, roughly 2,400 light-years from Earth. When that blast wave\'s light first reached Earth, it would have shone brighter than Venus—possibly even rivaling the crescent Moon—in the skies of Upper Paleolithic humans. Today its razor-thin shock fronts still plow through the interstellar medium at hundreds of kilometers per second, lighting up hydrogen (red Hα) and doubly ionized oxygen (teal OIII) while seeding the galaxy with iron, silicon, and heavy elements for future rocky worlds. Capturing the full complex—Eastern Veil, Western Veil, and Pickering\'s Triangle—demanded a 2-panel mosaic.'
+      },
+      {
+        id: 'ngc7635',
+        title: 'Bubble Nebula',
+        catalog: 'NGC 7635',
+        type: 'Emission Nebula',
+        date: 'December 2026',
+        integration: '13h 55m',
+        image: 'images/Anteprime/Bolla.jpg',
+        driveUrl: 'https://drive.google.com/drive/folders/1403MWMRDirfDI2pr4HyrVFv0Hz5_6UAf',
+        equipment: 'Sky-Watcher ED 72 (Focal Reducer ×0.80) · Guide 60mm · Celestron AVX · ToupTek ATR294 C Pro · ZWO ASI 120 MC · SVbony SV220 7nm Hα/OIII',
+        frames: 'Lights (83 × 300" + 84 × 300" = 167 × 300") · SVbony SV220 7nm Hα/OIII = 13h 55m',
+        rawNote: 'Bubble Nebula Master (Drive Folder)',
+        featured: true,
+        description: 'Floating roughly 7,100 light-years away in Cassiopeia, NGC 7635 is a nearly spherical, 7-light-year-wide cosmic soap bubble inflated by the relentless stellar wind of a single colossal O-type star, BD+60°2522—around 45 times more massive and hundreds of thousands of times more luminous than our Sun. Its wind screams outward at nearly 2,000 km/s, sweeping up the surrounding giant molecular cloud into a luminous shock shell. Discovered by William Herschel in 1787, the star sits noticeably off-center inside its own bubble because the molecular cloud is far denser on one side, resisting the blast—and in wide-field frames the Bubble shares the stage with the rich open cluster M 52, creating one of the northern sky\'s most iconic deep-sky pairings.'
       }
     ];
 
@@ -1084,9 +1103,9 @@
         price: 'Free (Archived)',
         isPaid: false,
         archived: true,
-        url: 'https://github.com/ChrisGarry/PIPP',
+        url: 'https://web.archive.org/web/20230519081421/https://sites.google.com/site/astropipp/downloads',
         summary: 'Pre-processing utility for centering drifting planetary/lunar targets, cropping wasted black borders, and pre-sorting high-FPS video frames before stacking.',
-        review: 'Does not produce a final stacked image, but dramatically accelerates AutoStakkert! workflows. Official support and the original site were discontinued, though archived community repositories remain widely used.'
+        review: 'Does not produce a final stacked image, but dramatically accelerates AutoStakkert! workflows. Official support and the original site were discontinued, though archived builds remain widely used.'
       }
     ];
 
@@ -1134,6 +1153,32 @@
       imgEl.onerror = null;
       if (imgEl.parentElement) {
         imgEl.parentElement.innerHTML = renderDarkFallbackPlate(plateCode, caption);
+      }
+    }
+
+    function handlePortraitError(imgEl) {
+      const fallbacks = ['images/Portrait.jpg', 'images/portrait.jpeg', 'images/Anteprime/portrait.jpg'];
+      const tried = parseInt(imgEl.dataset.fallbackIdx || '0', 10);
+      if (tried < fallbacks.length) {
+        imgEl.dataset.fallbackIdx = String(tried + 1);
+        imgEl.src = safeURI(fallbacks[tried]);
+        return;
+      }
+      imgEl.onerror = null;
+      if (imgEl.parentElement) {
+        imgEl.parentElement.innerHTML = `
+          <div class="w-full h-full flex flex-col items-center justify-center p-8 text-center">
+            <svg viewBox="0 0 160 160" class="w-32 h-32 mb-6 text-gallery-sand/85" fill="none" stroke="currentColor" stroke-width="0.9">
+              <circle cx="80" cy="80" r="68" stroke-opacity="0.45" />
+              <circle cx="80" cy="80" r="54" stroke-dasharray="2 4" stroke-opacity="0.6" />
+              <ellipse cx="80" cy="80" rx="68" ry="26" transform="rotate(-24 80 80)" stroke-opacity="0.55" />
+              <line x1="80" y1="6" x2="80" y2="154" stroke-opacity="0.3" />
+              <line x1="6" y1="80" x2="154" y2="80" stroke-opacity="0.3" />
+              <circle cx="80" cy="80" r="3" fill="currentColor" />
+            </svg>
+            <span class="font-editorial text-4xl font-light text-[#EAEAEA] tracking-[0.2em]">L &middot; P</span>
+          </div>
+        `;
       }
     }
 
@@ -2082,7 +2127,7 @@
     function renderHome() {
       document.getElementById('stat-projects').textContent = PROJECTS.length;
       document.getElementById('stat-raws').textContent = PROJECTS.length;
-      document.getElementById('stat-articles').textContent = ARTICLES.length;
+      document.getElementById('stat-software').textContent = SOFTWARE_LIST.length;
 
       const featured = PROJECTS.filter((p) => p.featured);
       document.getElementById('home-featured-grid').innerHTML = featured.map(createGalleryPlateHTML).join('');
@@ -2121,7 +2166,10 @@
     function renderGallery() {
       const q = (document.getElementById('gallery-search')?.value || '').toLowerCase().trim();
       const filtered = PROJECTS.filter((p) => {
-        const matchCat = activeGalleryCategory === 'All' || p.type === activeGalleryCategory;
+        const matchCat =
+          activeGalleryCategory === 'All' ||
+          p.type === activeGalleryCategory ||
+          (activeGalleryCategory === 'Cluster' && p.type.includes('Cluster'));
         const matchQ = !q || (p.catalog + ' ' + p.title + ' ' + p.type + ' ' + p.equipment + ' ' + p.description).toLowerCase().includes(q);
         return matchCat && matchQ;
       });
@@ -2262,7 +2310,10 @@
 
       const q = (document.getElementById('raw-search')?.value || '').toLowerCase().trim();
       const rows = PROJECTS.filter((p) => {
-        const matchCat = activeRawCategory === 'All' || p.type === activeRawCategory;
+        const matchCat =
+          activeRawCategory === 'All' ||
+          p.type === activeRawCategory ||
+          (activeRawCategory === 'Cluster' && p.type.includes('Cluster'));
         const matchQ = !q || (p.catalog + ' ' + p.title + ' ' + p.type + ' ' + (p.rawNote || '')).toLowerCase().includes(q);
         return matchCat && matchQ;
       });
@@ -2377,9 +2428,9 @@
               &larr; ${activeArticleLang === 'it' ? 'Indice Articoli' : 'Back to Index'}
             </button>
             <div class="inline-flex items-center rule-all bg-gallery-surface" role="group" aria-label="Switch Article Language">
-              <button onclick="setArticleLang('en')" data-lang-btn="en" class="lang-btn px-3 py-1.5 mono-label transition-colors">EN</button>
+              <button onclick="setArticleLang('en')" data-lang-btn="en" class="lang-btn px-3 py-1.5 mono-label transition-colors">🇬🇧🇺🇸 EN</button>
               <span class="h-3.5 rule-l" aria-hidden="true"></span>
-              <button onclick="setArticleLang('it')" data-lang-btn="it" class="lang-btn px-3 py-1.5 mono-label transition-colors">IT</button>
+              <button onclick="setArticleLang('it')" data-lang-btn="it" class="lang-btn px-3 py-1.5 mono-label transition-colors">🇮🇹 IT</button>
             </div>
           </div>
           <div class="mono-label text-gallery-sand mb-4">
@@ -2507,7 +2558,7 @@
               Read Full Review +
             </button>
             <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="mono-label text-gallery-ivory hover:text-gallery-sand transition-colors">
-              ${s.archived ? 'GitHub Archive ↗' : 'Official Link ↗'}
+              ${s.archived ? 'Web Archive ↗' : 'Official Link ↗'}
             </a>
           </div>
         </div>
