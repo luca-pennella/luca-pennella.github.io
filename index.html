@@ -306,38 +306,6 @@
       0% { transform: translate3d(0, 0, 0) rotate(-12deg) scale(1); }
       100% { transform: translate3d(1.8vw, -1.6vh, 0) rotate(-7deg) scale(1.04); }
     }
-    html.light .cosmic-blackhole {
-      opacity: 0.46;
-      filter: drop-shadow(0 2px 8px rgba(24, 34, 52, 0.18));
-    }
-
-    .bh-disk-spin {
-      transform-origin: 180px 180px;
-      animation: slowSpin 80s linear infinite;
-    }
-
-    .cosmic-galaxy {
-      bottom: 6vh;
-      left: 2.5vw;
-      width: clamp(230px, 29vw, 410px);
-      height: clamp(140px, 17.5vw, 246px);
-      opacity: 0.48;
-      filter: drop-shadow(0 0 12px rgba(140, 180, 217, 0.22));
-      animation: gentleFloatGal 34s ease-in-out infinite alternate;
-    }
-    html.light .cosmic-galaxy {
-      opacity: 0.44;
-      filter: drop-shadow(0 2px 8px rgba(24, 34, 52, 0.16));
-    }
-
-    @keyframes gentleFloatBH {
-      0% { transform: translate3d(0, 0, 0) rotate(-6deg); }
-      100% { transform: translate3d(-1.6vw, 2vh, 0) rotate(4deg); }
-    }
-    @keyframes gentleFloatGal {
-      0% { transform: translate3d(0, 0, 0) rotate(-14deg) scale(1); }
-      100% { transform: translate3d(2vw, -1.8vh, 0) rotate(-8deg) scale(1.05); }
-    }
     @keyframes slowSpin {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
@@ -2132,23 +2100,23 @@
             <!-- Right Column: Bio + Equipment Rig -->
             <div>
               <div class="satin-surface" style="padding: clamp(1.5rem, 3.5vw, 2.75rem); margin-bottom: 2rem;">
-                <div class="mono" style="color: var(--brass); margin-bottom: 0.4rem;" data-i18n="about.bioEyebrow">Biography</div>
+                <div class="mono" style="color: var(--brass); margin-bottom: 0.4rem;" data-i18n="about.bioEyebrow">About Me</div>
                 <h1 class="display" style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; margin-bottom: 1.5rem;">Luca Pennella</h1>
                 <div class="prose">
                   <p data-i18n-html="about.p1">
-                    Luca is an amateur astrophotographer with a degree in <strong>Chemistry</strong>, on a mission to unite these two disciplines through the study of the interaction between radiation and matter—<strong>spectroscopy</strong>.
+                    I’m an amateur astrophotographer with a degree in <strong>Chemistry</strong>, on a mission to bring these two worlds together through the study of the interaction between radiation and matter—<strong>spectroscopy</strong>.
                   </p>
                   <p data-i18n-html="about.p2">
-                    He started astrophotography in 2022, dedicating his first year to lunar and planetary imaging with a Celestron PowerSeeker 127 EQ—an entry-level instrument that quickly taught him the importance of solid mechanics.
+                    I began my journey in astrophotography in 2022, spending my first year focused on lunar and planetary imaging with a Celestron PowerSeeker 127 EQ—an entry-level telescope I didn’t particularly love, but one that quickly taught me the value of solid mechanics.
                   </p>
                   <p data-i18n-html="about.p3">
-                    In January 2023, he stepped up to his first serious optical tube, a <strong>Celestron C8 XLT</strong> mounted on a <strong>Celestron Advanced VX</strong> equatorial mount. With the help of his close friend and photographer <strong>Giuseppe</strong>, he learned the ropes of an uncooled <strong>ZWO ASI 183MC</strong> camera, spending many dedicated nights refining his craft.
+                    In January 2023, I upgraded to my first serious optical tube, a <strong>Celestron C8 XLT</strong> on a <strong>Celestron Advanced VX</strong> equatorial mount. With the help of my close friend and photographer <strong>Giuseppe</strong>, I learned the ropes using an uncooled <strong>ZWO ASI 183MC</strong> camera, dedicating countless nights to honing my craft.
                   </p>
                   <p data-i18n-html="about.p4">
-                    In June 2024, he acquired his first cooled CMOS camera, a <strong>ToupTek ATR294C Pro</strong>, soon joined by a wide-field <strong>Sky-Watcher Evostar 72ED</strong> refractor and dual-band narrowband filters. His goal is to keep integrating deeper signal to reveal the faintest structures in the universe while sharing calibrated data openly.
+                    In June 2024, I finally picked up my first cooled CMOS camera, a <strong>ToupTek ATR294C Pro</strong>, soon joined by a wide-field <strong>Sky-Watcher Evostar 72ED</strong> refractor and dual-band narrowband filters. My goal is to keep integrating deeper signal to reveal the faintest structures in the universe while sharing my calibrated data openly.
                   </p>
                   <p style="margin-bottom: 0; color: var(--brass); font-family: var(--font-display);" data-i18n="about.p5">
-                    Thank you for visiting, and clear skies wherever you are.
+                    Thank you for stopping by, and I wish you clear skies wherever you are.
                   </p>
                 </div>
               </div>
@@ -2326,12 +2294,12 @@
         'about.location': 'Potenza, Italy',
         'about.moonLabel': "Tonight's Moon",
         'about.contact': 'Contact',
-        'about.bioEyebrow': 'Biography',
-        'about.p1': 'Luca is an amateur astrophotographer with a degree in <strong>Chemistry</strong>, on a mission to unite these two disciplines through the study of the interaction between radiation and matter—<strong>spectroscopy</strong>.',
-        'about.p2': 'He started astrophotography in 2022, dedicating his first year to lunar and planetary imaging with a Celestron PowerSeeker 127 EQ—an entry-level instrument that quickly taught him the importance of solid mechanics.',
-        'about.p3': 'In January 2023, he stepped up to his first serious optical tube, a <strong>Celestron C8 XLT</strong> mounted on a <strong>Celestron Advanced VX</strong> equatorial mount. With the help of his close friend and photographer <strong>Giuseppe</strong>, he learned the ropes of an uncooled <strong>ZWO ASI 183MC</strong> camera, spending many dedicated nights refining his craft.',
-        'about.p4': 'In June 2024, he acquired his first cooled CMOS camera, a <strong>ToupTek ATR294C Pro</strong>, soon joined by a wide-field <strong>Sky-Watcher Evostar 72ED</strong> refractor and dual-band narrowband filters. His goal is to keep integrating deeper signal to reveal the faintest structures in the universe while sharing calibrated data openly.',
-        'about.p5': 'Thank you for visiting, and clear skies wherever you are.',
+        'about.bioEyebrow': 'About Me',
+        'about.p1': 'I’m an amateur astrophotographer with a degree in <strong>Chemistry</strong>, on a mission to bring these two worlds together through the study of the interaction between radiation and matter—<strong>spectroscopy</strong>.',
+        'about.p2': 'I began my journey in astrophotography in 2022, spending my first year focused on lunar and planetary imaging with a Celestron PowerSeeker 127 EQ—an entry-level telescope I didn’t particularly love, but one that quickly taught me the value of solid mechanics.',
+        'about.p3': 'In January 2023, I upgraded to my first serious optical tube, a <strong>Celestron C8 XLT</strong> on a <strong>Celestron Advanced VX</strong> equatorial mount. With the help of my close friend and photographer <strong>Giuseppe</strong>, I learned the ropes using an uncooled <strong>ZWO ASI 183MC</strong> camera, dedicating countless nights to honing my craft.',
+        'about.p4': 'In June 2024, I finally picked up my first cooled CMOS camera, a <strong>ToupTek ATR294C Pro</strong>, soon joined by a wide-field <strong>Sky-Watcher Evostar 72ED</strong> refractor and dual-band narrowband filters. My goal is to keep integrating deeper signal to reveal the faintest structures in the universe while sharing my calibrated data openly.',
+        'about.p5': 'Thank you for stopping by, and I wish you clear skies wherever you are.',
         'rig.colSub': 'Subsystem',
         'rig.colInst': 'Instrument',
         'rig.colRole': 'Role',
@@ -2382,94 +2350,94 @@
         'menu.open': 'Menu',
         'menu.close': 'Chiudi',
         'home.title': 'Guida Galattica per Astrofotografi',
-        'home.lead': 'Ciao, sono Luca. Questo spazio racconta il mio percorso nell’astrofotografia deep-sky: tavole calibrate del cielo notturno, log di acquisizione trasparenti, guide pensate per chi inizia e file master RAW gratuiti da elaborare.',
+        'home.lead': 'Ciao, sono Luca. Questo spazio racconta il mio percorso nell’astrofotografia deep-sky: fotografie calibrate del cielo notturno, dati di acquisizione completi, guide pensate per chi inizia e file master RAW gratuiti su cui esercitarsi.',
         'home.quote': 'Addio e grazie per tutto il pesce. 🐬',
         'home.ctaGallery': 'Esplora la Galleria →',
         'home.ctaGuide': 'Inizia dalla Guida al Telescopio',
         'home.heroPlateTitle': 'Nebulosa Mago',
         'home.rawMaster': 'Master RAW ↗',
-        'telemetry.works': '<strong>16</strong> Opere Deep-Sky',
-        'telemetry.hours': '<strong>148h 17m</strong> Integrate',
-        'telemetry.raws': '<strong>16</strong> Stack RAW Gratuiti',
+        'telemetry.works': '<strong>16</strong> Scatti Deep-Sky',
+        'telemetry.hours': '<strong>148h 17m</strong> di Integrazione',
+        'telemetry.raws': '<strong>16</strong> Master RAW Gratuiti',
         'roadmap.eyebrow': 'Percorso Principianti',
-        'roadmap.title': 'Nuovo sotto il Cielo Notturno?',
-        'roadmap.tag': 'Tre Punti di Partenza Chiari',
+        'roadmap.title': 'Alle Prime Armi con il Cielo Notturno?',
+        'roadmap.tag': 'Tre Punti di Partenza',
         'roadmap.s1Title': 'Scegli il Tuo Primo Telescopio',
-        'roadmap.s1Desc': 'Diametro, rapporto focale, schemi ottici e montature spiegati senza paroloni — con l’aiuto di Spock, Kirk e Scotty.',
+        'roadmap.s1Desc': 'Diametro, rapporto focale, schemi ottici e montature spiegati in modo chiaro e diretto — con l’aiuto di Spock, Kirk e Scotty.',
         'roadmap.s1Cta': 'Leggi la Parte 1 →',
-        'roadmap.s2Title': 'Esercitati su Veri File Master RAW',
-        'roadmap.s2Desc': 'Scarica gratuitamente da Google Drive uno dei miei 16 stack calibrati .FITS/.XISF e impara lo stretching prima di comprare attrezzatura.',
+        'roadmap.s2Title': 'Esercitati su Veri File RAW',
+        'roadmap.s2Desc': 'Scarica gratuitamente da Google Drive uno dei miei 16 master calibrati .FITS/.XISF e fai pratica con l’elaborazione prima ancora di acquistare l’attrezzatura.',
         'roadmap.s2Cta': 'Apri Archivio RAW →',
         'roadmap.s3Title': 'Software Essenziali Gratuiti',
-        'roadmap.s3Desc': 'Gli strumenti testati sul campo — N.I.N.A., PHD2, Siril, GraXpert e Stellarium — per pianificare, guidare ed elaborare il cielo profondo.',
+        'roadmap.s3Desc': 'Gli strumenti che uso sul campo — N.I.N.A., PHD2, Siril, GraXpert e Stellarium — per pianificare le sessioni, autoguidare ed elaborare i tuoi scatti.',
         'roadmap.s3Cta': 'Esplora i Software →',
-        'home.recentEyebrow': 'Ultime Tavole',
+        'home.recentEyebrow': 'Ultimi Scatti',
         'home.recentTitle': 'Acquisizioni Recenti',
-        'home.recentCta': 'Archivio Completo (16 Opere) →',
-        'home.writingEyebrow': 'Diario Bilingue',
+        'home.recentCta': 'Tutti i 16 Scatti →',
+        'home.writingEyebrow': 'Articoli Bilingue',
         'home.writingTitle': 'Ultimi Articoli',
         'home.writingCta': 'Tutti gli Articoli →',
         'gallery.eyebrow': '2026 → 2023 · Dal Più Recente',
         'gallery.title': 'Galleria Deep-Sky',
         'gallery.search': 'Cerca catalogo, filtro, ottica...',
-        'gallery.empty': 'Nessuna tavola deep-sky corrisponde a questo filtro.',
+        'gallery.empty': 'Nessuno scatto deep-sky corrisponde a questo filtro.',
         'cat.All': 'Tutti',
         'cat.Emission Nebulae': 'Nebulose a Emissione',
         'cat.Galaxies': 'Galassie',
         'cat.Supernova Remnants': 'Resti di Supernova',
         'cat.Clusters & Planetary': 'Ammassi & Planetarie',
-        'raw.eyebrow': 'Stack Calibrati Aperti · CC BY-NC 4.0',
+        'raw.eyebrow': 'Master Calibrati Gratuiti · CC BY-NC 4.0',
         'raw.title': 'Archivio Dati RAW',
         'raw.search': 'Filtra oggetto, catalogo, filtro...',
-        'raw.howto': '<strong style="color: var(--ink);">Come aprire i file .FITS / .XISF:</strong> Scarica una qualsiasi cartella qui sotto e carica il master lineare su <strong style="color: var(--ink);">Siril</strong> (gratuito e open-source) o <strong style="color: var(--ink);">PixInsight</strong>. Parti con estrazione del gradiente (GraXpert o Siril), calibrazione fotometrica del colore e stretching iperbolico delicato. Cita <span class="mono" style="color: var(--brass);">@luca_pennella</span> se pubblichi la tua elaborazione.',
+        'raw.howto': '<strong style="color: var(--ink);">Come aprire i file .FITS / .XISF:</strong> Scarica una qualsiasi cartella qui sotto e apri il master lineare in <strong style="color: var(--ink);">Siril</strong> (gratuito e open-source) o <strong style="color: var(--ink);">PixInsight</strong>. Inizia con la rimozione del gradiente (GraXpert o Siril), la calibrazione fotometrica del colore e uno stretching iperbolico delicato. Se pubblichi la tua elaborazione, cita <span class="mono" style="color: var(--brass);">@luca_pennella</span>.',
         'raw.colTarget': 'Oggetto & Catalogo',
-        'raw.colExposure': 'Esposizione',
+        'raw.colExposure': 'Integrazione',
         'raw.colOptics': 'Ottica & Filtro',
         'raw.openDrive': 'Apri Drive ↗',
         'raw.empty': 'Nessun dataset RAW corrisponde alla ricerca.',
-        'articles.eyebrow': 'Numerati per Uscita · Bilingue EN / IT',
+        'articles.eyebrow': 'In Ordine di Pubblicazione · Bilingue EN / IT',
         'articles.title': 'Articoli & Guide',
         'software.eyebrow': 'Strumenti Testati sul Campo',
         'software.title': 'Software & Download',
         'software.count': '10 Strumenti Essenziali',
-        'software.beginner': 'Adatto ai Principianti',
+        'software.beginner': 'Per Principianti',
         'software.download': 'Download Ufficiale ↗',
-        'about.born': 'n. 2001',
+        'about.born': 'Classe 2001',
         'about.location': 'Potenza, Italia',
-        'about.moonLabel': 'La Luna Stanotte',
+        'about.moonLabel': 'Fase Lunare di Stasera',
         'about.contact': 'Contatti',
-        'about.bioEyebrow': 'Biografia',
-        'about.p1': 'Luca è un astrofotografo amatoriale laureato in <strong>Chimica</strong>, con l’obiettivo di unire queste due discipline attraverso lo studio dell’interazione tra radiazione e materia: la <strong>spettroscopia</strong>.',
-        'about.p2': 'Ha iniziato l’astrofotografia nel 2022, dedicando il primo anno a Luna e pianeti con un Celestron PowerSeeker 127 EQ — uno strumento entry-level che gli ha insegnato subito l’importanza di una meccanica solida.',
-        'about.p3': 'Nel gennaio 2023 è passato al suo primo tubo ottico serio, un <strong>Celestron C8 XLT</strong> su montatura equatoriale <strong>Celestron Advanced VX</strong>. Con l’aiuto del caro amico e fotografo <strong>Giuseppe</strong>, ha imparato a gestire una camera non raffreddata <strong>ZWO ASI 183MC</strong>, affinando la tecnica notte dopo notte.',
-        'about.p4': 'Nel giugno 2024 ha acquistato la sua prima camera CMOS raffreddata, una <strong>ToupTek ATR294C Pro</strong>, affiancata poi da un rifrattore a largo campo <strong>Sky-Watcher Evostar 72ED</strong> e filtri dual-band a banda stretta. Il suo obiettivo è integrare segnale sempre più profondo e condividere apertamente i propri dati calibrati.',
-        'about.p5': 'Grazie per la visita, e cieli sereni ovunque ti trovi.',
-        'rig.colSub': 'Sottosistema',
+        'about.bioEyebrow': 'Su di Me',
+        'about.p1': 'Sono un astrofotografo amatoriale laureato in <strong>Chimica</strong>, con l’obiettivo di unire queste due passioni attraverso lo studio dell’interazione tra radiazione e materia: la <strong>spettroscopia</strong>.',
+        'about.p2': 'Ho iniziato a fare astrofotografia nel 2022, dedicando il primo anno alle riprese lunari e planetarie con un Celestron PowerSeeker 127 EQ — uno strumento entry-level che non ho particolarmente amato, ma che mi ha insegnato fin da subito quanto conti una meccanica solida.',
+        'about.p3': 'Nel gennaio 2023 sono passato al mio primo tubo ottico serio, un <strong>Celestron C8 XLT</strong> su montatura equatoriale <strong>Celestron Advanced VX</strong>. Grazie all’aiuto del mio caro amico e fotografo <strong>Giuseppe</strong>, ho imparato a gestire una camera non raffreddata <strong>ZWO ASI 183MC</strong>, dedicando moltissime notti a perfezionare la tecnica e condividere quanto imparato.',
+        'about.p4': 'Nel giugno 2024 ho acquistato la mia prima camera CMOS raffreddata, una <strong>ToupTek ATR294C Pro</strong>, affiancata poi da un rifrattore a largo campo <strong>Sky-Watcher Evostar 72ED</strong> e da filtri dual-band a banda stretta. Il mio obiettivo per il futuro è continuare a migliorare e integrare segnale sempre più profondo per rivelare le strutture più deboli dell’universo, condividendo apertamente i miei dati calibrati.',
+        'about.p5': 'Grazie di cuore per la visita, e cieli sereni ovunque ti trovi!',
+        'rig.colSub': 'Componente',
         'rig.colInst': 'Strumento',
-        'rig.colRole': 'Ruolo',
+        'rig.colRole': 'Utilizzo',
         'rig.optics': 'Ottiche',
         'rig.mount': 'Montatura',
         'rig.camera': 'Camera',
         'rig.guiding': 'Guida',
         'rig.filters': 'Filtri',
-        'rig.r1': 'Riduttore 0.63× per galassie e nebulose compatte',
-        'rig.r2': 'Riduttore 0.80× per nebulose a largo campo e mosaici',
+        'rig.r1': 'Con riduttore 0.63× per galassie e nebulose compatte',
+        'rig.r2': 'Con riduttore 0.80× per nebulose a largo campo e mosaici',
         'rig.r3': 'Equatoriale alla tedesca GoTo, autoguidata con PHD2',
-        'rig.r4': 'Camera principale raffreddata IMX294 per cielo profondo',
+        'rig.r4': 'Camera principale raffreddata con sensore IMX294',
         'rig.r5': 'Autoguida per pose singole da 180″–300″',
-        'rig.r6': 'Banda stretta SHO/HOO e controllo inquinamento luminoso',
+        'rig.r6': 'Banda stretta dual-band SHO/HOO e controllo dell’inquinamento luminoso',
         'footer.brand': 'Guida Galattica per Astrofotografi',
         'footer.tagline': 'Cieli Sereni · Potenza, IT',
         'lcars.engage': 'Attiva',
         'lcars.ready': 'Impulso Pronto',
         'lcars.warpReady': 'Curvatura Pronta',
-        'lcars.impulseActive': 'Passaggio Impulso',
+        'lcars.impulseActive': 'Velocità Impulso',
         'lcars.warpActive': 'Curvatura Fattore 9',
         'modal.close': 'Chiudi [ESC]',
-        'modal.lightboxHint': 'Clicca l’immagine per aprirla a tutto schermo',
+        'modal.lightboxHint': 'Clicca sull’immagine per ingrandirla a tutto schermo',
         'modal.equipment': 'Strumentazione',
-        'modal.frames': 'Frame e Integrazione',
-        'modal.driveCta': 'Apri Cartella RAW su Google Drive ↗',
+        'modal.frames': 'Pose e Integrazione',
+        'modal.driveCta': 'Apri la Cartella RAW su Google Drive ↗',
         'lightbox.closeHint': 'Clicca ovunque o premi ESC per chiudere',
         'moon.illum': '{pct}% Illuminata · Giorno {day}',
         'moon.New Moon': 'Luna Nuova',
@@ -2508,7 +2476,7 @@
         frames: 'Lights (83 + 84 × 300") — SVBONY SV220 7nm Hα/OIII = 13h 55m',
         opticsShort: 'SW 72ED · SV220 Hα/OIII',
         description: 'Located roughly 7,100–11,000 light-years away in Cassiopeia, NGC 7635 is a 7-light-year-wide cosmic soap bubble blown by ferocious 2,000 km/s stellar winds from the massive O-type star SAO 20575 (BD+60°2522), about 45 times the mass of our Sun. Because the surrounding molecular cloud is denser on one side, the star sits noticeably off-center—framed right beside the rich open cluster M 52.',
-        descriptionIt: 'Situata tra 7.100 e 11.000 anni luce di distanza in Cassiopea, NGC 7635 è una bolla cosmica larga 7 anni luce soffiata dai feroci venti stellari a 2.000 km/s della massiccia stella di tipo O SAO 20575 (45 volte la massa del Sole). Poiché la nube molecolare circostante è più densa da un lato, la stella appare decentrata, incorniciata vicino al ricco ammasso aperto M 52.'
+        descriptionIt: 'Situata tra 7.100 e 11.000 anni luce di distanza in Cassiopea, NGC 7635 è una bolla cosmica larga 7 anni luce soffiata dai violenti venti stellari a 2.000 km/s della massiccia stella di tipo O SAO 20575 (45 volte la massa del Sole). Poiché la nube molecolare circostante è più densa da un lato, la stella appare decentrata, incorniciata accanto al ricco ammasso aperto M 52.'
       },
       {
         id: 'veil-mosaic',
@@ -2525,9 +2493,11 @@
         driveUrl: 'https://drive.google.com/drive/folders/13M8yjFnHNjRAvQ5rDZL4jNCyldfmQMzc',
         equipment: 'Sky-Watcher Evostar 72ED (0.8x Reducer) · Celestron AVX · ToupTek ATR294C Pro · ZWO ASI120MC · SVBONY SV220 7nm Hα/OIII',
         frames: '2-Panel Mosaic: Lights (50 × 300" + 67 × 300") — SVBONY SV220 7nm Hα/OIII = 9h 45m',
+        framesIt: 'Mosaico 2 pannelli: Lights (50 × 300" + 67 × 300") — SVBONY SV220 7nm Hα/OIII = 9h 45m',
         opticsShort: 'SW 72ED · 2-Panel Mosaic · SV220',
+        opticsShortIt: 'SW 72ED · Mosaico 2 pannelli · SV220',
         description: 'The entire shock-wave ring of a cataclysmic supernova that exploded 8,000–10,000 years ago in Cygnus. Spanning three degrees across the sky—six full Moons wide—this two-panel mosaic unites the Eastern Veil, Pickering\'s Triangle, and the Western Veil (Witch\'s Broom), seeding interstellar space with heavy elements essential for rocky planets and life.',
-        descriptionIt: 'L’intero anello d’urto di una catastrofica supernova esplosa 8.000–10.000 anni fa nel Cigno. Esteso per tre gradi in cielo — sei Lune piene di larghezza — questo mosaico a due pannelli unisce la Velo Est, il Triangolo di Pickering e la Velo Ovest (Scopa della Strega), arricchendo lo spazio di elementi pesanti essenziali per pianeti rocciosi e vita.'
+        descriptionIt: 'L’intero anello d’urto di una catastrofica supernova esplosa 8.000–10.000 anni fa nel Cigno. Esteso per tre gradi in cielo — quanto sei Lune piene affiancate — questo mosaico a due pannelli unisce la Velo Est, il Triangolo di Pickering e la Velo Ovest (Scopa della Strega), arricchendo lo spazio interstellare degli elementi pesanti essenziali per la formazione dei pianeti rocciosi e della vita.'
       },
       {
         id: 'ngc7380',
@@ -2544,9 +2514,10 @@
         driveUrl: 'https://drive.google.com/drive/folders/1sdQrF93xMoIoLANk8hG8fr-O55lsxtL4',
         equipment: 'Sky-Watcher Evostar 72ED (0.8x Reducer) · Celestron AVX · ToupTek ATR294C Pro · ZWO ASI120MC · SVBONY SV220 Hα/OIII & SII/OIII',
         frames: 'Dual-Band SHO: 11.6h Hα/OIII + 11.6h SII/OIII (300" sub-exposures) = 23h 12m',
+        framesIt: 'Dual-Band SHO: 11,6h Hα/OIII + 11,6h SII/OIII (pose da 300") = 23h 12m',
         opticsShort: 'SW 72ED · SV220 Dual-Band SHO',
         description: 'Discovered by Caroline Herschel in 1787 in Cepheus (~8,500 light-years away), NGC 7380 surrounds a young open star cluster whose intense ultraviolet radiation and stellar winds carve dark dusty pillars resembling a medieval wizard\'s pointed hat and flowing robe—rendered here in a Hubble-style SHO palette.',
-        descriptionIt: 'Scoperta da Caroline Herschel nel 1787 in Cefeo (a circa 8.500 anni luce), NGC 7380 avvolge un giovane ammasso stellare le cui intense radiazioni UV e venti scolpiscono pilastri oscuri di polvere che ricordano il cappello a punta e il mantello di un mago — resa qui in palette SHO stile Hubble.'
+        descriptionIt: 'Scoperta da Caroline Herschel nel 1787 in Cefeo (a circa 8.500 anni luce), NGC 7380 avvolge un giovane ammasso stellare i cui intensi venti stellari e radiazioni UV scolpiscono oscuri pilastri di polvere che ricordano il cappello a punta e il mantello di un mago — resa qui in palette SHO in stile Hubble.'
       },
       {
         id: 'ic59',
@@ -2571,7 +2542,7 @@
         frames: 'Lights (158 × 120" + 189 × 300") — SVBONY SV220 7nm Hα/OIII = 21h 01m',
         opticsShort: 'SW 72ED · SV220 7nm',
         description: 'Faint, ethereal nebulae ~600 light-years away slowly being eroded and illuminated by intense ultraviolet radiation from nearby blue-white subgiant Gamma Cassiopeiae (Tsih)—a Be star spinning so fast it flings rings of gas into space. IC 63 glows crimson in Hα emission while IC 59 reflects cooler bluish starlight.',
-        descriptionIt: 'Nebulose deboli ed eteree a circa 600 anni luce, lentamente erose e illuminate dall’intensa radiazione UV della vicina subgigante bianco-azzurra Gamma Cassiopeiae (Tsih) — una stella Be che ruota così velocemente da espellere anelli di gas nello spazio. IC 63 brilla in rosso Hα mentre IC 59 riflette una luce azzurra più fredda.'
+        descriptionIt: 'Nebulose tenui ed eteree a circa 600 anni luce di distanza, lentamente erose e illuminate dall’intensa radiazione UV della vicina subgigante bianco-azzurra Gamma Cassiopeiae (Tsih) — una stella Be che ruota così velocemente da espellere anelli di gas nello spazio. IC 63 brilla in rosso Hα mentre IC 59 riflette una luce azzurra più fredda.'
       },
       {
         id: 'ic1396',
@@ -2588,9 +2559,11 @@
         driveUrl: 'https://drive.google.com/drive/folders/1NsmV5bURyRYJnCaxSEM0t0Oaj2rHlxlD',
         equipment: 'Sky-Watcher Evostar 72ED (0.8x Reducer) · Celestron AVX · ToupTek ATR294C Pro · ZWO ASI120MC · SVBONY SV220 7nm',
         frames: '2-Panel Mosaic: Lights (150 × 300") — SVBONY SV220 7nm = 12h 30m',
+        framesIt: 'Mosaico 2 pannelli: Lights (150 × 300") — SVBONY SV220 7nm = 12h 30m',
         opticsShort: 'SW 72ED · 2-Panel Mosaic · SV220',
+        opticsShortIt: 'SW 72ED · Mosaico 2 pannelli · SV220',
         description: 'A dense, 20-light-year-long pillar of interstellar gas and dust inside the vast IC 1396 complex in Cepheus (~2,400 light-years away), compressed and rim-lit by the blazing O-type triple star system HD 206267 while sheltering infant protostars hidden inside its dark globule tip.',
-        descriptionIt: 'Un denso pilastro di gas e polveri lungo 20 anni luce all’interno del vasto complesso IC 1396 in Cefeo (a circa 2.400 anni luce), compresso e illuminato sui bordi dal triplo sistema stellare di tipo O HD 206267, che custodisce giovani protostelle nascoste nel suo globulo oscuro.'
+        descriptionIt: 'Un denso pilastro di gas e polveri lungo 20 anni luce all’interno del vasto complesso IC 1396 in Cefeo (a circa 2.400 anni luce), compresso e illuminato lungo i bordi dal sistema stellare triplo di tipo O HD 206267, mentre al suo interno custodisce giovani protostelle nascoste nel globulo oscuro.'
       },
       {
         id: 'ngc7000',
@@ -2609,7 +2582,7 @@
         frames: 'Lights (132 × 300") — SVBONY SV220 7nm Hα/OIII = 11h 00m',
         opticsShort: 'SW 72ED · SV220 7nm Hα/OIII',
         description: 'Two iconic neighboring emission nebulae in Cygnus (~2,590 light-years away) that are actually part of the same vast ionized HII cloud divided visually by a foreground lane of dark dust (LDN 935); famous for the bright star-forming Cygnus Wall tracing the silhouette of Mexico and Central America.',
-        descriptionIt: 'Due iconiche nebulose a emissione nel Cigno (a circa 2.590 anni luce) che in realtà appartengono alla stessa immensa nube HII ionizzata, separata prospetticamente dalla fascia di polveri oscure LDN 935; celebre per il luminoso Muro del Cigno che disegna il profilo del Messico e dell’America Centrale.'
+        descriptionIt: 'Due celebri nebulose a emissione nel Cigno (a circa 2.590 anni luce) che in realtà fanno parte della stessa immensa nube HII ionizzata, divisa prospetticamente dalla fascia di polveri oscure LDN 935; note per il luminoso Muro del Cigno (Cygnus Wall), che richiama il profilo del Messico e dell’America Centrale.'
       },
       {
         id: 'm51',
@@ -2620,6 +2593,7 @@
         typeIt: 'Galassia a Spirale',
         category: 'Galaxies',
         date: 'May 25 – June 3, 2025',
+        dateIt: '25 Maggio – 3 Giugno 2025',
         integration: '15h 48m',
         image: 'images/Anteprime/Whirlpool Galaxy-M51.jpg',
         fallbacks: ['images/Anteprime/Whirlpool Galaxy-M51.webp'],
@@ -2628,7 +2602,7 @@
         frames: 'Lights (316 × 180") · Darks (10 × 300") · Flats (25 × 2.75") · DarkFlats (25 × 2.75") = 15h 48m',
         opticsShort: 'C8 XLT (0.63x) · CLS',
         description: 'Located approximately 31 million light-years away in Canes Venatici and discovered by Charles Messier in 1773, M 51 is one of the finest grand-design spiral galaxies in the northern sky. Its gravitational encounter with dwarf companion NGC 5195 distorts its spiral arms and triggers intense bursts of star formation.',
-        descriptionIt: 'Situata a circa 31 milioni di anni luce nei Cani da Caccia e scoperta da Charles Messier nel 1773, M 51 è una delle più celebri galassie a spirale del cielo boreale. L’interazione gravitazionale con la compagna nana NGC 5195 ne distorce i bracci innescando un’intensa formazione stellare.'
+        descriptionIt: 'Situata a circa 31 milioni di anni luce nei Cani da Caccia e scoperta da Charles Messier nel 1773, M 51 è una delle più celebri galassie a spirale del cielo boreale. L’interazione gravitazionale con la galassia nana compagna NGC 5195 ne distorce i bracci innescando un’intensa formazione stellare.'
       },
       {
         id: 'm101',
@@ -2639,6 +2613,7 @@
         typeIt: 'Galassia a Spirale',
         category: 'Galaxies',
         date: 'April 25, 2025',
+        dateIt: '25 Aprile 2025',
         integration: '4h 05m',
         image: 'images/Anteprime/m101.png',
         fallbacks: ['images/Anteprime/m101.jpg', 'images/Anteprime/m101.webp'],
@@ -2647,7 +2622,7 @@
         frames: 'Lights (9 × 300" + 5 × 240" + 60 × 180") · Darks (10 × 300") · Flats (25 × 2.75") · DarkFlats (25 × 2.75") = 4h 05m',
         opticsShort: 'C8 XLT (0.63x) · CLS',
         description: 'A face-on spiral galaxy ~21 million light-years away in Ursa Major, discovered by Pierre Méchain in 1781. Spanning over 170,000 light-years in diameter—considerably larger than the Milky Way—its extended, asymmetric arms bear witness to gravitational tugs from neighboring satellite galaxies.',
-        descriptionIt: 'Galassia a spirale vista di faccia a circa 21 milioni di anni luce nell’Orsa Maggiore, scoperta da Pierre Méchain nel 1781. Con un diametro superiore a 170.000 anni luce — ben più grande della Via Lattea — mostra bracci estesi e asimmetrici plasmati dall’interazione con le galassie satelliti vicine.'
+        descriptionIt: 'Galassia a spirale vista di faccia a circa 21 milioni di anni luce nell’Orsa Maggiore, scoperta da Pierre Méchain nel 1781. Con un diametro superiore a 170.000 anni luce — ben più grande della Via Lattea — mostra bracci estesi e asimmetrici plasmati dall’interazione gravitazionale con le galassie satelliti vicine.'
       },
       {
         id: 'm45',
@@ -2658,6 +2633,7 @@
         typeIt: 'Ammasso Aperto',
         category: 'Clusters & Planetary',
         date: 'December 30, 2024',
+        dateIt: '30 Dicembre 2024',
         integration: '2h 50m',
         image: 'images/Anteprime/M45.jpg',
         fallbacks: ['images/Anteprime/M45.webp'],
@@ -2666,7 +2642,7 @@
         frames: 'Lights (34 × 300") · Darks (10 × 300") · Flats (25 × 2.75") · DarkFlats (25 × 2.75") = 2h 50m',
         opticsShort: 'SW 72ED (0.80x) · CLS',
         description: 'In Greek legend, the Seven Sisters—daughters of Atlas—were transformed into stars by Zeus and shielded by Taurus from Orion\'s endless pursuit. Known in Japan as Subaru, whose emblem depicts the cluster, these hot young stars illuminate delicate veils of sapphire reflection dust.',
-        descriptionIt: 'Nella mitologia greca le Sette Sorelle, figlie di Atlante, furono trasformate in stelle da Zeus e protette dal Toro dall’eterno inseguimento di Orione. Note in Giappone come Subaru — da cui il celebre logo automobilistico — queste giovani stelle calde illuminano delicati veli blu di polvere a riflessione.'
+        descriptionIt: 'Nella mitologia greca le Sette Sorelle, figlie di Atlante, furono trasformate in stelle da Zeus e poste sotto la protezione del Toro contro l’eterno inseguimento di Orione. Note in Giappone come Subaru — da cui il celebre logo automobilistico — queste giovani stelle calde illuminano delicati veli blu di polvere a riflessione.'
       },
       {
         id: 'm33',
@@ -2677,15 +2653,18 @@
         typeIt: 'Galassia a Spirale',
         category: 'Galaxies',
         date: 'Nov 23 – 24, 2024',
+        dateIt: '23 – 24 Novembre 2024',
         integration: '19h 00m',
         image: 'images/Anteprime/M33 fine.jpg',
         fallbacks: ['images/Anteprime/M33 fine.webp'],
         driveUrl: 'https://drive.google.com/drive/folders/1zT5StKRA_-jh5MJvi1BM-jws4xUfAu9a',
         equipment: 'Sky-Watcher ED 72 (Focal Reducer x0.80) · Guide 60mm · Celestron AVX · ToupTek ATR294C Pro · ZWO ASI120MC · SVBONY UHC 1.25"',
         frames: 'Lights (90 × 300") [7h 30m] + collab data (C11 Hyperstar V4, 11h 30m) = 19h 00m',
+        framesIt: 'Lights (90 × 300") [7h 30m] + dati in collaborazione (C11 Hyperstar V4, 11h 30m) = 19h 00m',
         opticsShort: 'SW 72ED + C11 Hyperstar Collab',
+        opticsShortIt: 'SW 72ED + Collab. C11 Hyperstar',
         description: 'Located ~3 million light-years away, M 33 is the third-largest galaxy in the Local Group and moves toward Andromeda at ~190 km/s. Packed with active HII star-forming regions, including NGC 604—one of the largest ionized hydrogen nurseries in our galactic neighborhood.',
-        descriptionIt: 'A circa 3 milioni di anni luce, M 33 è la terza galassia più grande del Gruppo Locale e si muove verso Andromeda a circa 190 km/s. Ricchissima di regioni HII di formazione stellare, ospita NGC 604, una delle più grandi culle di idrogeno ionizzato del nostro vicinato galattico.'
+        descriptionIt: 'A circa 3 milioni di anni luce, M 33 è la terza galassia più grande del Gruppo Locale e si avvicina ad Andromeda a circa 190 km/s. Ricchissima di regioni HII di formazione stellare, ospita NGC 604, una delle più vaste culle di idrogeno ionizzato del Gruppo Locale.'
       },
       {
         id: 'ic1805',
@@ -2696,15 +2675,18 @@
         typeIt: 'Nebulosa a Emissione',
         category: 'Emission Nebulae',
         date: 'September 30, 2024',
+        dateIt: '30 Settembre 2024',
         integration: '5h 35m',
         image: 'images/Anteprime/cuore.jpg',
         fallbacks: ['images/Anteprime/cuore.webp'],
         driveUrl: 'https://drive.google.com/drive/folders/1fy2N2J4B_RZUL4x9ZXNEmJMVNxPoPc3s',
         equipment: 'Sky-Watcher ED 72 · Guide 60mm · Celestron AVX · ToupTek ATR294C Pro · ZWO ASI120MC · SVBONY UHC 1.25"',
         frames: 'Lights (51 × 300") [4h 15m] + collab data (C11 Hyperstar V4, 1h 20m) = 5h 35m',
+        framesIt: 'Lights (51 × 300") [4h 15m] + dati in collaborazione (C11 Hyperstar V4, 1h 20m) = 5h 35m',
         opticsShort: 'SW 72ED + C11 Hyperstar Collab',
+        opticsShortIt: 'SW 72ED + Collab. C11 Hyperstar',
         description: 'An active star-forming region spanning roughly twice the diameter of the full Moon in Cassiopeia. At its heart sits the young cluster Melotte 15, whose intense radiation and stellar winds sculpt surrounding hydrogen gas into towering pillars and glowing filaments.',
-        descriptionIt: 'Una vasta regione di formazione stellare in Cassiopea larga circa due volte la Luna piena. Al centro brilla il giovane ammasso Melotte 15, le cui intense radiazioni e venti stellari scolpiscono il gas idrogeno circostante in pilastri e filamenti luminosi.'
+        descriptionIt: 'Una vasta regione di formazione stellare in Cassiopea larga in cielo circa due volte il diametro della Luna piena. Al suo centro brilla il giovane ammasso Melotte 15, le cui intense radiazioni e venti stellari scolpiscono il gas idrogeno circostante in pilastri e filamenti luminosi.'
       },
       {
         id: 'ngc6888',
@@ -2715,6 +2697,7 @@
         typeIt: 'Nebulosa a Emissione',
         category: 'Emission Nebulae',
         date: 'September 7, 2024',
+        dateIt: '7 Settembre 2024',
         integration: '3h 35m',
         image: 'images/Anteprime/NGC 6888.jpg',
         fallbacks: ['images/Anteprime/NGC 6888.webp'],
@@ -2723,7 +2706,7 @@
         frames: 'Lights (43 × 300") · Darks (10 × 300") · Flats (25 × 2.75") · DarkFlats (25 × 2.75") = 3h 35m',
         opticsShort: 'SW 72ED · UHC 1.25"',
         description: 'About 4,700 light-years away in Cygnus, NGC 6888 is sculpted by fast winds from central Wolf-Rayet star WR 136 colliding with material shed during its earlier red-giant phase. A chemist\'s favorite fact: Wolf-Rayet stars forge significant amounts of Fluorine—the very element behind our dental hygiene!',
-        descriptionIt: 'A circa 4.700 anni luce nel Cigno, NGC 6888 è scolpita dai rapidi venti della stella di Wolf-Rayet WR 136 che urtano il materiale espulso nella sua precedente fase di gigante rossa. Curiosità da chimico: stelle come WR 136 producono grandi quantità di Fluoro, l’elemento alla base della nostra igiene dentale!'
+        descriptionIt: 'A circa 4.700 anni luce nel Cigno, NGC 6888 è scolpita dai rapidi venti della stella di Wolf-Rayet WR 136 che urtano il materiale espulso nella sua precedente fase di gigante rossa. Curiosità da chimico: stelle come WR 136 producono grandi quantità di fluoro, l’elemento alla base della nostra igiene dentale!'
       },
       {
         id: 'm31',
@@ -2734,6 +2717,7 @@
         typeIt: 'Galassia a Spirale',
         category: 'Galaxies',
         date: 'August 30, 2024',
+        dateIt: '30 Agosto 2024',
         integration: '3h 20m',
         image: 'images/Anteprime/M31.jpg',
         fallbacks: ['images/Anteprime/M31.webp'],
@@ -2742,7 +2726,7 @@
         frames: 'Lights (40 × 300") · Darks (10 × 300") · Flats (25 × 2.75") · DarkFlats (25 × 2.75") = 3h 20m',
         opticsShort: 'SW 72ED · UHC 1.25"',
         description: 'The largest spiral galaxy in the Local Group and our nearest major galactic neighbor, featuring a brilliant central core, sweeping dust lanes rich in young stars, satellite galaxies M 32 and M 110, and an extensive halo of dark matter.',
-        descriptionIt: 'La più grande galassia a spirale del Gruppo Locale e la nostra vicina galattica maggiore, caratterizzata da un nucleo luminosissimo, ampie bande di polvere ricche di stelle giovani, le galassie satelliti M 32 e M 110 e un vasto alone di materia oscura.'
+        descriptionIt: 'La più grande galassia a spirale del Gruppo Locale e la maggiore tra le galassie a noi vicine, caratterizzata da un nucleo luminosissimo, ampie bande di polvere ricche di stelle giovani, le galassie satelliti M 32 e M 110 e un vasto alone di materia oscura.'
       },
       {
         id: 'm27',
@@ -2753,6 +2737,7 @@
         typeIt: 'Nebulosa Planetaria',
         category: 'Clusters & Planetary',
         date: 'July 27, 2024',
+        dateIt: '27 Luglio 2024',
         integration: '1h 30m',
         image: 'images/Anteprime/M27 finale.jpg',
         fallbacks: ['images/Anteprime/M27 finale.webp'],
@@ -2772,6 +2757,7 @@
         typeIt: 'Ammasso Globulare',
         category: 'Clusters & Planetary',
         date: 'May 6, 2024',
+        dateIt: '6 Maggio 2024',
         integration: '1h 00m',
         image: 'images/Anteprime/ERCOLE.jpg',
         fallbacks: ['images/Anteprime/ERCOLE.webp'],
@@ -2780,7 +2766,7 @@
         frames: 'Lights (120 × 30") · Darks (30 × 30") · Flats (30 × 1.5") · DarkFlats (100 × 1.5") = 1h 00m',
         opticsShort: 'SW 72ED · UHC 1.25"',
         description: 'A densely packed sphere of ~300,000 ancient stars aged 12–13 billion years, 22,000 light-years away in Hercules. On November 16, 1974, Frank Drake beamed the famous binary Arecibo Message toward M 13 in hopes an alien civilization might one day decode it.',
-        descriptionIt: 'Una sfera densissima di circa 300.000 stelle antiche di 12–13 miliardi di anni, a 22.000 anni luce in Ercole. Il 16 novembre 1974 Frank Drake inviò verso M 13 il celebre Messaggio di Arecibo in codice binario, nella speranza che un giorno una civiltà aliena possa decifrarlo.'
+        descriptionIt: 'Una sfera densissima di circa 300.000 stelle vecchie di 12–13 miliardi di anni, situata a 22.000 anni luce nella costellazione di Ercole. Il 16 novembre 1974 Frank Drake inviò verso M 13 il celebre Messaggio di Arecibo in codice binario, nella speranza che un giorno una civiltà aliena possa decifrarlo.'
       },
       {
         id: 'm57',
@@ -2791,6 +2777,7 @@
         typeIt: 'Nebulosa Planetaria',
         category: 'Clusters & Planetary',
         date: 'August 8, 2023',
+        dateIt: '8 Agosto 2023',
         integration: '11m 15s',
         image: 'images/Anteprime/Anellofinale.jpg',
         fallbacks: ['images/Anteprime/Anellofinale.webp'],
@@ -2816,7 +2803,7 @@
         beginner: true,
         url: 'https://nighttime-imaging.eu/',
         desc: 'Complete deep-sky imaging suite handling camera control, framing, plate solving, autofocus, meridian flips, and multi-night sequencing.',
-        descIt: 'Suite completa per ripresa deep-sky: controllo camera, inquadratura, plate solving, messa a fuoco automatica, inversione al meridiano e sequenze multi-notte.'
+        descIt: 'Suite completa per l’acquisizione deep-sky: controllo camera, inquadratura, plate solving, messa a fuoco automatica, inversione al meridiano e sequenze multi-notte.'
       },
       {
         name: 'PHD2 Guiding',
@@ -2871,7 +2858,7 @@
         beginner: false,
         url: 'https://pixinsight.com/',
         desc: 'The industry-standard scientific astrophotography processing platform with WBPP, SPCC, dual-band SHO PixelMath, and advanced deconvolution.',
-        descIt: 'La piattaforma scientifica di riferimento per l’elaborazione astrofotografica con WBPP, SPCC, PixelMath SHO dual-band e deconvoluzione avanzata.'
+        descIt: 'La piattaforma scientifica di riferimento per l’elaborazione astrofotografica, con WBPP, SPCC, PixelMath per dual-band SHO e deconvoluzione avanzata.'
       },
       {
         name: 'Seti Astro Suite',
@@ -2915,7 +2902,7 @@
         beginner: true,
         url: 'https://www.autostakkert.com/',
         desc: 'The gold-standard high-speed capture and lucky-imaging stacking duo for sharp lunar craters and planetary surface detail.',
-        descIt: 'L’accoppiata di riferimento per acquisizione ad alta velocità e lucky imaging di crateri lunari e dettagli planetari.'
+        descIt: 'L’accoppiata di riferimento per riprese ad alta velocità e lucky imaging di crateri lunari e dettagli planetari.'
       }
     ];
 
@@ -2953,6 +2940,7 @@
         id: 'brera-martians',
         number: '04',
         date: 'June 20, 2025',
+        dateIt: '20 Giugno 2025',
         readTime: { en: '11 min read', it: '11 min di lettura' },
         en: {
           category: 'History & Heritage',
@@ -3025,7 +3013,7 @@
         it: {
           category: 'Storia & Patrimonio',
           title: 'L’astronomia prima del digitale e dei marziani',
-          subtitle: 'Un viaggio dentro la Galleria degli Strumenti, la Cupola a Fiore, la Cupola Schiaparelli e il gigantesco rifrattore Merz-Repsold da 49cm dell’Osservatorio di Brera.',
+          subtitle: 'Un viaggio dentro la Galleria degli Strumenti, la Cupola a Fiore, la Cupola Schiaparelli e il gigantesco rifrattore Merz-Repsold da 49 cm dell’Osservatorio di Brera.',
           toc: [
             { id: 'brera-origins', label: '01 · Le Origini (1764)' },
             { id: 'brera-gallery', label: '02 · Galleria degli Strumenti' },
@@ -3069,9 +3057,9 @@
             ${fig('images/Brera/brera9.jpeg', 'Dettaglio del tubo ottico storico e della meccanica.', 'Dettaglio')}
             ${fig('images/Brera/brera10.jpeg', 'Porta-lampade a olio e regolatore meccanico di inseguimento.', 'Moto Orario')}
 
-            <h2 id="brera-martians">Il Gigante da 49cm e i Marziani</h2>
+            <h2 id="brera-martians">Il Gigante da 49 cm e i Marziani</h2>
             <p>
-              Finanziato nel 1878, il colossale <strong>rifrattore Merz-Repsold da 49 cm</strong> (6,98 m di focale, f/14.3) fu affiancato nel 1882 dal cercatore di comete Merz-Cavignato da 16 cm. Cartografando Marte, Schiaparelli chiamò <em>"canali"</em> alcune formazioni naturali — tradotti in inglese con <em>"canals"</em> (artificiali), dando vita al mito mondiale dei Marziani! Trasferito a Merate nel 1936 e restaurato dal 2010, oggi splende al MNST.
+              Finanziato nel 1878, il colossale <strong>rifrattore Merz-Repsold da 49 cm</strong> (6,98 m di focale, f/14.3) fu affiancato nel 1882 dal cercatore di comete Merz-Cavignato da 16 cm. Cartografando Marte, Schiaparelli chiamò <em>"canali"</em> alcune formazioni naturali — tradotti in inglese come <em>"canals"</em> (canali artificiali), dando vita al mito mondiale dei Marziani! Trasferito a Merate nel 1936 e restaurato dal 2010, oggi splende al MNST.
             </p>
             ${fig('images/Brera/brera8.png', 'Il gigantesco rifrattore Merz-Repsold attorno al 1925.', '490 mm f/14.3')}
             ${fig('images/Brera/brera5.jpg', 'Il Merz-Repsold installato nella cupola di Merate.', 'Epoca Merate')}
@@ -3095,6 +3083,7 @@
         id: 'first-telescope-part-3',
         number: '03',
         date: 'May 23, 2025',
+        dateIt: '23 Maggio 2025',
         readTime: { en: '9 min read', it: '9 min di lettura' },
         en: {
           category: "Beginner's Guide",
@@ -3140,7 +3129,7 @@
         it: {
           category: 'Guida per Principianti',
           title: 'La Guida Completa all’Acquisto del Primo Telescopio – Parte 3: Montature',
-          subtitle: 'Vincere la rotazione terrestre: Altazimutali, Dobsoniane, Equatoriali manuali e GoTo, star hopping con Stellarium e tabella riassuntiva finale.',
+          subtitle: 'Vincere la rotazione terrestre: montature Altazimutali, Dobsoniane, Equatoriali manuali e GoTo, star hopping con Stellarium e riepilogo finale.',
           toc: [
             { id: 'p3-earth', label: '01 · La Rotazione Terrestre' },
             { id: 'p3-altaz', label: '02 · Altazimutali e Dobson' },
@@ -3171,10 +3160,10 @@
             ${fig('images/Telescopi/eq_goto.jpg', 'Una montatura equatoriale GoTo (Celestron Advanced VX).', 'Equatorial GoTo')}
             <h2 id="p3-summary">Riepilogo Finale per l’Acquisto</h2>
             <ul>
-              <li><strong>Rifrattori:</strong> zero manutenzione, campi ampi, ottimi in astrofoto; costosi su grandi diametri.</li>
-              <li><strong>Newton:</strong> miglior diametro per euro, zero cromatismo; richiedono collimazione.</li>
-              <li><strong>SC &amp; Maksutov:</strong> compatti e chiusi, super su Luna e pianeti; rapporti focali più lunghi.</li>
-              <li><strong>Regola d’oro:</strong> Astrofoto Deep-Sky &rarr; <strong>Equatoriale GoTo</strong>. Visuale &rarr; <strong>Dobson o Altazimutale</strong>.</li>
+              <li><strong>Rifrattori:</strong> zero manutenzione, campi ampi, ottimi in astrofotografia; costosi su grandi diametri.</li>
+              <li><strong>Newton:</strong> miglior diametro per euro speso, zero cromatismo; richiedono collimazione periodica.</li>
+              <li><strong>SC &amp; Maksutov:</strong> compatti e chiusi, eccellenti su Luna e pianeti; rapporti focali più lunghi.</li>
+              <li><strong>Regola d’oro:</strong> Astrofotografia Deep-Sky &rarr; <strong>Equatoriale GoTo</strong>. Osservazione visuale &rarr; <strong>Dobson o Altazimutale</strong>.</li>
             </ul>
           `
         }
@@ -3183,6 +3172,7 @@
         id: 'first-telescope-part-2',
         number: '02',
         date: 'May 22, 2025',
+        dateIt: '22 Maggio 2025',
         readTime: { en: '8 min read', it: '8 min di lettura' },
         en: {
           category: "Beginner's Guide",
@@ -3245,7 +3235,7 @@
             </p>
             ${fig('images/Telescopi/sc.png', 'Un tubo ottico Schmidt-Cassegrain (SCT) compatto e versatile.', 'Schmidt-Cassegrain')}
             ${fig('images/Telescopi/mak.png', 'Un tubo Maksutov-Cassegrain, perfetto per l’alta risoluzione planetaria.', 'Maksutov')}
-            ${fig('images/Telescopi/kirk.png', 'In pochi sanno che il Capitano Kirk ama scoprire nuovi mondi col suo telescopio amatoriale.', 'Parte II')}
+            ${fig('images/Telescopi/kirk.png', 'In pochi sanno che il Capitano Kirk, quando non è in servizio, ama scoprire nuovi mondi col suo telescopio amatoriale.', 'Parte II')}
           `
         }
       },
@@ -3253,6 +3243,7 @@
         id: 'first-telescope-part-1',
         number: '01',
         date: 'May 21, 2025',
+        dateIt: '21 Maggio 2025',
         readTime: { en: '6 min read', it: '6 min di lettura' },
         en: {
           category: "Beginner's Guide",
@@ -3308,7 +3299,7 @@
             ${fig('images/Telescopi/confronto.jpeg', 'Confronto tra telescopi di diametri e configurazioni differenti.', 'Diametro')}
             <h2 id="p1-focal">La Lunghezza Focale</h2>
             <p>
-              La distanza tra lente/specchio principale e fuoco. L’ingrandimento visivo è dato da <strong>Focale Telescopio &divide; Focale Oculare</strong>.
+              La distanza tra lente/specchio principale e fuoco. L’ingrandimento visivo è dato da <strong>Lunghezza Focale del Telescopio &divide; Lunghezza Focale dell’Oculare</strong>.
             </p>
             ${fig('images/Telescopi/schema.png', 'Schema di funzionamento di un telescopio e della sua lunghezza focale.', 'Focale')}
             <h2 id="p1-ratio">Il Rapporto Focale (f/n)</h2>
@@ -3482,6 +3473,10 @@
     function pTitle(p) { return activeArticleLang === 'it' && p.titleIt ? p.titleIt : p.title; }
     function pType(p) { return activeArticleLang === 'it' && p.typeIt ? p.typeIt : p.type; }
     function pDesc(p) { return activeArticleLang === 'it' && p.descriptionIt ? p.descriptionIt : p.description; }
+    function pDate(p) { return activeArticleLang === 'it' && p.dateIt ? p.dateIt : p.date; }
+    function pFrames(p) { return activeArticleLang === 'it' && p.framesIt ? p.framesIt : p.frames; }
+    function pOptics(p) { return activeArticleLang === 'it' && p.opticsShortIt ? p.opticsShortIt : p.opticsShort; }
+    function aDate(a) { return activeArticleLang === 'it' && a.dateIt ? a.dateIt : a.date; }
 
     function plateMarkup(p) {
       const title = pTitle(p);
@@ -3497,7 +3492,7 @@
           </div>
           <h3 class="plate-title" onclick="openProjectModal('${p.id}')">${title}</h3>
           <div class="plate-meta-bottom">
-            <span class="mono" style="color: var(--ink-muted);">${p.date}</span>
+            <span class="mono" style="color: var(--ink-muted);">${pDate(p)}</span>
             <a class="text-link" href="${p.driveUrl}" target="_blank" rel="noopener noreferrer">RAW &nearr;</a>
           </div>
         </article>
@@ -3528,7 +3523,7 @@
       const q = (document.getElementById('gallery-search')?.value || '').trim().toLowerCase();
       const list = PROJECTS.filter((p) => {
         const matchCat = activeGalleryCat === 'All' || p.category === activeGalleryCat;
-        const hay = `${p.title} ${p.titleIt || ''} ${p.catalog} ${p.type} ${p.typeIt || ''} ${p.equipment} ${p.frames} ${p.date}`.toLowerCase();
+        const hay = `${p.title} ${p.titleIt || ''} ${p.catalog} ${p.type} ${p.typeIt || ''} ${p.equipment} ${p.frames} ${p.date} ${p.dateIt || ''}`.toLowerCase();
         return matchCat && (!q || hay.includes(q));
       });
       const grid = document.getElementById('gallery-grid');
@@ -3545,7 +3540,7 @@
     function filterRawHub() {
       const q = (document.getElementById('raw-search')?.value || '').trim().toLowerCase();
       const list = PROJECTS.filter((p) => {
-        return !q || `${p.title} ${p.titleIt || ''} ${p.catalog} ${p.opticsShort} ${p.type} ${p.typeIt || ''} ${p.date}`.toLowerCase().includes(q);
+        return !q || `${p.title} ${p.titleIt || ''} ${p.catalog} ${p.opticsShort} ${p.opticsShortIt || ''} ${p.type} ${p.typeIt || ''} ${p.date} ${p.dateIt || ''}`.toLowerCase().includes(q);
       });
       const tbody = document.getElementById('raw-table-body');
       if (!list.length) {
@@ -3557,11 +3552,11 @@
           <td>
             <button onclick="openProjectModal('${p.id}')" style="text-align:left;">
               <div class="display" style="font-size: 1rem; font-weight: 600; color: var(--ink);">${pTitle(p)}</div>
-              <div class="mono" style="color: var(--ink-muted); margin-top: 0.15rem;">${p.catalog} &middot; ${p.date}</div>
+              <div class="mono" style="color: var(--ink-muted); margin-top: 0.15rem;">${p.catalog} &middot; ${pDate(p)}</div>
             </button>
           </td>
           <td class="mono" style="color: var(--brass);">${p.integration}</td>
-          <td class="mono" style="color: var(--ink-secondary); text-transform: none; letter-spacing: 0.02em;">${p.opticsShort}</td>
+          <td class="mono" style="color: var(--ink-secondary); text-transform: none; letter-spacing: 0.02em;">${pOptics(p)}</td>
           <td style="text-align: right;">
             <a class="text-link" href="${p.driveUrl}" target="_blank" rel="noopener noreferrer">${t('raw.openDrive')}</a>
           </td>
@@ -3635,7 +3630,7 @@
         <button class="article-row" onclick="openArticleFromHome('${a.id}')">
           <span class="article-row-num">#${a.number}</span>
           <div>
-            <div class="mono" style="color: var(--ink-muted);">${c.category} &middot; ${a.date} &middot; ${a.readTime[activeArticleLang]}</div>
+            <div class="mono" style="color: var(--ink-muted);">${c.category} &middot; ${aDate(a)} &middot; ${a.readTime[activeArticleLang]}</div>
             <div class="article-row-title">${c.title}</div>
             <p class="article-row-sub">${c.subtitle}</p>
           </div>
@@ -3681,7 +3676,7 @@
           </div>
 
           <header style="max-width: 68ch; margin-bottom: 2.75rem;">
-            <div class="mono" style="color: var(--brass); margin-bottom: 0.65rem;">#${a.number} &middot; ${c.category} &middot; ${a.date} &middot; ${a.readTime[activeArticleLang]}</div>
+            <div class="mono" style="color: var(--brass); margin-bottom: 0.65rem;">#${a.number} &middot; ${c.category} &middot; ${aDate(a)} &middot; ${a.readTime[activeArticleLang]}</div>
             <h1 class="display" style="font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 600; line-height: 1.1; margin-bottom: 1rem;">${c.title}</h1>
             <p style="font-size: 1.06rem; color: var(--ink-secondary); line-height: 1.65;">${c.subtitle}</p>
           </header>
@@ -3802,7 +3797,7 @@
           </div>
 
           <div>
-            <div class="mono" style="color: var(--brass); margin-bottom: 0.35rem;">${p.catalog} &middot; ${p.date} &middot; ${p.integration}</div>
+            <div class="mono" style="color: var(--brass); margin-bottom: 0.35rem;">${p.catalog} &middot; ${pDate(p)} &middot; ${p.integration}</div>
             <h2 class="display" style="font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 600; color: var(--ink); margin-bottom: 1rem;">${title}</h2>
             <p style="font-size: 0.96rem; line-height: 1.75; color: var(--ink-secondary); margin-bottom: 1.5rem;">${desc}</p>
 
@@ -3813,7 +3808,7 @@
 
             <div style="border-top: 1px solid var(--hairline); padding-top: 1rem; margin-bottom: 1.65rem;">
               <div class="mono" style="color: var(--ink-muted); margin-bottom: 0.3rem;">${t('modal.frames')}</div>
-              <div class="mono" style="color: var(--ink); text-transform: none; letter-spacing: 0.02em; line-height: 1.6;">${p.frames}</div>
+              <div class="mono" style="color: var(--ink); text-transform: none; letter-spacing: 0.02em; line-height: 1.6;">${pFrames(p)}</div>
             </div>
 
             <a class="btn-primary" href="${p.driveUrl}" target="_blank" rel="noopener noreferrer">${t('modal.driveCta')}</a>
