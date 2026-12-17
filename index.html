@@ -64,7 +64,7 @@
       --lcars-panel: rgba(12, 14, 20, 0.84);
       --lcars-ink: #0B0D12;
 
-      /* SVG Diagram Tokens */
+      /* Diagram Tokens */
       --diag-bg: rgba(10, 12, 17, 0.72);
       --diag-grid: rgba(255, 255, 255, 0.08);
       --diag-axis: rgba(255, 255, 255, 0.32);
@@ -130,7 +130,7 @@
       --lcars-panel: rgba(248, 246, 242, 0.92);
       --lcars-ink: #FAF8F4;
 
-      /* SVG Diagram Tokens (Light) */
+      /* Diagram Tokens (Light) */
       --diag-bg: rgba(255, 255, 255, 0.78);
       --diag-grid: rgba(20, 21, 24, 0.09);
       --diag-axis: rgba(20, 21, 24, 0.38);
@@ -961,7 +961,7 @@
     html.light .archival-table tbody tr:hover { background: rgba(20, 21, 24, 0.025); }
 
     /* =========================================================================
-       10. ARTICLES — EDITORIAL LIST, READER, TABLES, CALLOUTS & SVG DIAGRAMS
+       10. ARTICLES — EDITORIAL LIST, READER, TABLES, CALLOUTS & DIAGRAMS
        ========================================================================= */
     .article-row {
       width: 100%;
@@ -1100,10 +1100,27 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: baseline;
       gap: 0.4rem 1rem;
       font-size: 0.82rem;
       color: var(--ink-muted);
-      line-height: 1.45;
+      line-height: 1.5;
+    }
+    .prose-figure figcaption > span:first-child {
+      flex: 1 1 240px;
+    }
+    .prose-figure figcaption a {
+      color: var(--brass);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .prose-figure figcaption a:hover {
+      color: var(--sapphire);
+    }
+    .fig-tag {
+      white-space: nowrap;
+      flex-shrink: 0;
+      color: var(--brass);
     }
 
     /* Editorial Callout & Formula Blocks */
@@ -1178,7 +1195,7 @@
     .article-table .val-fail { color: var(--coral); font-family: var(--font-mono); font-size: 0.78rem; }
     .article-table .val-warn { color: var(--brass); font-family: var(--font-mono); font-size: 0.78rem; }
 
-    /* Adaptive Inline SVG Diagram Container */
+    /* Adaptive Inline Diagram Container */
     .svg-diagram-box {
       padding: clamp(0.9rem, 2.2vw, 1.35rem);
       background: var(--diag-bg);
@@ -2925,7 +2942,7 @@
     ];
 
     /* =========================================================================
-       3. HELPERS & ADAPTIVE INLINE SVG DIAGRAMS (DARK & LIGHT AWARE)
+       3. HELPERS & ADAPTIVE INLINE DIAGRAMS (DARK & LIGHT AWARE)
        ========================================================================= */
     function escAttr(str) {
       return String(str || '')
@@ -2936,19 +2953,23 @@
         .replace(/>/g, '&gt;');
     }
 
+    function stripHtml(str) {
+      return String(str || '').replace(/<[^>]*>/g, '');
+    }
+
     function fig(src, caption, tag, fallbacks = []) {
       const safeSrc = encodeURI(src);
-      const safeCap = escAttr(caption);
+      const plainCap = escAttr(stripHtml(caption));
       const safeTag = escAttr(tag || 'ARCHIVE');
       const fbJson = escAttr(JSON.stringify(fallbacks));
       return `
         <figure class="prose-figure">
-          <div class="astro-stage" data-src="${escAttr(safeSrc)}" data-caption="${safeCap}" onclick="openLightboxFromEl(this)">
-            <img src="${safeSrc}" alt="${safeCap}" loading="lazy" decoding="async" data-fallbacks="${fbJson}" data-catalog="${safeTag}" data-title="${safeCap}" onerror="handleImgError(this)" />
+          <div class="astro-stage" data-src="${escAttr(safeSrc)}" data-caption="${plainCap}" onclick="openLightboxFromEl(this)">
+            <img src="${safeSrc}" alt="${plainCap}" loading="lazy" decoding="async" data-fallbacks="${fbJson}" data-catalog="${safeTag}" data-title="${plainCap}" onerror="handleImgError(this)" />
           </div>
           <figcaption>
             <span>${caption}</span>
-            ${tag ? `<span class="mono" style="color: var(--brass);">${tag}</span>` : ''}
+            ${tag ? `<span class="mono fig-tag">${tag}</span>` : ''}
           </figcaption>
         </figure>
       `;
@@ -2960,28 +2981,25 @@
           <div class="svg-diagram-box">${svgMarkup}</div>
           <figcaption>
             <span>${caption}</span>
-            ${tag ? `<span class="mono" style="color: var(--brass);">${tag}</span>` : ''}
+            ${tag ? `<span class="mono fig-tag">${tag}</span>` : ''}
           </figcaption>
         </figure>
       `;
     }
 
-    /* --- Article #05 SVG Diagrams --- */
+    /* --- Article #05 Diagrams --- */
     function svg1DPhotonicCrystal(isIt) {
       return `
-      <svg viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="1D Photonic Crystal Structure">
+      <svg viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${isIt ? 'Struttura di un cristallo fotonico 1D' : '1D Photonic Crystal Structure'}">
         <defs>
           <linearGradient id="pcDefGrad" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" style="stop-color:var(--sapphire);stop-opacity:0.9"/>
             <stop offset="100%" style="stop-color:var(--sapphire);stop-opacity:0.5"/>
           </linearGradient>
         </defs>
-        <!-- Left Diagram: Multilayer Stack -->
         <text x="16" y="24" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="10" letter-spacing="0.08em">${isIt ? 'STRUTTURA (ABC)ᴺ · D · (ABC)ᴺ' : 'STACK (ABC)ᴺ · D · (ABC)ᴺ'}</text>
-        <!-- Light ray entering -->
         <line x1="16" y1="108" x2="54" y2="108" stroke="var(--brass)" stroke-width="2" />
         <polygon points="54,103 64,108 54,113" fill="var(--brass)" />
-        <!-- Left N periods (2 visual cells + ellipsis) -->
         <rect x="68" y="54" width="14" height="108" fill="var(--brass)" opacity="0.72"/>
         <rect x="82" y="54" width="14" height="108" fill="var(--ink-muted)" opacity="0.45"/>
         <rect x="96" y="54" width="18" height="108" fill="var(--coral)" opacity="0.60"/>
@@ -2989,11 +3007,9 @@
         <rect x="152" y="54" width="14" height="108" fill="var(--brass)" opacity="0.72"/>
         <rect x="166" y="54" width="14" height="108" fill="var(--ink-muted)" opacity="0.45"/>
         <rect x="180" y="54" width="18" height="108" fill="var(--coral)" opacity="0.60"/>
-        <!-- Center Defect Layer D (Fabry-Pérot Cavity) -->
         <rect x="200" y="46" width="44" height="124" rx="2" fill="url(#pcDefGrad)" stroke="var(--sapphire)" stroke-width="1.5"/>
         <text x="222" y="112" text-anchor="middle" fill="#FFFFFF" font-family="var(--font-mono)" font-size="14" font-weight="600">D</text>
         <text x="222" y="186" text-anchor="middle" fill="var(--sapphire)" font-family="var(--font-mono)" font-size="9.5">${isIt ? 'DIFETTO' : 'DEFECT'}</text>
-        <!-- Right N periods -->
         <rect x="246" y="54" width="14" height="108" fill="var(--brass)" opacity="0.72"/>
         <rect x="260" y="54" width="14" height="108" fill="var(--ink-muted)" opacity="0.45"/>
         <rect x="274" y="54" width="18" height="108" fill="var(--coral)" opacity="0.60"/>
@@ -3001,62 +3017,45 @@
         <rect x="328" y="54" width="14" height="108" fill="var(--brass)" opacity="0.72"/>
         <rect x="342" y="54" width="14" height="108" fill="var(--ink-muted)" opacity="0.45"/>
         <rect x="356" y="54" width="18" height="108" fill="var(--coral)" opacity="0.60"/>
-        <!-- Transmitted ray -->
         <line x1="378" y1="108" x2="404" y2="108" stroke="var(--sapphire)" stroke-width="2" />
         <polygon points="404,103 414,108 404,113" fill="var(--sapphire)" />
-        <!-- Period labels -->
         <text x="133" y="186" text-anchor="middle" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">${isIt ? 'N ripetizioni' : 'N repetitions'}</text>
         <text x="310" y="186" text-anchor="middle" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">${isIt ? 'N ripetizioni' : 'N repetitions'}</text>
         <text x="195" y="210" text-anchor="middle" fill="var(--diag-muted)" font-family="var(--font-sans)" font-size="10.5">${isIt ? 'Strati nanometrici A / B / C alternati' : 'Alternating nanoscale A / B / C layers'}</text>
-
-        <!-- Right Diagram: Photonic Bandgap + Narrow Defect Peak -->
         <line x1="448" y1="162" x2="660" y2="162" stroke="var(--diag-axis)" stroke-width="1.2"/>
         <line x1="448" y1="42" x2="448" y2="162" stroke="var(--diag-axis)" stroke-width="1.2"/>
         <rect x="492" y="46" width="124" height="116" fill="var(--brass)" opacity="0.10"/>
         <text x="554" y="61" text-anchor="middle" fill="var(--brass)" font-family="var(--font-mono)" font-size="9">BANDGAP</text>
         <text x="454" y="24" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="10" letter-spacing="0.08em">${isIt ? 'TRASMISSIONE (T)' : 'TRANSMISSION (T)'}</text>
-        <!-- Transmission curve with forbidden gap and sharp center defect peak -->
         <path d="M448 64 C460 64, 466 156, 476 158 L492 160 L544 160 C549 160, 551 54, 554 54 C557 54, 559 160, 564 160 L616 160 C628 158, 634 64, 646 64 L660 64" fill="none" stroke="var(--coral)" stroke-width="2.2"/>
-        <!-- Label defect mode -->
         <line x1="554" y1="54" x2="554" y2="162" stroke="var(--sapphire)" stroke-width="1" stroke-dasharray="3 3" opacity="0.8"/>
-        <text x="554" y="179" text-anchor="middle" fill="var(--sapphire)" font-family="var(--font-mono)" font-size="9.5">656.3 nm (Hα)</text>
+        <text x="554" y="179" text-anchor="middle" fill="var(--sapphire)" font-family="var(--font-mono)" font-size="9.5">${isIt ? '656,3 nm (Hα)' : '656.3 nm (Hα)'}</text>
         <text x="554" y="210" text-anchor="middle" fill="var(--diag-muted)" font-family="var(--font-sans)" font-size="10.5">${isIt ? 'Solo la riga risonante attraversa il filtro' : 'Only the resonant line slips through'}</text>
       </svg>`;
     }
 
     function svgConeVsCollimated(isIt) {
       return `
-      <svg viewBox="0 0 680 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Collimated Beam vs Fast Optical Cone">
-        <!-- Left: Collimated / Slow Scope -->
+      <svg viewBox="0 0 680 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${isIt ? 'Fascio collimato contro cono ottico veloce' : 'Collimated Beam vs Fast Optical Cone'}">
         <text x="160" y="24" text-anchor="middle" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="10" letter-spacing="0.06em">${isIt ? 'BANCO / OTTICA LENTA (f/10 – f/20)' : 'BENCH / SLOW SCOPE (f/10 – f/20)'}</text>
         <rect x="64" y="76" width="160" height="62" fill="var(--brass)" opacity="0.16"/>
         <line x1="64" y1="76" x2="224" y2="76" stroke="var(--brass)" stroke-width="1.6"/>
         <line x1="64" y1="107" x2="224" y2="107" stroke="var(--brass)" stroke-width="1.2" stroke-dasharray="4 3"/>
         <line x1="64" y1="138" x2="224" y2="138" stroke="var(--brass)" stroke-width="1.6"/>
-        <!-- Lens -->
         <ellipse cx="64" cy="107" rx="8" ry="44" fill="var(--sapphire)" opacity="0.5" stroke="var(--sapphire)" stroke-width="1.5"/>
-        <!-- Filter -->
         <rect x="224" y="60" width="14" height="94" rx="2" fill="var(--sapphire)" opacity="0.88"/>
         <text x="231" y="172" text-anchor="middle" fill="var(--diag-text)" font-family="var(--font-mono)" font-size="9.5">${isIt ? 'FILTRO' : 'FILTER'}</text>
         <text x="145" y="196" text-anchor="middle" fill="var(--sage)" font-family="var(--font-mono)" font-size="10">AOI ≈ 0° – 3°</text>
-
-        <!-- Divider -->
         <line x1="340" y1="36" x2="340" y2="195" stroke="var(--diag-grid)" stroke-width="1"/>
-
-        <!-- Right: Fast Scope (f/2) -->
         <text x="512" y="24" text-anchor="middle" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="10" letter-spacing="0.06em">${isIt ? 'OTTICA VELOCE (f/2 · RASA / HyperStar)' : 'FAST OPTICS (f/2 · RASA / HyperStar)'}</text>
         <polygon points="396,52 630,107 396,162" fill="var(--brass)" opacity="0.18"/>
         <line x1="396" y1="52" x2="630" y2="107" stroke="var(--coral)" stroke-width="1.8"/>
         <line x1="396" y1="107" x2="630" y2="107" stroke="var(--brass)" stroke-width="1.2" stroke-dasharray="4 3"/>
         <line x1="396" y1="162" x2="630" y2="107" stroke="var(--coral)" stroke-width="1.8"/>
-        <!-- Objective -->
         <ellipse cx="396" cy="107" rx="9" ry="60" fill="var(--sapphire)" opacity="0.5" stroke="var(--sapphire)" stroke-width="1.5"/>
-        <!-- Filter inside cone -->
         <rect x="536" y="62" width="14" height="90" rx="2" fill="var(--sapphire)" opacity="0.88"/>
-        <!-- Angle arc -->
         <path d="M510 107 A26 26 0 0 1 516 88" fill="none" stroke="var(--coral)" stroke-width="1.4"/>
         <text x="498" y="96" text-anchor="end" fill="var(--coral)" font-family="var(--font-mono)" font-size="10" font-weight="600">14°</text>
-        <!-- Sensor Focus -->
         <circle cx="630" cy="107" r="4.5" fill="var(--ink)"/>
         <text x="630" y="128" text-anchor="middle" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9">${isIt ? 'FUOCO' : 'FOCUS'}</text>
         <text x="543" y="172" text-anchor="middle" fill="var(--diag-text)" font-family="var(--font-mono)" font-size="9.5">${isIt ? 'FILTRO' : 'FILTER'}</text>
@@ -3066,8 +3065,7 @@
 
     function svgPassbandShift(isIt) {
       return `
-      <svg viewBox="0 0 680 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="H-alpha 3 nm Filter Passband Blue-Shift">
-        <!-- Gridlines -->
+      <svg viewBox="0 0 680 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${isIt ? 'Spostamento verso il blu della banda passante H-alpha 3 nm' : 'H-alpha 3 nm Filter Passband Blue-Shift'}">
         <g stroke="var(--diag-grid)" stroke-width="1">
           <line x1="68" y1="36" x2="646" y2="36"/>
           <line x1="68" y1="74" x2="646" y2="74"/>
@@ -3075,99 +3073,70 @@
           <line x1="68" y1="150" x2="646" y2="150"/>
           <line x1="68" y1="188" x2="646" y2="188"/>
         </g>
-        <!-- Axes -->
         <line x1="68" y1="32" x2="68" y2="218" stroke="var(--diag-axis)" stroke-width="1.2"/>
         <line x1="68" y1="218" x2="646" y2="218" stroke="var(--diag-axis)" stroke-width="1.2"/>
-        <!-- Y ticks -->
         <text x="58" y="40" text-anchor="end" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">100%</text>
         <text x="58" y="78" text-anchor="end" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">80%</text>
         <text x="58" y="116" text-anchor="end" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">60%</text>
         <text x="58" y="154" text-anchor="end" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">40%</text>
         <text x="58" y="192" text-anchor="end" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">20%</text>
         <text x="58" y="222" text-anchor="end" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">0%</text>
-        <!-- X ticks: 650 to 658.5 -> 68px per nm -->
         <text x="68" y="236" text-anchor="middle" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">650</text>
         <text x="204" y="236" text-anchor="middle" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">652</text>
         <text x="340" y="236" text-anchor="middle" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">654</text>
         <text x="476" y="236" text-anchor="middle" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">656</text>
         <text x="612" y="236" text-anchor="middle" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">658 nm</text>
-
-        <!-- H-alpha 656.3 nm reference line: x = 68 + 6.3*68 = 496.4 -->
         <line x1="496" y1="26" x2="496" y2="218" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.85"/>
-        <text x="496" y="20" text-anchor="middle" fill="var(--ink)" font-family="var(--font-mono)" font-size="10" font-weight="600">Hα 656.3 nm</text>
-
-        <!-- Collimated standard 3nm (dashed muted) -->
+        <text x="496" y="20" text-anchor="middle" fill="var(--ink)" font-family="var(--font-mono)" font-size="10" font-weight="600">${isIt ? 'Hα 656,3 nm' : 'Hα 656.3 nm'}</text>
         <path d="M362 215 C388 206, 396 48, 418 37 L572 37 C594 48, 602 206, 626 215" fill="none" stroke="var(--diag-muted)" stroke-width="1.8" stroke-dasharray="5 3"/>
-
-        <!-- Standard 3nm at f/3 (sapphire) -> 72% at 656.3 nm (y = 218 - 0.72*182 = 87) -->
         <path d="M258 216 C318 200, 360 39, 418 36 C450 35, 474 62, 496 87 C522 118, 560 198, 600 216" fill="var(--sapphire)" fill-opacity="0.12" stroke="var(--sapphire)" stroke-width="2.2"/>
-
-        <!-- Standard 3nm at f/2 (coral) -> 33% at 656.3 nm (y = 218 - 0.33*182 = 158) -->
         <path d="M84 209 C155 170, 240 106, 340 99 C405 95, 456 136, 496 158 C532 178, 560 196, 588 208" fill="none" stroke="var(--coral)" stroke-width="2.4"/>
-
-        <!-- f/3-optimized 3nm at f/3 (brass) -> 99% at 656.3 nm (y = 38) -->
         <path d="M312 216 C362 198, 412 48, 466 38 L536 38 C568 42, 602 108, 640 168" fill="var(--brass)" fill-opacity="0.14" stroke="var(--brass)" stroke-width="2.6"/>
-
-        <!-- Key Data Dots at 656.3 nm -->
         <circle cx="496" cy="38" r="5" fill="var(--brass)"/>
         <text x="508" y="34" fill="var(--brass)" font-family="var(--font-mono)" font-size="10.5" font-weight="600">99%</text>
-
         <circle cx="496" cy="87" r="4.5" fill="var(--sapphire)"/>
         <text x="507" y="88" fill="var(--sapphire)" font-family="var(--font-mono)" font-size="10.5" font-weight="600">72%</text>
-
         <circle cx="496" cy="158" r="4.5" fill="var(--coral)"/>
         <text x="507" y="162" fill="var(--coral)" font-family="var(--font-mono)" font-size="10.5" font-weight="600">33%</text>
-
-        <!-- Legend -->
         <g font-family="var(--font-mono)" font-size="9">
           <line x1="82" y1="254" x2="102" y2="254" stroke="var(--diag-muted)" stroke-width="1.8" stroke-dasharray="4 2"/>
           <text x="107" y="257" fill="var(--diag-muted)">${isIt ? 'Collimato' : 'Collimated'}</text>
-
           <line x1="184" y1="254" x2="204" y2="254" stroke="var(--sapphire)" stroke-width="2.2"/>
-          <text x="209" y="257" fill="var(--sapphire)">Std 3nm @ f/3</text>
-
-          <line x1="312" y1="254" x2="332" y2="254" stroke="var(--coral)" stroke-width="2.4"/>
-          <text x="337" y="257" fill="var(--coral)">Std 3nm @ f/2</text>
-
-          <line x1="440" y1="254" x2="460" y2="254" stroke="var(--brass)" stroke-width="2.6"/>
-          <text x="465" y="257" fill="var(--brass)">${isIt ? 'Ottimizzato f/3 @ f/3' : 'f/3-Optimized @ f/3'}</text>
+          <text x="209" y="257" fill="var(--sapphire)">Std 3 nm @ f/3</text>
+          <line x1="316" y1="254" x2="336" y2="254" stroke="var(--coral)" stroke-width="2.4"/>
+          <text x="341" y="257" fill="var(--coral)">Std 3 nm @ f/2</text>
+          <line x1="448" y1="254" x2="468" y2="254" stroke="var(--brass)" stroke-width="2.6"/>
+          <text x="473" y="257" fill="var(--brass)">${isIt ? 'Ottimizzato f/3 @ f/3' : 'f/3-Optimized @ f/3'}</text>
         </g>
       </svg>`;
     }
 
-    /* --- Article #06 SVG Diagrams --- */
+    /* --- Article #06 Diagrams --- */
     function svgSensitivityCurves(isIt) {
       return `
-      <svg viewBox="0 0 680 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spectral Sensitivity Curves vs Blue LED Peak">
+      <svg viewBox="0 0 680 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${isIt ? 'Curve di sensibilità spettrale contro il picco LED blu' : 'Spectral Sensitivity Curves vs Blue LED Peak'}">
         <defs>
           <linearGradient id="ledSpikeBand" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" style="stop-color:var(--sapphire);stop-opacity:0.28"/>
             <stop offset="100%" style="stop-color:var(--sapphire);stop-opacity:0.06"/>
           </linearGradient>
         </defs>
-        <!-- Grid -->
         <g stroke="var(--diag-grid)" stroke-width="1">
           <line x1="62" y1="36" x2="646" y2="36"/>
           <line x1="62" y1="78" x2="646" y2="78"/>
           <line x1="62" y1="120" x2="646" y2="120"/>
           <line x1="62" y1="162" x2="646" y2="162"/>
         </g>
-        <!-- Highlighted Blue LED Emission Spike (440-455 nm) -->
-        <!-- x = 62 + (wl - 380) * (584 / 350); 440 -> 162, 455 -> 187 -->
         <rect x="160" y="28" width="28" height="176" fill="url(#ledSpikeBand)"/>
         <line x1="174" y1="28" x2="174" y2="204" stroke="var(--sapphire)" stroke-width="1.2" stroke-dasharray="3 3"/>
         <text x="174" y="21" text-anchor="middle" fill="var(--sapphire)" font-family="var(--font-mono)" font-size="9.5" font-weight="600">${isIt ? 'PICCO LED BLU' : 'BLUE LED PEAK'}</text>
-
-        <!-- Axes -->
         <line x1="62" y1="28" x2="62" y2="204" stroke="var(--diag-axis)" stroke-width="1.2"/>
         <line x1="62" y1="204" x2="646" y2="204" stroke="var(--diag-axis)" stroke-width="1.2"/>
-        <!-- Y ticks -->
-        <text x="52" y="40" text-anchor="end" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">1.0</text>
-        <text x="52" y="82" text-anchor="end" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">0.75</text>
-        <text x="52" y="124" text-anchor="end" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">0.50</text>
-        <text x="52" y="166" text-anchor="end" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">0.25</text>
-        <text x="52" y="208" text-anchor="end" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">0.0</text>
-        <!-- X ticks -->
+        <text x="52" y="40" text-anchor="end" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">${isIt ? '1,0' : '1.0'}</text>
+        <text x="52" y="82" text-anchor="end" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">${isIt ? '0,75' : '0.75'}</text>
+        <text x="52" y="124" text-anchor="end" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">${isIt ? '0,50' : '0.50'}</text>
+        <text x="52" y="166" text-anchor="end" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">${isIt ? '0,25' : '0.25'}</text>
+        <text x="52" y="208" text-anchor="end" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">${isIt ? '0,0' : '0.0'}</text>
         <text x="62" y="220" text-anchor="middle" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">380</text>
         <text x="145" y="220" text-anchor="middle" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">430</text>
         <text x="229" y="220" text-anchor="middle" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">480</text>
@@ -3176,27 +3145,17 @@
         <text x="479" y="220" text-anchor="middle" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">630</text>
         <text x="563" y="220" text-anchor="middle" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">680</text>
         <text x="646" y="220" text-anchor="middle" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">730 nm</text>
-
-        <!-- PAS (Photosynthesis) - sage -->
         <path d="M62 204 C92 180, 120 50, 146 36 C175 45, 200 44, 229 56 C262 72, 286 138, 320 142 C370 142, 425 104, 495 76 C530 62, 558 64, 582 88 C606 118, 622 178, 646 204" fill="none" stroke="var(--sage)" stroke-width="2" opacity="0.88"/>
-        <!-- MSAS (Melatonin Suppression) - sapphire -->
         <path d="M62 110 C105 80, 142 36, 170 36 C198 36, 222 104, 248 128 C262 118, 272 95, 278 95 C290 95, 315 186, 360 200 C400 204, 460 204, 646 204" fill="none" stroke="var(--sapphire)" stroke-width="2.2" stroke-dasharray="5 3"/>
-        <!-- Scotopic V'(λ) peak ~507nm (x=274) - ink -->
         <path d="M88 204 C135 202, 185 130, 232 68 C252 44, 265 36, 274 36 C288 36, 314 78, 344 134 C372 184, 405 203, 445 204" fill="none" stroke="var(--ink)" stroke-width="2.4"/>
-        <!-- Photopic V(λ) peak ~555nm (x=354) - brass -->
         <path d="M135 204 C215 202, 262 162, 304 98 C328 60, 342 36, 354 36 C370 36, 396 68, 434 128 C468 180, 502 203, 558 204" fill="none" stroke="var(--brass)" stroke-width="2.2" stroke-dasharray="8 3 2 3"/>
-
-        <!-- Legend -->
         <g font-family="var(--font-mono)" font-size="9">
           <line x1="70" y1="246" x2="92" y2="246" stroke="var(--ink)" stroke-width="2.4"/>
-          <text x="97" y="249" fill="var(--ink)">${isIt ? 'Scotopica V\'(λ)' : 'Scotopic V\'(λ)'}</text>
-
+          <text x="97" y="249" fill="var(--ink)">${isIt ? "Scotopica V'(λ)" : "Scotopic V'(λ)"}</text>
           <line x1="205" y1="246" x2="227" y2="246" stroke="var(--brass)" stroke-width="2.2" stroke-dasharray="6 2 2 2"/>
           <text x="232" y="249" fill="var(--brass)">${isIt ? 'Fotopica V(λ)' : 'Photopic V(λ)'}</text>
-
           <line x1="340" y1="246" x2="362" y2="246" stroke="var(--sapphire)" stroke-width="2.2" stroke-dasharray="4 2"/>
           <text x="367" y="249" fill="var(--sapphire)">${isIt ? 'Melatonina (MSAS)' : 'Melatonin (MSAS)'}</text>
-
           <line x1="495" y1="246" x2="517" y2="246" stroke="var(--sage)" stroke-width="2"/>
           <text x="522" y="249" fill="var(--sage)">${isIt ? 'Fotosintesi (PAS)' : 'Photosynthesis (PAS)'}</text>
         </g>
@@ -3207,48 +3166,44 @@
       const bars = [
         { label: 'LPS', val: 1.00, color: 'var(--sage)' },
         { label: 'HPS', val: 2.47, color: 'var(--brass)' },
-        { label: 'FLED (3000K)', val: 3.66, color: 'var(--brass)' },
-        { label: 'LED 2400K', val: 4.39, color: 'var(--coral)' },
-        { label: 'MH 4100K', val: 6.60, color: 'var(--coral)' },
-        { label: 'LED 5100K', val: 8.12, color: 'var(--sapphire)' }
+        { label: 'FLED (3000 K)', val: 3.66, color: 'var(--brass)' },
+        { label: 'LED 2400 K', val: 4.39, color: 'var(--coral)' },
+        { label: 'MH 4100 K', val: 6.60, color: 'var(--coral)' },
+        { label: 'LED 5100 K', val: 8.12, color: 'var(--sapphire)' }
       ];
       const maxW = 430;
       const maxV = 8.5;
       return `
-      <svg viewBox="0 0 680 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scotopic Sky Brightness Ratios relative to LPS">
-        <text x="148" y="22" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5" letter-spacing="0.06em">${isIt ? 'LUMINOSITÀ SCOTOPICA DEL CIELO ALLO ZENIT (0.1 KM · PARITÀ DI LUMEN)' : 'OVERHEAD SCOTOPIC SKY BRIGHTNESS (0.1 KM · EQUAL LUMENS)'}</text>
+      <svg viewBox="0 0 680 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${isIt ? 'Rapporti di luminosità scotopica del cielo rispetto a LPS' : 'Scotopic Sky Brightness Ratios relative to LPS'}">
+        <text x="148" y="22" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5" letter-spacing="0.06em">${isIt ? 'LUMINOSITÀ SCOTOPICA DEL CIELO ALLO ZENIT (0,1 KM · PARITÀ DI LUMEN)' : 'OVERHEAD SCOTOPIC SKY BRIGHTNESS (0.1 KM · EQUAL LUMENS)'}</text>
         ${bars.map((b, i) => {
           const y = 40 + i * 30;
           const w = (b.val / maxV) * maxW;
+          const valStr = isIt ? b.val.toFixed(2).replace('.', ',') : b.val.toFixed(2);
           return `
             <text x="136" y="${y + 15}" text-anchor="end" fill="var(--diag-text)" font-family="var(--font-mono)" font-size="10.5">${b.label}</text>
             <rect x="148" y="${y + 3}" width="${maxW}" height="16" rx="2" fill="var(--diag-grid)"/>
             <rect x="148" y="${y + 3}" width="${w.toFixed(1)}" height="16" rx="2" fill="${b.color}" opacity="0.88"/>
-            <text x="${(156 + w).toFixed(1)}" y="${y + 15}" fill="${b.color}" font-family="var(--font-mono)" font-size="10.5" font-weight="600">${b.val.toFixed(2)}×</text>
+            <text x="${(156 + w).toFixed(1)}" y="${y + 15}" fill="${b.color}" font-family="var(--font-mono)" font-size="10.5" font-weight="600">${valStr}×</text>
           `;
         }).join('')}
-        <text x="148" y="224" fill="var(--diag-muted)" font-family="var(--font-sans)" font-size="10">${isIt ? 'Fonte: Luginbuhl, Boley & Davis (2014), JQSRT 139, Tabella 1 (LPS = 1.00×).' : 'Source: Luginbuhl, Boley & Davis (2014), JQSRT 139, Table 1 (LPS = 1.00×).'}</text>
+        <text x="148" y="224" fill="var(--diag-muted)" font-family="var(--font-sans)" font-size="10">${isIt ? 'Fonte: Luginbuhl, Boley & Davis (2014), JQSRT 139, Tabella 1 (LPS = 1,00×).' : 'Source: Luginbuhl, Boley & Davis (2014), JQSRT 139, Table 1 (LPS = 1.00×).'}</text>
       </svg>`;
     }
 
     function svgLedSpectraCompare(isIt) {
       return `
-      <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LED Emission Spectra Comparison">
+      <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${isIt ? 'Confronto tra spettri di emissione LED' : 'LED Emission Spectra Comparison'}">
         <g stroke="var(--diag-grid)" stroke-width="1">
           <line x1="58" y1="36" x2="646" y2="36"/>
           <line x1="58" y1="78" x2="646" y2="78"/>
           <line x1="58" y1="120" x2="646" y2="120"/>
           <line x1="58" y1="162" x2="646" y2="162"/>
         </g>
-        <!-- Starlight 500nm cutoff: x = 58 + (500-380)*(588/380) = 243.7 -->
         <line x1="244" y1="24" x2="244" y2="202" stroke="var(--coral)" stroke-width="1.4" stroke-dasharray="4 3"/>
         <text x="238" y="32" text-anchor="end" fill="var(--coral)" font-family="var(--font-mono)" font-size="9">${isIt ? 'LIMITE 500 nm' : '500 nm CUTOFF'}</text>
-
-        <!-- Target peak 595nm: x = 58 + 215*(588/380) = 390.7 -->
         <line x1="391" y1="24" x2="391" y2="202" stroke="var(--diag-muted)" stroke-width="1" stroke-dasharray="2 3"/>
         <text x="391" y="19" text-anchor="middle" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9">Lp1 ≈ 595 nm</text>
-
-        <!-- Axes -->
         <line x1="58" y1="26" x2="58" y2="202" stroke="var(--diag-axis)" stroke-width="1.2"/>
         <line x1="58" y1="202" x2="646" y2="202" stroke="var(--diag-axis)" stroke-width="1.2"/>
         <text x="58" y="218" text-anchor="middle" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">380</text>
@@ -3258,33 +3213,23 @@
         <text x="429" y="218" text-anchor="middle" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">620</text>
         <text x="522" y="218" text-anchor="middle" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">680</text>
         <text x="615" y="218" text-anchor="middle" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">740 nm</text>
-
-        <!-- LED 5000K (Sapphire) — Huge blue peak ~450nm (x=166) -->
         <path d="M110 202 C136 200, 152 108, 166 42 C178 42, 192 146, 214 154 C248 164, 272 78, 326 62 C384 52, 434 114, 492 162 C535 190, 578 200, 626 202" fill="var(--sapphire)" fill-opacity="0.10" stroke="var(--sapphire)" stroke-width="2.1"/>
-
-        <!-- 3000K CRI 70 + Amber C1 Filter (Brass) — Cuts cleanly < 500nm, peaks 596nm -->
         <path d="M210 202 C232 201, 250 184, 275 142 C314 82, 358 38, 392 38 C426 38, 464 116, 514 166 C552 194, 588 201, 636 202" fill="var(--brass)" fill-opacity="0.16" stroke="var(--brass)" stroke-width="2.4"/>
-
-        <!-- PC-Amber (Sage dashed) — Narrower amber peak ~596nm, zero blue -->
         <path d="M244 202 C272 200, 298 188, 322 148 C354 88, 376 42, 392 42 C408 42, 436 96, 474 154 C506 190, 542 200, 594 202" fill="none" stroke="var(--sage)" stroke-width="2" stroke-dasharray="5 3"/>
-
-        <!-- Legend -->
         <g font-family="var(--font-mono)" font-size="9">
           <line x1="78" y1="239" x2="100" y2="239" stroke="var(--sapphire)" stroke-width="2.1"/>
-          <text x="105" y="242" fill="var(--sapphire)">LED 5000K (${isIt ? 'non filtrato' : 'unfiltered'})</text>
-
-          <line x1="258" y1="239" x2="280" y2="239" stroke="var(--brass)" stroke-width="2.4"/>
-          <text x="285" y="242" fill="var(--brass)">3000K CRI 70 + C1</text>
-
-          <line x1="422" y1="239" x2="444" y2="239" stroke="var(--sage)" stroke-width="2" stroke-dasharray="5 3"/>
-          <text x="449" y="242" fill="var(--sage)">PC-Amber (NWL)</text>
+          <text x="105" y="242" fill="var(--sapphire)">LED 5000 K (${isIt ? 'non filtrato' : 'unfiltered'})</text>
+          <line x1="262" y1="239" x2="284" y2="239" stroke="var(--brass)" stroke-width="2.4"/>
+          <text x="289" y="242" fill="var(--brass)">3000 K CRI 70 + C1</text>
+          <line x1="432" y1="239" x2="454" y2="239" stroke="var(--sage)" stroke-width="2" stroke-dasharray="5 3"/>
+          <text x="459" y="242" fill="var(--sage)">PC-Amber (NWL)</text>
         </g>
       </svg>`;
     }
 
     function svgUvDegradation(isIt) {
       return `
-      <svg viewBox="0 0 680 226" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UV Aging Transmittance Loss 0h vs 2013h">
+      <svg viewBox="0 0 680 226" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${isIt ? 'Perdita di trasmittanza per invecchiamento UV da 0 a 2013 ore' : 'UV Aging Transmittance Loss 0h vs 2013h'}">
         <g stroke="var(--diag-grid)" stroke-width="1">
           <line x1="68" y1="40" x2="636" y2="40"/>
           <line x1="68" y1="80" x2="636" y2="80"/>
@@ -3293,37 +3238,26 @@
         </g>
         <line x1="68" y1="36" x2="68" y2="180" stroke="var(--diag-axis)" stroke-width="1.2"/>
         <line x1="68" y1="180" x2="636" y2="180" stroke="var(--diag-axis)" stroke-width="1.2"/>
-        <!-- Y scale: 60% to 100% -> 140px (3.5px per %) -->
         <text x="58" y="44" text-anchor="end" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">100%</text>
-        <text x="58" y="84" text-anchor="end" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">88.5%</text>
+        <text x="58" y="84" text-anchor="end" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">${isIt ? '88,5%' : '88.5%'}</text>
         <text x="58" y="124" text-anchor="end" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">77%</text>
-        <text x="58" y="164" text-anchor="end" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">65.5%</text>
-
-        <!-- Group 1: Transparent Lens C2 -->
-        <!-- 95.12% -> y = 40 + (100-95.12)*3.5 = 57.1, h = 122.9 -->
-        <!-- 87.94% -> y = 40 + (100-87.94)*3.5 = 82.2, h = 97.8 -->
+        <text x="58" y="164" text-anchor="end" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9.5">${isIt ? '65,5%' : '65.5%'}</text>
         <rect x="132" y="57.1" width="58" height="122.9" rx="2" fill="var(--sapphire)" opacity="0.9"/>
-        <text x="161" y="50" text-anchor="middle" fill="var(--sapphire)" font-family="var(--font-mono)" font-size="10.5" font-weight="600">95.12%</text>
+        <text x="161" y="50" text-anchor="middle" fill="var(--sapphire)" font-family="var(--font-mono)" font-size="10.5" font-weight="600">${isIt ? '95,12%' : '95.12%'}</text>
         <rect x="198" y="82.2" width="58" height="97.8" rx="2" fill="var(--sapphire)" opacity="0.48"/>
-        <text x="227" y="75" text-anchor="middle" fill="var(--sapphire)" font-family="var(--font-mono)" font-size="10.5" font-weight="600">87.94%</text>
-        <text x="194" y="198" text-anchor="middle" fill="var(--diag-text)" font-family="var(--font-mono)" font-size="10">${isIt ? 'Trasparente C2 (−7.18 pt)' : 'Transparent C2 (−7.18 pts)'}</text>
-        <text x="194" y="213" text-anchor="middle" fill="var(--coral)" font-family="var(--font-mono)" font-size="9">ΔCCT = −219 K (R² = 0.94)</text>
-
-        <!-- Group 2: Amber Filter Lens C1 -->
-        <!-- 75.78% -> y = 40 + (100-75.78)*3.5 = 124.8, h = 55.2 -->
-        <!-- 72.69% -> y = 40 + (100-72.69)*3.5 = 135.6, h = 44.4 -->
+        <text x="227" y="75" text-anchor="middle" fill="var(--sapphire)" font-family="var(--font-mono)" font-size="10.5" font-weight="600">${isIt ? '87,94%' : '87.94%'}</text>
+        <text x="194" y="198" text-anchor="middle" fill="var(--diag-text)" font-family="var(--font-mono)" font-size="10">${isIt ? 'Trasparente C2 (−7,18 pt)' : 'Transparent C2 (−7.18 pts)'}</text>
+        <text x="194" y="213" text-anchor="middle" fill="var(--coral)" font-family="var(--font-mono)" font-size="9">${isIt ? 'ΔCCT = −219 K (R² = 0,94)' : 'ΔCCT = −219 K (R² = 0.94)'}</text>
         <rect x="406" y="124.8" width="58" height="55.2" rx="2" fill="var(--brass)" opacity="0.92"/>
-        <text x="435" y="117" text-anchor="middle" fill="var(--brass)" font-family="var(--font-mono)" font-size="10.5" font-weight="600">75.78%</text>
+        <text x="435" y="117" text-anchor="middle" fill="var(--brass)" font-family="var(--font-mono)" font-size="10.5" font-weight="600">${isIt ? '75,78%' : '75.78%'}</text>
         <rect x="472" y="135.6" width="58" height="44.4" rx="2" fill="var(--brass)" opacity="0.48"/>
-        <text x="501" y="128" text-anchor="middle" fill="var(--brass)" font-family="var(--font-mono)" font-size="10.5" font-weight="600">72.69%</text>
-        <text x="468" y="198" text-anchor="middle" fill="var(--diag-text)" font-family="var(--font-mono)" font-size="10">${isIt ? 'Ambrata C1 (−3.09 pt)' : 'Amber Filter C1 (−3.09 pts)'}</text>
-        <text x="468" y="213" text-anchor="middle" fill="var(--sage)" font-family="var(--font-mono)" font-size="9">${isIt ? 'Range CCT: 46 K (stabile)' : 'CCT spread: 46 K (stable)'}</text>
-
-        <!-- Small Legend Top Right -->
-        <rect x="498" y="16" width="10" height="10" rx="1" fill="var(--ink)" opacity="0.85"/>
-        <text x="513" y="25" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9">0 h</text>
-        <rect x="546" y="16" width="10" height="10" rx="1" fill="var(--ink)" opacity="0.38"/>
-        <text x="561" y="25" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9">2013 h UVB-313</text>
+        <text x="501" y="128" text-anchor="middle" fill="var(--brass)" font-family="var(--font-mono)" font-size="10.5" font-weight="600">${isIt ? '72,69%' : '72.69%'}</text>
+        <text x="468" y="198" text-anchor="middle" fill="var(--diag-text)" font-family="var(--font-mono)" font-size="10">${isIt ? 'Ambrata C1 (−3,09 pt)' : 'Amber Filter C1 (−3.09 pts)'}</text>
+        <text x="468" y="213" text-anchor="middle" fill="var(--sage)" font-family="var(--font-mono)" font-size="9">${isIt ? 'Escursione CCT: 46 K (stabile)' : 'CCT spread: 46 K (stable)'}</text>
+        <rect x="488" y="16" width="10" height="10" rx="1" fill="var(--ink)" opacity="0.85"/>
+        <text x="503" y="25" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9">0 h</text>
+        <rect x="536" y="16" width="10" height="10" rx="1" fill="var(--ink)" opacity="0.38"/>
+        <text x="551" y="25" fill="var(--diag-muted)" font-family="var(--font-mono)" font-size="9">${isIt ? '2.013 ore UVB-313' : '2,013 h UVB-313'}</text>
       </svg>`;
     }
 
@@ -3340,7 +3274,7 @@
         en: {
           category: 'Science & Optics',
           title: 'Beyond White LEDs: Why Modern Streetlights Erase the Stars (and How to Redesign Light)',
-          subtitle: 'From the blue-light trap of photopic vs. scotopic vision to melatonin suppression, the Ley del Cielo, secondary amber filters, and UV polymer aging.',
+          subtitle: 'From the blue-light trap of photopic vs. scotopic vision to melatonin suppression, the Ley del Cielo, secondary amber filters, and UV photo-oxidative aging.',
           toc: [
             { id: 'led-paradox', label: '01 · The Energy-Saving Paradox' },
             { id: 'led-lumens', label: '02 · Photopic vs. Scotopic Vision' },
@@ -3355,7 +3289,7 @@
               Every astrophotographer has heard the same objection at least once: <em>"Sure, streetlights brighten the sky a bit—but the new white LEDs save electricity and help us see the road better!"</em> It sounds logical, until you look at the spectrum of light coming out of those fixtures.
             </p>
             <p>
-              According to the World Atlas of Artificial Night Sky Brightness (Falchi et al., 2016), more than <strong>80% of the world’s population</strong>—and over <strong>99% of Europeans and North Americans</strong>—now live under light-polluted skies. The shift from orange sodium lamps to cool white LEDs is accelerating that loss, not because LEDs emit more energy, but because of <em>which wavelengths</em> they emit.
+              According to the World Atlas of Artificial Night Sky Brightness (Falchi et al., 2016), more than <strong>80% of the world’s population</strong>—and over <strong>99% of the populations in the United States and Europe</strong>—now live under light-polluted skies. The shift from orange sodium lamps to white LEDs is accelerating that loss, not because LEDs emit more power, but because of <em>which wavelengths</em> they emit.
             </p>
 
             <h2 id="led-paradox">01 · Inside a White LED: The Blue-Spike Paradox</h2>
@@ -3365,7 +3299,7 @@
             <p>
               Once that light escapes into the atmosphere, physics multiplies the damage. Molecular <strong>Rayleigh scattering</strong> scales with wavelength as <em>&lambda;<sup>&minus;4</sup></em>: short blue wavelengths are scattered roughly <strong>an order of magnitude more efficiently</strong> than red light in the near field (Aubé et al., 2013), washing the dark sky dome in artificial glow.
             </p>
-            ${fig('images/LED/hps_vs_led_cielo.jpg', 'Visual comparison of visible star counts under High-Pressure Sodium (HPS, ~2,700 stars) versus broadband white LED skyglow (~1,900 stars). Note: credit the original graphic source in your final upload.', 'Skyglow Impact')}
+            ${fig('images/LED/hps_vs_led_cielo.jpg', 'Calibrated model of Flagstaff, Arizona (viewed from 10 km) comparing skyglow and visible stars under high-pressure sodium lighting (HPS, top, ~2,700 stars) versus 4100 K CCT LED lighting (bottom, ~1,900 stars). Image: C. B. Luginbuhl via <a href="https://en.wikipedia.org/wiki/Skyglow" target="_blank" rel="noopener noreferrer">Wikipedia / Wikimedia Commons</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>).', 'Fig. 1', ['images/LED/hps_vs_led_cielo.png', 'images/LED/hps_vs_led_cielo.webp'])}
 
             <h2 id="led-lumens">02 · The Lumen Illusion: Photopic vs. Scotopic Vision</h2>
             <p>
@@ -3375,13 +3309,13 @@
               Under a naturally dark, moonless night sky, luminance ranges from <strong>0.2 mcd/m<sup>2</sup></strong> (22.0 mag/arcsec<sup>2</sup> at the zenith) up to <strong>3 mcd/m<sup>2</sup></strong> in the brightest Milky Way knots. Even 1.5 km from downtown Flagstaff (~55,000 residents), Lowell Observatory measured <strong>1–2 mcd/m<sup>2</sup></strong> (Luginbuhl et al., 2014). Because the scotopic-to-mesopic transition sits around 10–30 mcd/m<sup>2</sup>, the human eye remains almost purely <strong>scotopic</strong>—governed by the <em>V'(&lambda;)</em> curve, strongly shifted toward blue-green.
             </p>
 
-            ${svgFig(svgSensitivityCurves(false), 'Comparison of human photopic V(λ) and scotopic V\'(λ) curves alongside the Melatonin Suppression Action Spectrum (MSAS) and Photosynthesis Action Spectrum (PAS). The blue LED spike (440–450 nm) lands right on top of biological peaks.', 'Fig. 1 · SVG')}
+            ${svgFig(svgSensitivityCurves(false), 'Comparison of human photopic V(λ) and scotopic V\'(λ) curves alongside the Melatonin Suppression Action Spectrum (MSAS) and Photosynthesis Action Spectrum (PAS). The blue LED spike (440–450 nm) lands right on top of biological peaks.', 'Fig. 2')}
 
             <p>
               When Luginbuhl, Boley, and Davis (2014) modeled six lamp spectra balanced to <strong>identical photopic lumen output</strong>, the visual sky brightness increase was dramatic:
             </p>
 
-            ${svgFig(svgScotopicBars(false), 'Overhead scotopic sky luminance relative to Low-Pressure Sodium (LPS = 1.00×) at 0.1 km from the source, equal lumen output (Luginbuhl et al., 2014).', 'Fig. 2 · SVG')}
+            ${svgFig(svgScotopicBars(false), 'Overhead scotopic sky luminance relative to Low-Pressure Sodium (LPS = 1.00×) at 0.1 km from the source, equal lumen output (Luginbuhl et al., 2014).', 'Fig. 3')}
 
             <div class="article-table-wrap">
               <table class="article-table">
@@ -3390,10 +3324,10 @@
                     <th>Distance</th>
                     <th>LPS</th>
                     <th>HPS</th>
-                    <th>FLED (3000K)</th>
-                    <th>LED 2400K</th>
-                    <th>MH 4100K</th>
-                    <th>LED 5100K</th>
+                    <th>FLED (3000 K)</th>
+                    <th>LED 2400 K</th>
+                    <th>MH 4100 K</th>
+                    <th>LED 5100 K</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -3431,7 +3365,7 @@
             <div class="article-callout info">
               <div class="article-callout-title">Why Simple Dimming Is Not Enough</div>
               <p>
-                Industry mesopic guidelines allow reducing road lighting levels by <strong>at most ~32%</strong> for cool blue-rich LEDs. That tiny trim cannot come close to offsetting a <strong>3× jump over HPS</strong> or an <strong>8× jump over LPS</strong> in visual night-sky brightness. Even 300 km away, where stronger blue extinction reduces radiance, cool white LEDs still look 3.78× brighter than LPS!
+                Industry mesopic guidelines allow reducing road lighting levels by <strong>at most ~32%</strong> for cool blue-rich LEDs. That modest trim cannot come close to offsetting a <strong>3× jump over HPS</strong> or an <strong>8.12× jump over LPS</strong> in visual night-sky brightness. Even 300 km away, where stronger blue extinction reduces radiance, cool white LEDs still appear 3.78× brighter than LPS.
               </p>
             </div>
 
@@ -3460,16 +3394,16 @@
               <li><strong>Primary peak placement:</strong> <em>L<sub>p1</sub></em> must sit near traditional sodium lamps at <strong>595 &plusmn; 10 nm</strong>.</li>
             </ol>
 
-            ${fig('images/LED/la_palma_lampioni.jpg', 'Two Starlight-adapted street luminaires on La Palma Island (Canary Islands): 2200 K LEDs with transparent lenses (left) versus amber blue-filtering secondary lenses (right). Source: Redrado-Salvatierra et al. (2025), LEUKOS, Fig. 1 (CC BY 4.0).', 'CC BY 4.0')}
+            ${fig('images/LED/la_palma_lampioni.jpg', 'Two Starlight-adapted street luminaires on La Palma Island (Canary Islands): 2200 K LEDs with transparent lenses (left) versus amber blue-filtering secondary lenses (right). Credit: Redrado-Salvatierra et al. (2025), <em>LEUKOS</em>, Fig. 1, <a href="https://doi.org/10.1080/15502724.2025.2569503" target="_blank" rel="noopener noreferrer">doi:10.1080/15502724.2025.2569503</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).', 'Fig. 4')}
 
             <h2 id="led-compare">05 · Three Industrial Strategies Compared (2025 Data)</h2>
             <p>
               Testing 24-LED arrays powered at constant current with three matching LEDIL secondary lens geometries (<strong>A</strong>: Type V symmetrical, <strong>B</strong>: Type I symmetrical, <strong>C</strong>: Type II/III asymmetrical), Redrado-Salvatierra et al. (2025) benchmarked three competing paradigms—while Aubé et al. (2013) provide historical context for ecological indices (MSI/IPI/SLI) and typical lm/W ratings.
             </p>
 
-            ${fig('images/LED/lampade_warmup.jpg', 'Laboratory warm-up rack showing the tested combinations of white, ultra-low-CCT, PC-Amber, and blue-filtered LED luminaires stabilized at 25 °C before goniophotometer testing. Source: Redrado-Salvatierra et al. (2025), LEUKOS, Fig. 3 (CC BY 4.0).', 'CC BY 4.0')}
+            ${fig('images/LED/lampade_warmup.jpg', 'Laboratory warm-up rack showing the tested combinations of white, ultra-low-CCT, PC-Amber, and blue-filtered LED luminaires stabilized at 25 °C before goniophotometer testing. Credit: Redrado-Salvatierra et al. (2025), <em>LEUKOS</em>, Fig. 3, <a href="https://doi.org/10.1080/15502724.2025.2569503" target="_blank" rel="noopener noreferrer">doi:10.1080/15502724.2025.2569503</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).', 'Fig. 5')}
 
-            ${svgFig(svgLedSpectraCompare(false), 'Schematic comparison of normalized visible spectra: unfiltered 5000K white LED (massive 450 nm peak) versus PC-Amber and 3000K CRI 70 paired with an amber C1 filtering lens (cleanly cutting below 500 nm).', 'Fig. 3 · SVG')}
+            ${svgFig(svgLedSpectraCompare(false), 'Schematic comparison of normalized visible spectra: unfiltered 5000 K white LED (massive 450 nm peak) versus PC-Amber and 3000 K CRI 70 paired with an amber C1 filtering lens (cleanly cutting below 500 nm).', 'Fig. 6')}
 
             <div class="article-table-wrap">
               <table class="article-table">
@@ -3490,7 +3424,7 @@
                     <td>0.010–0.012</td>
                     <td>41</td>
                     <td><span class="val-pass">PASS</span></td>
-                    <td>~35% less luminous flux vs. filtered 3000K; 53–59 lm/W (2013) &amp; high IPI (0.61–0.68) from red tail</td>
+                    <td>~35% less luminous flux vs. filtered 3000 K; 53–59 lm/W (Aubé 2013) &amp; high IPI (0.61–0.68) from red tail</td>
                   </tr>
                   <tr>
                     <td><strong>2200 K (CRI &gt; 70)</strong>, clear lens</td>
@@ -3498,7 +3432,7 @@
                     <td>0.095–0.174</td>
                     <td>73–74</td>
                     <td><span class="val-fail">FAIL</span></td>
-                    <td>+12% flux vs. filtered 3000K, but blue spike persists &amp; peak shifts too far red</td>
+                    <td>+12% flux vs. filtered 3000 K, but blue spike persists &amp; peak shifts too far red</td>
                   </tr>
                   <tr>
                     <td><strong>1800 K (CRI &gt; 70)</strong>, clear lens</td>
@@ -3506,7 +3440,7 @@
                     <td>0.062–0.065</td>
                     <td>72–73</td>
                     <td><span class="val-fail">FAIL</span></td>
-                    <td>−11% flux vs. filtered 3000K; still 3× above Starlight limit</td>
+                    <td>−11% flux vs. filtered 3000 K; still over 3× above Starlight limit</td>
                   </tr>
                   <tr>
                     <td><strong>3000 K (CRI &gt; 70) + Lens A1</strong></td>
@@ -3530,7 +3464,7 @@
                     <td><strong>0.018</strong></td>
                     <td>52</td>
                     <td><span class="val-pass">PASS</span></td>
-                    <td>Optimal balance: centered on 596 nm, high flux &amp; UV stability <em>(4000K+C1 also barely passes at 0.019, L<sub>p1</sub>=589 nm)</em></td>
+                    <td>Optimal balance: centered on 596 nm, high flux &amp; UV stability <em>(4000 K + C1 also barely passes at 0.019, L<sub>p1</sub> = 589 nm)</em></td>
                   </tr>
                 </tbody>
               </table>
@@ -3539,7 +3473,7 @@
             <div class="article-callout">
               <div class="article-callout-title">Beware High-CRI (&gt;90) Chips &amp; Lens Geometry</div>
               <p>
-                Notice how <strong>lens geometry itself changes the optical path length</strong> inside the absorbing polymer—explaining why Lens C1 cuts the 3000 K blue peak down to 0.018 while B1 stops at 0.054! Likewise, pairing amber filters with <strong>3000 K CRI &gt; 90</strong> LEDs drops their blue ratio from <strong>0.436–0.490 (unfiltered)</strong> down to <strong>0.040–0.125 (filtered)</strong>: dramatically better than bare white LEDs, yet still failing Starlight because the extra cyan emission engineered around 460–490 nm slips past the filter edge near 500 nm. <em>(Data note: in the original 2025 paper, Fig. 8’s internal graphic labels mistakenly say "Lens B1" for the unfiltered 2200K/1800K/PC-Amber curves, though the caption confirms they were tested without filters.)</em>
+                Notice how <strong>lens geometry itself changes the optical path length</strong> inside the absorbing polymer—explaining why Lens C1 cuts the 3000 K blue peak down to 0.018 while B1 stops at 0.054! Likewise, pairing amber filters with <strong>3000 K CRI &gt; 90</strong> LEDs drops their blue ratio from <strong>0.436–0.490 (unfiltered)</strong> down to <strong>0.040–0.125 (filtered)</strong>: dramatically better than bare white LEDs, yet still failing Starlight because the extra cyan emission engineered around 460–490 nm slips past the filter edge near 500 nm. <em>(Methodological note: in Redrado-Salvatierra et al. (2025), the internal graphic labels of Fig. 8 mistakenly print "Lens B1" on the unfiltered 2200 K / 1800 K / PC-Amber spectra, whereas the caption confirms they were tested without filters.)</em>
               </p>
             </div>
 
@@ -3548,20 +3482,20 @@
               Opponents of filtered lenses always point to their initial optical loss: brand-new transparent C2 lenses transmit <strong>95.12%</strong> of the LED flux versus <strong>75.78%</strong> for amber-tinted C1 lenses (a 19.34-point gap). To see what happens over real outdoor lifetimes, Redrado-Salvatierra et al. (2025) placed both lenses in an accelerated aging chamber (QUV, <strong>UVB-313 lamps</strong>) for <strong>2,013 hours</strong>.
             </p>
 
-            ${fig('images/LED/lenti_uv_degrado.jpg', 'Transparent (top) and amber blue-filtering (bottom) secondary lenses at 0 hours and after 2,013 hours of accelerated UVB-313 testing. Source: Redrado-Salvatierra et al. (2025), LEUKOS, Fig. 4 (CC BY 4.0).', 'CC BY 4.0')}
+            ${fig('images/LED/lenti_uv_degrado.jpg', 'Transparent (top) and amber blue-filtering (bottom) secondary lenses at 0 hours and after 2,013 hours of accelerated UVB-313 testing. Credit: Redrado-Salvatierra et al. (2025), <em>LEUKOS</em>, Fig. 4, cropped from original, <a href="https://doi.org/10.1080/15502724.2025.2569503" target="_blank" rel="noopener noreferrer">doi:10.1080/15502724.2025.2569503</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).', 'Fig. 7')}
 
-            ${svgFig(svgUvDegradation(false), 'Transmittance and CCT evolution after 2,013 hours of UVB-313 aging. The amber filtering additives protect the host polymer, cutting transmittance loss by more than half and locking CCT steady.', 'Fig. 4 · SVG')}
+            ${svgFig(svgUvDegradation(false), 'Transmittance and CCT evolution after 2,013 hours of UVB-313 aging. The amber filtering additives protect the host polymer, cutting transmittance loss by more than half and locking CCT steady.', 'Fig. 8')}
 
             <p>
-              The chemistry is wonderfully counterintuitive. The transparent polymer lost <strong>7.18 percentage points</strong> of transmittance (95.12% &rarr; 87.94%) and yellowed significantly, shifting CCT from <strong>3,147 K to 2,928 K</strong> (<strong>&Delta; = &minus;219 K</strong>—note the original paper’s prose contains a typo printing &minus;319 K). Meanwhile, the amber lens lost only <strong>3.09 points</strong> (75.78% &rarr; 72.69%) and held an essentially flat color temperature (total spread just <strong>46 K</strong>, between 2,146 K and 2,192 K, with no linear drift).
+              The chemistry is wonderfully counterintuitive. The transparent polymer lost <strong>7.18 percentage points</strong> of transmittance (95.12% &rarr; 87.94%) and yellowed significantly, shifting color temperature (CCT) from <strong>3,147 K to 2,928 K</strong> (<strong>&Delta; = &minus;219 K</strong>; note the original paper’s prose contains a subtraction typo printing &minus;319 K). Meanwhile, the amber lens lost only <strong>3.09 points</strong> (75.78% &rarr; 72.69%) and held an essentially flat color temperature (total spread just <strong>46 K</strong>, between 2,146 K and 2,192 K, with no linear drift).
             </p>
             <p>
-              Why? Because the optical filter additives act as <strong>built-in photo-chemical stabilizers</strong>—literally sunscreen for the lens—absorbing high-energy UV and blue photons before they can trigger photo-oxidative chain scission and yellowing. Over 2,013 hours, the transmittance gap shrinks from 19.34 to 15.25 percentage points, partially compensating for the filter’s initial cost while preserving spectral compliance.
+              Why? Because the optical filter additives act as <strong>built-in photo-chemical stabilizers</strong>—literally sunscreen for the polymer—absorbing high-energy UV and blue photons before they can trigger photo-oxidative chain scission and yellowing. Over 2,013 hours, the transmittance gap shrinks from 19.34 to 15.25 percentage points, partially compensating for the filter’s initial cost while preserving spectral compliance.
             </p>
 
             <h2 id="led-sources">07 · Conclusions, Nanophotonics &amp; Bridge to Astrophotography</h2>
             <p>
-              What does this mean in practice? For municipalities and homeowners alike, the smartest rule is simple: <strong>fully shielded fixtures pointing down, dimmed to what is actually needed, warm spectra (&le;2700–3000 K), and zero stray blue in sensitive areas</strong>. And remember—even if current commercial "amber" lenses rely on bulk-tinted polymers, true <strong>nanophotonics</strong> (multilayer dielectric coatings, quantum-dot phosphors, and metasurfaces) represents the next frontier for ultra-efficient, zero-blue outdoor lighting.
+              What does this mean in practice? For municipalities and homeowners alike, the smartest rule is simple: <strong>fully shielded fixtures pointing down, dimmed to what is actually needed, warm spectra (&le; 2700–3000 K), and zero stray blue in sensitive areas</strong>. And remember—even if current commercial "amber" lenses rely on bulk-tinted polymers, true <strong>nanophotonics</strong> (multilayer dielectric coatings, quantum-dot phosphors, and metasurfaces) represents the next frontier for ultra-efficient, zero-blue outdoor lighting.
             </p>
             <p>
               What about the skies where those white LEDs are <em>already</em> glowing overhead? That’s where the second half of this scientific diptych takes over: read <a href="#articles/photonic-crystal-filters" onclick="event.preventDefault(); openArticleFromProse('photonic-crystal-filters')"><strong>#05 · Inside a Narrowband Filter: Photonic Crystals &amp; Fast Optics &rarr;</strong></a> to see how astrophotographers use nanoscale interference stacks to block streetlight photons and rescue nebulae like my <a href="#gallery/ngc7635" onclick="event.preventDefault(); openProjectModal('ngc7635')">Bubble Nebula (NGC 7635)</a>.
@@ -3578,14 +3512,15 @@
                 SLI = &int;<sub>380</sub><sup>730</sup> &Phi;<sub>n(lamp)</sub>(&lambda;) V'(&lambda;) d&lambda; &nbsp;&divide;&nbsp; &int;<sub>380</sub><sup>730</sup> &Phi;<sub>n(D65)</sub>(&lambda;) V'(&lambda;) d&lambda;
               </div>
               <p style="font-size:0.86rem; margin-bottom:0;">
-                Reference values from Aubé et al. (2013) Table 2 (direct light): <strong>LPS</strong> (MSI 0.017, IPI 0.380, SLI 0.088), <strong>HPS</strong> (0.118, 0.509, 0.231), <strong>PC-Amber</strong> (0.043–0.046, 0.610–0.682, 0.154–0.170), <strong>LED 2700K Filtered</strong> (0.077, 0.443, 0.230), <strong>LED 5000K</strong> (0.542, 0.636, 0.617).
+                Reference values from Aubé et al. (2013) Table 2 (direct light): <strong>LPS</strong> (MSI 0.017, IPI 0.380, SLI 0.088), <strong>HPS</strong> (0.118, 0.509, 0.231), <strong>PC-Amber</strong> (0.043–0.046, 0.610–0.682, 0.154–0.170), <strong>LED 2700 K Filtered</strong> (0.077, 0.443, 0.230), <strong>LED 5000 K</strong> (0.542, 0.636, 0.617).
               </p>
             </details>
 
             <h3>References &amp; Sources</h3>
             <ul class="article-ref-list">
-              <li><strong>Redrado-Salvatierra, G. M., Gago-Calderon, A., Navarrete-deGalvez, E., &amp; Andres-Diaz, J. R. (2025).</strong> <em>Technical Comparison of Very Low CCT White PC LEDs, PC-Amber LEDs, and White PC LEDs with Blue Filters Secondary Lenses Luminaires to Meet Regulatory Standards on Light Pollution.</em> LEUKOS. <a href="https://doi.org/10.1080/15502724.2025.2569503" target="_blank" rel="noopener noreferrer">doi:10.1080/15502724.2025.2569503 &nearr;</a></li>
+              <li><strong>Redrado-Salvatierra, G. M., Gago-Calderon, A., Navarrete-deGalvez, E., &amp; Andres-Diaz, J. R. (2025).</strong> <em>Technical Comparison of Very Low CCT White PC LEDs, PC-Amber LEDs, and White PC LEDs with Blue Filters Secondary Lenses Luminaires to Meet Regulatory Standards on Light Pollution.</em> LEUKOS. <a href="https://doi.org/10.1080/15502724.2025.2569503" target="_blank" rel="noopener noreferrer">doi:10.1080/15502724.2025.2569503 &nearr;</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>)</li>
               <li><strong>Luginbuhl, C. B., Boley, P. A., &amp; Davis, D. R. (2014).</strong> <em>The impact of light source spectral power distribution on sky glow.</em> J. Quant. Spectrosc. Radiat. Transf., 139, 21–26. <a href="https://doi.org/10.1016/j.jqsrt.2013.12.004" target="_blank" rel="noopener noreferrer">doi:10.1016/j.jqsrt.2013.12.004 &nearr;</a></li>
+              <li><strong>Luginbuhl, C. B. (2016).</strong> <em>Sky glow and stars visible with HPS vs. 4100 K CCT LED lighting (Flagstaff, AZ, 10 km model).</em> <a href="https://en.wikipedia.org/wiki/Skyglow" target="_blank" rel="noopener noreferrer">Wikipedia — Skyglow &nearr;</a> / Wikimedia Commons (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>).</li>
               <li><strong>Aubé, M., Roby, J., &amp; Kocifaj, M. (2013).</strong> <em>Evaluating Potential Spectral Impacts of Various Artificial Lights on Melatonin Suppression, Photosynthesis, and Star Visibility.</em> PLoS ONE, 8(7): e67798. <a href="https://doi.org/10.1371/journal.pone.0067798" target="_blank" rel="noopener noreferrer">doi:10.1371/journal.pone.0067798 &nearr;</a></li>
               <li><strong>Falchi, F. et al. (2016).</strong> <em>The new world atlas of artificial night sky brightness.</em> Science Advances, 2(6): e1600377. <a href="https://doi.org/10.1126/sciadv.1600377" target="_blank" rel="noopener noreferrer">doi:10.1126/sciadv.1600377 &nearr;</a></li>
             </ul>
@@ -3594,7 +3529,7 @@
         it: {
           category: 'Scienza & Ottica',
           title: 'Oltre i LED bianchi: perché i lampioni moderni cancellano le stelle (e come riprogettare la luce)',
-          subtitle: 'Dalla trappola dei lumen tra visione fotopica e scotopica alla melatonina, la Ley del Cielo, le lenti ambrate filtranti e il degrado foto-ossidativo ai raggi UV.',
+          subtitle: 'Dalla trappola dei lumen tra visione fotopica e scotopica alla melatonina, la Ley del Cielo, le lenti ambrate filtranti e l’invecchiamento foto-ossidativo ai raggi UV.',
           toc: [
             { id: 'led-paradox', label: '01 · Il Paradosso del Risparmio' },
             { id: 'led-lumens', label: '02 · Visione Fotopica vs Scotopica' },
@@ -3609,7 +3544,7 @@
               Ogni astrofilo si è sentito ripetere almeno una volta la stessa obiezione: <em>«Sì, i lampioni illuminano un po’ il cielo, ma i nuovi LED bianchi fanno risparmiare energia e fanno vedere meglio la strada!»</em> Sembra un ragionamento impeccabile — finché non si guarda dentro lo spettro della luce che esce da quei lampioni.
             </p>
             <p>
-              Secondo l’atlante mondiale della brillanza artificiale del cielo notturno (Falchi et al., 2016), oltre l’<strong>80% della popolazione mondiale</strong> e più del <strong>99% degli Europei e Statunitensi</strong> vivono sotto cieli inquinati dalla luce artificiale. Il passaggio dal sodio arancione ai LED bianchi freddi sta accelerando questo fenomeno non per la potenza installata, ma per <em>quali lunghezze d’onda</em> vengono emesse.
+              Secondo l’atlante mondiale della brillanza artificiale del cielo notturno (Falchi et al., 2016), oltre l’<strong>80% della popolazione mondiale</strong> e oltre il <strong>99% della popolazione di Stati Uniti ed Europa</strong> vivono sotto cieli inquinati dalla luce artificiale. Il passaggio dal sodio arancione ai LED bianchi sta accelerando questo fenomeno non per la potenza installata, ma per <em>quali lunghezze d’onda</em> vengono emesse.
             </p>
 
             <h2 id="led-paradox">01 · Dentro un LED bianco: il paradosso del picco blu</h2>
@@ -3617,9 +3552,9 @@
               I LED bianchi commerciali (WLED) non emettono luce bianca direttamente. Combinano un chip a semiconduttore quasi monocromatico che emette luce blu intensa tra <strong>440 e 480 nm</strong> con uno strato di fosfori gialli (come lo <strong>YAG</strong>). Poiché la conversione dei fotoni non è mai completa, nello spettro sopravvive sempre un <strong>picco blu residuo attorno a 440–450 nm</strong>.
             </p>
             <p>
-              Quando questa luce raggiunge l’atmosfera, la fisica moltiplica il problema: per lo <strong>scattering di Rayleigh</strong> (che scala come <em>&lambda;<sup>&minus;4</sup></em>), nel campo vicino le radiazioni blu vengono diffuse dalle molecole d’aria circa <strong>dieci volte più efficacemente</strong> della luce rossa (Aubé et al., 2013), creando la cupola lattiginosa che cancella la Via Lattea.
+              Quando questa luce raggiunge l’atmosfera, la fisica moltiplica il problema: per lo <strong>scattering di Rayleigh</strong> (che scala come <em>&lambda;<sup>&minus;4</sup></em>), nel campo vicino le radiazioni blu vengono diffuse dalle molecole d’aria circa <strong>un ordine di grandezza più efficacemente</strong> della luce rossa (Aubé et al., 2013), creando la cupola lattiginosa che cancella la Via Lattea.
             </p>
-            ${fig('images/LED/hps_vs_led_cielo.jpg', 'Confronto visivo tra il numero di stelle visibili sotto lampade al sodio ad alta pressione (HPS, ~2.700 stelle) e LED bianchi a largo spettro (~1.900 stelle).', 'Impatto Skyglow')}
+            ${fig('images/LED/hps_vs_led_cielo.jpg', 'Modello calibrato di Flagstaff, Arizona (vista da 10 km) che confronta il bagliore atmosferico e le stelle visibili sotto lampade al sodio ad alta pressione (HPS, in alto, ~2.700 stelle) rispetto a LED bianchi a 4100 K (in basso, ~1.900 stelle). Immagine: C. B. Luginbuhl via <a href="https://en.wikipedia.org/wiki/Skyglow" target="_blank" rel="noopener noreferrer">Wikipedia / Wikimedia Commons</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>).', 'Fig. 1', ['images/LED/hps_vs_led_cielo.png', 'images/LED/hps_vs_led_cielo.webp'])}
 
             <h2 id="led-lumens">02 · L’inganno dei lumen: visione fotopica vs scotopica</h2>
             <p>
@@ -3629,13 +3564,13 @@
               Sotto un cielo naturalmente buio senza Luna, invece, la luminanza varia tra <strong>0,2 mcd/m<sup>2</sup></strong> (22,0 mag/arcsec<sup>2</sup> allo zenit) e <strong>3 mcd/m<sup>2</sup></strong> nella Via Lattea più brillante. Persino a 1,5 km dal centro di Flagstaff (~55.000 abitanti), il Lowell Observatory ha misurato <strong>1–2 mcd/m<sup>2</sup></strong> (Luginbuhl et al., 2014). Poiché la transizione scotopica-mesopica avviene solo attorno a 10–30 mcd/m<sup>2</sup>, l’occhio umano che osserva il cielo notturno lavora quasi interamente in regime <strong>scotopico</strong>, guidato dalla curva <em>V'(&lambda;)</em> spostata verso il blu-verde.
             </p>
 
-            ${svgFig(svgSensitivityCurves(true), 'Confronto tra curve fotopica V(λ) e scotopica V\'(λ), spettro d’azione di soppressione della melatonina (MSAS) e fotosintesi (PAS). Il picco dei LED blu (440–450 nm) cade esattamente sui picchi biologici.', 'Fig. 1 · SVG')}
+            ${svgFig(svgSensitivityCurves(true), 'Confronto tra curve fotopica V(λ) e scotopica V\'(λ), spettro d’azione di soppressione della melatonina (MSAS) e fotosintesi (PAS). Il picco dei LED blu (440–450 nm) cade esattamente sui picchi biologici.', 'Fig. 2')}
 
             <p>
               Simulando sei tipi di lampade bilanciate a <strong>parità esatta di lumen fotopici</strong>, Luginbuhl, Boley e Davis (2014) hanno quantificato quanto appare realmente più luminoso il cielo:
             </p>
 
-            ${svgFig(svgScotopicBars(true), 'Rapporto di luminanza scotopica allo zenit rispetto al sodio a bassa pressione (LPS = 1.00×) a 0,1 km dalla sorgente, a parità di lumen (Luginbuhl et al., 2014).', 'Fig. 2 · SVG')}
+            ${svgFig(svgScotopicBars(true), 'Rapporto di luminanza scotopica allo zenit rispetto al sodio a bassa pressione (LPS = 1,00×) a 0,1 km dalla sorgente, a parità di lumen (Luginbuhl et al., 2014).', 'Fig. 3')}
 
             <div class="article-table-wrap">
               <table class="article-table">
@@ -3644,10 +3579,10 @@
                     <th>Distanza</th>
                     <th>LPS</th>
                     <th>HPS</th>
-                    <th>FLED (3000K)</th>
-                    <th>LED 2400K</th>
-                    <th>MH 4100K</th>
-                    <th>LED 5100K</th>
+                    <th>FLED (3000 K)</th>
+                    <th>LED 2400 K</th>
+                    <th>MH 4100 K</th>
+                    <th>LED 5100 K</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -3685,7 +3620,7 @@
             <div class="article-callout info">
               <div class="article-callout-title">Perché abbassare solo la potenza non basta</div>
               <p>
-                Anche applicando il massimo <em>dimming</em> mesopico consentito dalla letteratura illuminotecnica (<strong>~32% di riduzione</strong> per i LED ricchi di blu), non si compensa minimamente un aumento visivo di <strong>oltre 3× rispetto alle HPS</strong> e di <strong>8,12× rispetto alle LPS</strong>. Persino a 300 km di distanza il bagliore di un LED 5100 K resta quasi 4 volte più luminoso del sodio a bassa pressione.
+                Anche applicando il massimo <em>dimming</em> mesopico consentito dalla letteratura illuminotecnica (<strong>~32% di riduzione</strong> per i LED ricchi di blu), non si compensa minimamente un aumento visivo di <strong>oltre 3× rispetto alle HPS</strong> e di <strong>8,12× rispetto alle LPS</strong>. Persino a 300 km di distanza, dove la maggiore estinzione del blu riduce la radianza, il bagliore di un LED 5100 K appare ancora 3,78× più luminoso rispetto alle LPS.
               </p>
             </div>
 
@@ -3694,11 +3629,11 @@
               Lo stesso picco blu tra 440 e 450 nm colpisce contemporaneamente due meccanismi biologici fondamentali:
             </p>
             <ul>
-              <li><strong>Soppressione della melatonina (MSAS):</strong> il fotorecettore non visivo basato sulla <em>melanopsina</em> inibisce di notte la secrezione pineale della melatonina. Nel modello a due curve lognormali di Aubé et al. (2013), il massimo cade a <strong>&lambda;<sub>max</sub> &approx; 445 nm</strong> — sovrapposto al picco dei LED bianchi.</li>
+              <li><strong>Soppressione della melatonina (MSAS):</strong> un fotorecettore retinico non visivo basato sulla <em>melanopsina</em> regola il ritmo circadiano e inibisce di notte la secrezione pineale della melatonina. Nel fit a due curve lognormali di Aubé et al. (2013), il massimo cade a <strong>&lambda;<sub>max</sub> &approx; 445 nm</strong> — praticamente sovrapposto al picco dei LED blu.</li>
               <li><strong>Fotosintesi indotta (PAS):</strong> le clorofille assorbono principalmente nel blu (<strong>~450 nm</strong>) e nel rosso (<strong>~660 nm</strong>). La luce artificiale notturna altera la fisiologia vegetale e la perdita stagionale delle foglie.</li>
             </ul>
             <p>
-              Per separare la <em>forma dello spettro</em> dall’intensità luminosa, Aubé, Roby e Kocifaj (2013) hanno introdotto tre indici normalizzati a parità di lumen rispetto alla luce solare di mezzogiorno (<strong>CIE D65 = 1,00</strong>): <strong>MSI</strong> (melatonina), <strong>IPI</strong> (fotosintesi) e <strong>SLI</strong> (visibilità delle stelle). Per valutare l’impatto reale di un impianto, ciascun indice va moltiplicato per il suo illuminamento.
+              Per separare la <em>forma dello spettro</em> dall’intensità luminosa, Aubé, Roby e Kocifaj (2013) hanno introdotto tre indici adimensionali normalizzati a parità di lumen rispetto alla luce solare di mezzogiorno (<strong>CIE D65 = 1,00</strong>): <strong>MSI</strong> (Indice di Soppressione della Melatonina), <strong>IPI</strong> (Indice di Fotosintesi Indotta) e <strong>SLI</strong> (Indice di Luce Stellare). Per valutare l’impatto reale di un impianto, ciascun indice va moltiplicato per il suo illuminamento.
             </p>
 
             <h2 id="led-laws">04 · Normative all’avanguardia: dalla Lombardia alle Canarie</h2>
@@ -3714,16 +3649,16 @@
               <li><strong>Centratura del picco principale:</strong> <em>L<sub>p1</sub></em> deve restare vicino alle storiche lampade HPS, a <strong>595 &plusmn; 10 nm</strong>.</li>
             </ol>
 
-            ${fig('images/LED/la_palma_lampioni.jpg', 'Due lampioni adeguati alle norme Starlight sull’isola di La Palma (Canarie): LED a 2200 K con lente trasparente (sinistra) e lenti secondarie ambrate filtranti (destra). Fonte: Redrado-Salvatierra et al. (2025), LEUKOS, Fig. 1 (CC BY 4.0).', 'CC BY 4.0')}
+            ${fig('images/LED/la_palma_lampioni.jpg', 'Due lampioni adeguati alle norme Starlight sull’isola di La Palma (Isole Canarie): LED a 2200 K con lente trasparente (sinistra) e lenti secondarie ambrate filtranti (destra). Crediti: Redrado-Salvatierra et al. (2025), <em>LEUKOS</em>, Fig. 1, <a href="https://doi.org/10.1080/15502724.2025.2569503" target="_blank" rel="noopener noreferrer">doi:10.1080/15502724.2025.2569503</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).', 'Fig. 4')}
 
             <h2 id="led-compare">05 · Tre strategie industriali a confronto (dati 2025)</h2>
             <p>
               Testando matrici da 24 LED alimentate a corrente costante con tre geometrie di lenti secondarie LEDIL (<strong>A</strong>: simmetrica Type V, <strong>B</strong>: simmetrica Type I, <strong>C</strong>: asimmetrica Type II/III), Redrado-Salvatierra et al. (2025) hanno messo a confronto diretto le tre filosofie oggi sul mercato — affiancate agli indici ecologici ed efficienze tipiche in lm/W ricavati da Aubé et al. (2013).
             </p>
 
-            ${fig('images/LED/lampade_warmup.jpg', 'Fase di stabilizzazione termica in laboratorio a 25 °C delle diverse combinazioni di LED bianchi, ultra-caldi, PC-Amber e lenti filtranti prima delle misure al goniofotometro. Fonte: Redrado-Salvatierra et al. (2025), LEUKOS, Fig. 3 (CC BY 4.0).', 'CC BY 4.0')}
+            ${fig('images/LED/lampade_warmup.jpg', 'Fase di stabilizzazione termica in laboratorio a 25 °C delle diverse combinazioni di LED bianchi, ultra-caldi, PC-Amber e lenti filtranti prima delle misure al goniofotometro. Crediti: Redrado-Salvatierra et al. (2025), <em>LEUKOS</em>, Fig. 3, <a href="https://doi.org/10.1080/15502724.2025.2569503" target="_blank" rel="noopener noreferrer">doi:10.1080/15502724.2025.2569503</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).', 'Fig. 5')}
 
-            ${svgFig(svgLedSpectraCompare(true), 'Confronto schematico tra spettri normalizzati: LED bianco 5000K non filtrato (enorme picco a 450 nm) contro PC-Amber e LED 3000K CRI 70 con lente ambrata C1 (taglio netto sotto 500 nm).', 'Fig. 3 · SVG')}
+            ${svgFig(svgLedSpectraCompare(true), 'Confronto schematico tra spettri normalizzati: LED bianco 5000 K non filtrato (enorme picco a 450 nm) contro PC-Amber e LED 3000 K CRI 70 con lente ambrata C1 (taglio netto sotto 500 nm).', 'Fig. 6')}
 
             <div class="article-table-wrap">
               <table class="article-table">
@@ -3744,7 +3679,7 @@
                     <td>0,010–0,012</td>
                     <td>41</td>
                     <td><span class="val-pass">PROMOSSO</span></td>
-                    <td>Circa 35% di flusso in meno rispetto ai 3000K filtrati; 53–59 lm/W (2013) e IPI alto (0,61–0,68) per la coda rossa</td>
+                    <td>Circa 35% di flusso in meno rispetto ai 3000 K filtrati; 53–59 lm/W (Aubé 2013) e IPI alto (0,61–0,68) per la coda rossa</td>
                   </tr>
                   <tr>
                     <td><strong>2200 K (CRI &gt; 70)</strong>, lente chiara</td>
@@ -3752,7 +3687,7 @@
                     <td>0,095–0,174</td>
                     <td>73–74</td>
                     <td><span class="val-fail">BOCCIATO</span></td>
-                    <td>+12% flusso vs 3000K filtrati, ma il picco blu sopravvive e <em>L<sub>p1</sub></em> scivola troppo nel rosso</td>
+                    <td>+12% flusso vs 3000 K filtrati, ma il picco blu sopravvive e <em>L<sub>p1</sub></em> scivola troppo nel rosso</td>
                   </tr>
                   <tr>
                     <td><strong>1800 K (CRI &gt; 70)</strong>, lente chiara</td>
@@ -3760,7 +3695,7 @@
                     <td>0,062–0,065</td>
                     <td>72–73</td>
                     <td><span class="val-fail">BOCCIATO</span></td>
-                    <td>−11% flusso vs 3000K filtrati; ancora oltre il triplo del limite Starlight</td>
+                    <td>−11% flusso vs 3000 K filtrati; ancora oltre il triplo del limite Starlight</td>
                   </tr>
                   <tr>
                     <td><strong>3000 K (CRI &gt; 70) + Lente A1</strong></td>
@@ -3768,7 +3703,7 @@
                     <td>0,022</td>
                     <td>54</td>
                     <td><span class="val-warn">AL LIMITE</span></td>
-                    <td>Lente simmetrica Type V: manca la soglia 0,020 per appena 0,002</td>
+                    <td>Lente simmetrica Type V: supera la soglia di 0,020 per appena 0,002</td>
                   </tr>
                   <tr>
                     <td><strong>3000 K (CRI &gt; 70) + Lente B1</strong></td>
@@ -3784,7 +3719,7 @@
                     <td><strong>0,018</strong></td>
                     <td>52</td>
                     <td><span class="val-pass">PROMOSSO</span></td>
-                    <td>Compromesso ottimale: centrato a 596 nm, alta resa e stabilità UV <em>(anche 4000K+C1 passa al pelo a 0,019, L<sub>p1</sub>=589 nm)</em></td>
+                    <td>Compromesso ottimale: centrato a 596 nm, alta resa e stabilità UV <em>(anche 4000 K + C1 passa al pelo a 0,019, L<sub>p1</sub> = 589 nm)</em></td>
                   </tr>
                 </tbody>
               </table>
@@ -3793,7 +3728,7 @@
             <div class="article-callout">
               <div class="article-callout-title">Attenzione all’alto CRI (&gt;90) e alla geometria della lente</div>
               <p>
-                È affascinante notare come <strong>la forma stessa della lente</strong> cambi il cammino ottico nel polimero assorbente: ecco perché la C1 porta il 3000 K a 0,018 mentre la B1 si ferma a 0,054! Allo stesso modo, abbinare le lenti ambrate a chip <strong>3000 K ad alto CRI (&gt; 90)</strong> fa crollare il rapporto blu da <strong>0,436–0,490 (non filtrato)</strong> a <strong>0,040–0,125 (filtrato)</strong>: un netto miglioramento, ma ancora sopra la soglia Starlight per via della coda ciano attorno a 460–490 nm. <em>(Nota metodologica: nella Fig. 8 del paper originale un refuso stampa "Lens B1" sui grafici 2200K/1800K/PC-Amber, ma la didascalia chiarisce che erano lenti prive di filtro.)</em>
+                È affascinante notare come <strong>la forma stessa della lente</strong> cambi il cammino ottico nel polimero assorbente: ecco perché la C1 porta il 3000 K a 0,018 mentre la B1 si ferma a 0,054! Allo stesso modo, abbinare le lenti ambrate a chip <strong>3000 K ad alto CRI (&gt; 90)</strong> fa crollare il rapporto blu da <strong>0,436–0,490 (non filtrato)</strong> a <strong>0,040–0,125 (filtrato)</strong>: un netto miglioramento rispetto ai LED bianchi nudi, ma ancora sopra la soglia Starlight per via della coda ciano attorno a 460–490 nm. <em>(Nota metodologica: in Redrado-Salvatierra et al. (2025) un refuso interno nella Fig. 8 stampa "Lens B1" sugli spettri 2200 K / 1800 K / PC-Amber, ma la didascalia conferma che erano lenti prive di filtro.)</em>
               </p>
             </div>
 
@@ -3802,23 +3737,23 @@
               La principale critica alle lenti filtranti riguarda il calo di trasmittanza iniziale: da nuove, le lenti trasparenti C2 trasmettono il <strong>95,12%</strong> contro il <strong>75,78%</strong> delle ambrate C1 (un divario di 19,34 punti). Per misurarne l’evoluzione reale all’aperto, gli autori hanno sottoposto entrambi i polimeri a <strong>2.013 ore</strong> di invecchiamento accelerato in camera QUV con lampade <strong>UVB-313</strong>.
             </p>
 
-            ${fig('images/LED/lenti_uv_degrado.jpg', 'Lenti secondarie trasparenti (sopra) e ambrate filtranti (sotto) a 0 ore e dopo 2.013 ore di esposizione accelerata UVB-313. Fonte: Redrado-Salvatierra et al. (2025), LEUKOS, Fig. 4 (CC BY 4.0).', 'CC BY 4.0')}
+            ${fig('images/LED/lenti_uv_degrado.jpg', 'Lenti secondarie trasparenti (sopra) e ambrate filtranti (sotto) a 0 ore e dopo 2.013 ore di esposizione accelerata UVB-313. Crediti: Redrado-Salvatierra et al. (2025), <em>LEUKOS</em>, Fig. 4, ritagliata dall’originale, <a href="https://doi.org/10.1080/15502724.2025.2569503" target="_blank" rel="noopener noreferrer">doi:10.1080/15502724.2025.2569503</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).', 'Fig. 7')}
 
-            ${svgFig(svgUvDegradation(true), 'Andamento della trasmittanza e della temperatura di colore (CCT) dopo 2.013 ore di test UVB-313. Gli additivi filtranti proteggono il polimero, dimezzando la perdita ottica.', 'Fig. 4 · SVG')}
+            ${svgFig(svgUvDegradation(true), 'Andamento della trasmittanza e della temperatura di colore (CCT) dopo 2.013 ore di test UVB-313. Gli additivi filtranti proteggono il polimero, dimezzando la perdita ottica e stabilizzando la CCT.', 'Fig. 8')}
 
             <p>
-              Il risultato è chimicamente controintuitivo e bellissimo. La lente trasparente perde <strong>7,18 punti percentuali</strong> di trasmittanza (95,12% &rarr; 87,94%) e ingiallisce spostando la CCT da <strong>3.147 K a 2.928 K</strong> (<strong>&Delta; = &minus;219 K</strong>; correggendo il refuso di sottrazione &minus;319 K presente nel testo originale). La lente ambrata perde invece solo <strong>3,09 punti</strong> (75,78% &rarr; 72,69%) e mantiene una CCT stabilissima (escursione complessiva di appena <strong>46 K</strong> tra 2.146 K e 2.192 K, senza deriva lineare).
+              Il risultato è chimicamente controintuitivo e bellissimo. La lente trasparente perde <strong>7,18 punti percentuali</strong> di trasmittanza (95,12% &rarr; 87,94%) e ingiallisce spostando la temperatura di colore (CCT) da <strong>3.147 K a 2.928 K</strong> (<strong>&Delta; = &minus;219 K</strong>; correggendo il refuso di sottrazione &minus;319 K presente nel testo originale). La lente ambrata perde invece solo <strong>3,09 punti</strong> (75,78% &rarr; 72,69%) e mantiene una CCT stabilissima (escursione complessiva di appena <strong>46 K</strong> tra 2.146 K e 2.192 K, senza deriva lineare).
             </p>
             <p>
-              Il motivo? Gli additivi filtranti funzionano come <strong>stabilizzanti foto-chimici integrati</strong> — una vera crema solare per il polimero — assorbendo i fotoni UV e blu più energetici prima che spezzino le catene plastiche per foto-ossidazione. Nel lungo periodo il divario di efficienza si riduce da 19,34 a 15,25 punti percentuali, compensando parzialmente il costo ottico iniziale.
+              Il motivo? Gli additivi filtranti funzionano come <strong>stabilizzanti foto-chimici integrati</strong> — una vera crema solare per il polimero — assorbendo i fotoni UV e blu più energetici prima che spezzino le catene plastiche per foto-ossidazione. Nel lungo periodo il divario di efficienza si riduce da 19,34 a 15,25 punti percentuali, compensando parzialmente il costo ottico iniziale e preservando la conformità spettrale.
             </p>
 
             <h2 id="led-sources">07 · Conclusioni, nanofotonica e ponte verso l’astrofotografia</h2>
             <p>
-              Per amministrazioni e privati la regola d’oro resta semplice: <strong>luci schermate verso il basso, intensità calibrata al minimo necessario e spettri caldi (&le;2700–3000 K) privi di blu inutile</strong>. E anche se oggi la mitigazione commerciale si affida soprattutto a lenti in polimero additivato in massa, la vera <strong>nanofotonica</strong> (coating interferenziali multistrato, fosfori a punti quantici e metasuperfici) rappresenta la prossima frontiera dell’illuminazione sostenibile.
+              Per amministrazioni e privati la regola d’oro resta semplice: <strong>luci completamente schermate verso il basso, intensità calibrata al minimo necessario e spettri caldi (&le; 2700–3000 K) privi di blu inutile nelle aree sensibili</strong>. E anche se oggi la mitigazione commerciale si affida soprattutto a lenti in polimero additivato in massa, la vera <strong>nanofotonica</strong> (coating interferenziali multistrato, fosfori a punti quantici e metasuperfici) rappresenta la prossima frontiera dell’illuminazione sostenibile.
             </p>
             <p>
-              E quando quei lampioni restano comunque accesi sopra le nostre teste? Entra in gioco la seconda metà di questo dittico: leggi <a href="#articles/photonic-crystal-filters" onclick="event.preventDefault(); openArticleFromProse('photonic-crystal-filters')"><strong>#05 · Dentro un filtro a banda stretta: cristalli fotonici e ottiche veloci &rarr;</strong></a> per scoprire come gli astrofotografi bloccano quei fotoni artificiali su scala nanometrica e riescono a fotografare nebulose come la mia <a href="#gallery/ngc7635" onclick="event.preventDefault(); openProjectModal('ngc7635')">Nebulosa Bolla (NGC 7635)</a>.
+              E nei cieli dove quei LED bianchi sono <em>già</em> accesi sopra le nostre teste? Entra in gioco la seconda metà di questo dittico: leggi <a href="#articles/photonic-crystal-filters" onclick="event.preventDefault(); openArticleFromProse('photonic-crystal-filters')"><strong>#05 · Dentro un filtro a banda stretta: cristalli fotonici e ottiche veloci &rarr;</strong></a> per scoprire come gli astrofotografi bloccano quei fotoni artificiali su scala nanometrica e riescono a fotografare nebulose come la mia <a href="#gallery/ngc7635" onclick="event.preventDefault(); openProjectModal('ngc7635')">Nebulosa Bolla (NGC 7635)</a>.
             </p>
 
             <details class="article-details">
@@ -3832,14 +3767,15 @@
                 SLI = &int;<sub>380</sub><sup>730</sup> &Phi;<sub>n(lamp)</sub>(&lambda;) V'(&lambda;) d&lambda; &nbsp;&divide;&nbsp; &int;<sub>380</sub><sup>730</sup> &Phi;<sub>n(D65)</sub>(&lambda;) V'(&lambda;) d&lambda;
               </div>
               <p style="font-size:0.86rem; margin-bottom:0;">
-                Valori di riferimento da Aubé et al. (2013), Tabella 2 (luce diretta): <strong>LPS</strong> (MSI 0,017, IPI 0,380, SLI 0,088), <strong>HPS</strong> (0,118, 0,509, 0,231), <strong>PC-Amber</strong> (0,043–0,046, 0,610–0,682, 0,154–0,170), <strong>LED 2700K filtrato</strong> (0,077, 0,443, 0,230), <strong>LED 5000K</strong> (0,542, 0,636, 0,617).
+                Valori di riferimento da Aubé et al. (2013), Tabella 2 (luce diretta): <strong>LPS</strong> (MSI 0,017, IPI 0,380, SLI 0,088), <strong>HPS</strong> (0,118, 0,509, 0,231), <strong>PC-Amber</strong> (0,043–0,046, 0,610–0,682, 0,154–0,170), <strong>LED 2700 K filtrato</strong> (0,077, 0,443, 0,230), <strong>LED 5000 K</strong> (0,542, 0,636, 0,617).
               </p>
             </details>
 
             <h3>Riferimenti e Fonti</h3>
             <ul class="article-ref-list">
-              <li><strong>Redrado-Salvatierra, G. M., Gago-Calderon, A., Navarrete-deGalvez, E., &amp; Andres-Diaz, J. R. (2025).</strong> <em>Technical Comparison of Very Low CCT White PC LEDs, PC-Amber LEDs, and White PC LEDs with Blue Filters Secondary Lenses Luminaires to Meet Regulatory Standards on Light Pollution.</em> LEUKOS. <a href="https://doi.org/10.1080/15502724.2025.2569503" target="_blank" rel="noopener noreferrer">doi:10.1080/15502724.2025.2569503 &nearr;</a></li>
+              <li><strong>Redrado-Salvatierra, G. M., Gago-Calderon, A., Navarrete-deGalvez, E., &amp; Andres-Diaz, J. R. (2025).</strong> <em>Technical Comparison of Very Low CCT White PC LEDs, PC-Amber LEDs, and White PC LEDs with Blue Filters Secondary Lenses Luminaires to Meet Regulatory Standards on Light Pollution.</em> LEUKOS. <a href="https://doi.org/10.1080/15502724.2025.2569503" target="_blank" rel="noopener noreferrer">doi:10.1080/15502724.2025.2569503 &nearr;</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>)</li>
               <li><strong>Luginbuhl, C. B., Boley, P. A., &amp; Davis, D. R. (2014).</strong> <em>The impact of light source spectral power distribution on sky glow.</em> J. Quant. Spectrosc. Radiat. Transf., 139, 21–26. <a href="https://doi.org/10.1016/j.jqsrt.2013.12.004" target="_blank" rel="noopener noreferrer">doi:10.1016/j.jqsrt.2013.12.004 &nearr;</a></li>
+              <li><strong>Luginbuhl, C. B. (2016).</strong> <em>Sky glow and stars visible with HPS vs. 4100 K CCT LED lighting (modello Flagstaff, AZ da 10 km).</em> <a href="https://en.wikipedia.org/wiki/Skyglow" target="_blank" rel="noopener noreferrer">Wikipedia — Skyglow &nearr;</a> / Wikimedia Commons (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>).</li>
               <li><strong>Aubé, M., Roby, J., &amp; Kocifaj, M. (2013).</strong> <em>Evaluating Potential Spectral Impacts of Various Artificial Lights on Melatonin Suppression, Photosynthesis, and Star Visibility.</em> PLoS ONE, 8(7): e67798. <a href="https://doi.org/10.1371/journal.pone.0067798" target="_blank" rel="noopener noreferrer">doi:10.1371/journal.pone.0067798 &nearr;</a></li>
               <li><strong>Falchi, F. et al. (2016).</strong> <em>The new world atlas of artificial night sky brightness.</em> Science Advances, 2(6): e1600377. <a href="https://doi.org/10.1126/sciadv.1600377" target="_blank" rel="noopener noreferrer">doi:10.1126/sciadv.1600377 &nearr;</a></li>
             </ul>
@@ -3869,7 +3805,7 @@
             <p>
               Narrowband imaging is pure magic under city skies. By combining separate emission lines—for example, mapping the Hubble <strong>SHO palette</strong> across the RGB channels (<strong>SII &rarr; Red</strong>, <strong>H&alpha; &rarr; Green</strong>, <strong>OIII &rarr; Blue</strong>, often using H&alpha; or a synthetic stack as luminance)—we can cut straight through streetlights and reveal glowing hydrogen and oxygen shells.
             </p>
-            ${fig('images/Anteprime/Mago.jpg', 'My Wizard Nebula (NGC 7380) captured through dual-band 7 nm narrowband filters (SVBONY SV220 Hα/OIII & SII/OIII) and mapped in Hubble SHO palette.', 'NGC 7380 · SHO', ['images/Anteprime/Mago.webp', 'images/Anteprime/Mago.png'])}
+            ${fig('images/Anteprime/Mago.jpg', 'My Wizard Nebula (NGC 7380) captured through dual-band 7 nm narrowband filters (SVBONY SV220 Hα/OIII & SII/OIII) and mapped in Hubble SHO palette.', 'Fig. 1', ['images/Anteprime/Mago.webp', 'images/Anteprime/Mago.png'])}
 
             <h2 id="pc-paradox">01 · The Counterintuitive 3 nm Paradox</h2>
             <p>
@@ -3887,7 +3823,7 @@
               The trick lies at the center: by deliberately breaking periodicity with a <strong>defect layer</strong> (or mirror-symmetry reversal), engineers build a microscopic <strong>Fabry-Pérot resonant cavity</strong>. That single defect opens an ultra-narrow "allowed" transmission corridor right inside the bandgap—centered on <strong>656.3 nm</strong> for H&alpha;, <strong>500.7 nm</strong> for OIII, or <strong>672.4 nm</strong> for SII.
             </p>
 
-            ${svgFig(svg1DPhotonicCrystal(false), 'Schematic of a 1D ternary photonic crystal (ABC)ᴺ D (ABC)ᴺ and its resulting transmission spectrum: a wide forbidden bandgap pierced by a razor-sharp defect mode peak.', 'Fig. 1 · SVG')}
+            ${svgFig(svg1DPhotonicCrystal(false), 'Schematic of a 1D ternary photonic crystal (ABC)ᴺ D (ABC)ᴺ and its resulting transmission spectrum: a wide forbidden bandgap pierced by a razor-sharp defect mode peak.', 'Fig. 2')}
 
             <h2 id="pc-cone">03 · Cylinder vs. Cone: Why Fast Telescopes Break the Spec</h2>
             <p>
@@ -3897,7 +3833,7 @@
               As we saw in <a href="#articles/first-telescope-part-1" onclick="event.preventDefault(); openArticleFromProse('first-telescope-part-1')"><strong>Part 1 of the First Telescope Guide</strong></a>, the focal ratio controls how steeply light converges toward the camera sensor. In a slow scope (<strong>f/10</strong>), rays hit the filter at barely 2°–3°. In a blazing-fast astrograph like an <strong>f/2</strong> Rowe-Ackermann (RASA) or HyperStar, the filter sits inside a wide converging <strong>cone of light</strong> with outer rays arriving at <strong>14.0°</strong>—and because cone area grows with radius, most of the light energy sits near that steeper outer edge!
             </p>
 
-            ${svgFig(svgConeVsCollimated(false), 'Bench testing and slow optics deliver nearly parallel rays (0°–3°). Fast f/2 optics deliver a wide converging cone containing angles up to 14°.', 'Fig. 2 · SVG')}
+            ${svgFig(svgConeVsCollimated(false), 'Bench testing and slow optics deliver nearly parallel rays (0°–3°). Fast f/2 optics deliver a wide converging cone containing angles up to 14°.', 'Fig. 3')}
 
             <h2 id="pc-shift">04 · The Physics of Blue-Shift (and Its Cost in Photons)</h2>
             <p>
@@ -3936,17 +3872,17 @@
               Compare that with wider filters at <strong>f/2</strong> (Chroma data): a <strong>5 nm</strong> filter retains <strong>39%</strong> on-line transmission, while an <strong>8 nm</strong> filter keeps <strong>81%</strong>—at the price of letting more unwanted skyglow enter. Shift also scales with wavelength: at <strong>f/3</strong>, blue-green lines like <strong>H&beta; (486 nm)</strong> and <strong>OIII (501 nm)</strong> shift only <strong>&minus;0.7 nm</strong>, whereas red lines like <strong>H&alpha; (656 nm)</strong> and <strong>SII (672 nm)</strong> jump <strong>&minus;1.1 nm</strong>.
             </p>
 
-            ${fig('images/Filtri/ha_standard_vs_highspeed.jpg', 'Real-world comparison at fast focal ratio: a standard Hα filter (left, 3.3 h) versus a pre-shifted High-Speed Hα filter (right, 1.6 h) capturing dramatically deeper nebulosity in half the time. Note: credit the original photographer/manufacturer in caption.', 'Field Test')}
+            ${fig('images/Filtri/ha_standard_vs_highspeed.jpg', 'Real-world comparison on the Flaming Star Nebula (IC 405) with a fast Newtonian telescope (f/3.2): standard Antlia 3 nm Hα filter (left, 3.3 h) versus pre-shifted High-Speed 3 nm Hα filter (right, 1.6 h). Note: the author reports his older standard sample suffered an extra intrinsic blue-shift plus more humid/moonlit skies, amplifying the difference. Source: <a href="https://www.tofahrn-foto.de/en/tips-and-tricks/astro-photography/narrowband-and-fast-telescopes/" target="_blank" rel="noopener noreferrer">A. Tofahrn — Tofahrn Foto</a>.', 'Fig. 4')}
 
             <h2 id="pc-fix">05 · Bandgap Engineering: Using Physics Against Itself</h2>
             <p>
               Simply buying a wider 8 nm filter is a compromise, not a fix. The truly elegant solution is to <strong>pre-shift the filter deliberately to the red side</strong> during coating deposition. Measured straight-on at 0° in the lab, a fast-optimized filter actually looks "wrong"—yet dropped into the converging f/3 cone it was engineered for, the blue-shift lands its passband dead center on <strong>656.3 nm</strong>, jumping transmission from <strong>72% to 99% (+27 points!)</strong> at f/3, and still holding <strong>92% at f/2.5</strong>.
             </p>
 
-            ${svgFig(svgPassbandShift(false), 'Modeled Hα 3 nm passband profiles (Chroma data). Pre-shifting the band center toward the red brings the f/3-optimized design back to 99% transmission on 656.3 nm inside an f/3 light cone.', 'Fig. 3 · SVG')}
+            ${svgFig(svgPassbandShift(false), 'Modeled Hα 3 nm passband profiles (Chroma data). Pre-shifting the band center toward the red brings the f/3-optimized design back to 99% transmission on 656.3 nm inside an f/3 light cone.', 'Fig. 5')}
 
-            ${fig('images/Filtri/rasa_setup.jpg', 'A high-speed Celestron Rowe-Ackermann Schmidt Astrograph (RASA f/2.8), where ultra-wide converging cones make pre-shifted filters essential. Note: credit original source.', 'f/2.8 Optics')}
-            ${fig('images/Filtri/baader_highspeed_filters.jpg', 'Example of commercial pre-shifted f/3 Ultra-Highspeed narrowband filters (Hα, OIII, SII) designed specifically for fast astrographs. Credit: Baader Planetarium.', 'High-Speed Set')}
+            ${fig('images/Filtri/rasa_setup.jpg', 'A high-speed Celestron Rowe-Ackermann Schmidt Astrograph (RASA f/2.8), where ultra-wide converging cones make pre-shifted filters essential. Image credit: <a href="https://www.astroshop.it/" target="_blank" rel="noopener noreferrer">astroshop.it</a>.', 'Fig. 6')}
+            ${fig('images/Filtri/baader_highspeed_filters.jpg', 'Example of commercial pre-shifted f/3 Ultra-Highspeed narrowband filters (Hα, OIII, SII) designed specifically for fast astrographs. Credit: <a href="https://www.baader-planetarium.com/" target="_blank" rel="noopener noreferrer">Baader Planetarium</a>.', 'Fig. 7')}
 
             <div class="article-table-wrap">
               <table class="article-table">
@@ -3995,9 +3931,10 @@
             <h3>References &amp; Sources</h3>
             <ul class="article-ref-list">
               <li><strong>Chroma Technology Corp.</strong> <em>Filters at Fast Focal Ratios — Technical Guide.</em> <a href="https://www.chroma.com/" target="_blank" rel="noopener noreferrer">chroma.com &nearr;</a></li>
+              <li><strong>Tofahrn, A. — Tofahrn Foto.</strong> <em>Narrowband and fast telescopes.</em> <a href="https://www.tofahrn-foto.de/en/tips-and-tricks/astro-photography/narrowband-and-fast-telescopes/" target="_blank" rel="noopener noreferrer">tofahrn-foto.de &nearr;</a></li>
               <li><strong>Doghmosh, N., Taya, S. A., Nassar, Z. M., &amp; Colak, I. (2023).</strong> <em>Defect mode and bandgap properties of a ternary photonic crystal with a nanocomposite defect layer.</em> Indian J. Phys., 97(1), 225–233. <a href="https://doi.org/10.1007/s12648-021-02249-0" target="_blank" rel="noopener noreferrer">doi:10.1007/s12648-021-02249-0 &nearr;</a></li>
               <li><strong>Rashwan, H. H., Mostafa, S. I., El-Khawas, E. H., &amp; El-Naggar, S. A. (2022).</strong> <em>Tunable filter based on one-dimensional photonic crystal including nanocomposite material.</em> Eur. Phys. J. D, 76:50. <a href="https://doi.org/10.1140/epjd/s10053-022-00373-y" target="_blank" rel="noopener noreferrer">doi:10.1140/epjd/s10053-022-00373-y &nearr;</a></li>
-              <li><strong>Zabelin, V. (2009).</strong> <em>Numerical Investigations of Two-Dimensional Photonic Crystal Optical Properties, Design and Analysis of Photonic Crystal Based Structures.</em> PhD Thesis No. 4315, EPFL Lausanne.</li>
+              <li><strong>Zabelin, V. (2009).</strong> <em>Numerical Investigations of Two-Dimensional Photonic Crystal Optical Properties, Design and Analysis of Photonic Crystal Based Structures.</em> PhD Thesis No. 4315, EPFL Lausanne. <a href="https://doi.org/10.5075/epfl-thesis-4315" target="_blank" rel="noopener noreferrer">doi:10.5075/epfl-thesis-4315 &nearr;</a></li>
             </ul>
           `
         },
@@ -4018,45 +3955,45 @@
             <p>
               La fotografia astronomica in banda stretta ha qualcosa di quasi magico sotto i cieli cittadini. Combinando singole righe di emissione sui tre canali RGB — ad esempio nella celebre <strong>palette Hubble SHO</strong> (<strong>SII &rarr; Rosso</strong>, <strong>H&alpha; &rarr; Verde</strong>, <strong>OIII &rarr; Blu</strong>, usando eventualmente H&alpha; o una somma sintetica come luminanza) — riusciamo a tagliare via l’inquinamento luminoso e far emergere i gas più deboli.
             </p>
-            ${fig('images/Anteprime/Mago.jpg', 'La mia Nebulosa Mago (NGC 7380) ripresa con filtri dual-band da 7 nm (SVBONY SV220 Hα/OIII e SII/OIII) ed elaborata in palette Hubble SHO.', 'NGC 7380 · SHO', ['images/Anteprime/Mago.webp', 'images/Anteprime/Mago.png'])}
+            ${fig('images/Anteprime/Mago.jpg', 'La mia Nebulosa Mago (NGC 7380) ripresa con filtri dual-band da 7 nm (SVBONY SV220 Hα/OIII e SII/OIII) ed elaborata in palette Hubble SHO.', 'Fig. 1', ['images/Anteprime/Mago.webp', 'images/Anteprime/Mago.png'])}
 
-            <h2 id="pc-paradox">01 · Il paradosso della banda stretta</h2>
+            <h2 id="pc-paradox">01 · Il paradosso dei 3 nm</h2>
             <p>
-              La regola intuitiva dice che un filtro più stretto regala sempre più contrasto. Eppure, se monti un costosissimo <strong>filtro standard H&alpha; da 3 nm</strong> su un telescopio ultra-veloce a <strong>f/2</strong>, succede l’assurdo: perdi fino al <strong>67% — due terzi esatti — della luce della nebulosa</strong>, dovendo quasi triplicare i tempi di esposizione! Per capirne il motivo dobbiamo guardare dentro il vetro, su scala nanometrica.
+              La regola intuitiva dice che un filtro più stretto regala sempre più contrasto e dati più puliti. Eppure, se monti un costosissimo <strong>filtro standard H&alpha; da 3 nm</strong> su un telescopio ultra-veloce a <strong>f/2</strong>, succede qualcosa di paradossale: butta via circa il <strong>67% — due terzi esatti — della luce della nebulosa</strong>, costringendoti a quasi triplicare i tempi di esposizione! Per capirne il motivo dobbiamo guardare dentro il vetro, su scala nanometrica.
             </p>
 
             <h2 id="pc-crystal">02 · Non è vetro colorato: cos’è un cristallo fotonico 1D</h2>
             <p>
-              I vecchi filtri colorati funzionavano per assorbimento, come un paio di occhiali da sole. I filtri interferenziali moderni sono veri e propri <strong>cristalli fotonici monodimensionali</strong>: pile di decine di strati sottilissimi (spessori di poche decine di nanometri) con indice di rifrazione alternato.
+              I vecchi filtri visuali funzionavano per assorbimento, come un paio di occhiali da sole. I filtri interferenziali moderni sono veri e propri <strong>cristalli fotonici monodimensionali</strong>: pile di decine di strati sottilissimi (spessori nell’ordine delle decine di nanometri) con indice di rifrazione alternato.
             </p>
             <p>
-              Esattamente come il reticolo atomico di un semiconduttore crea bande energetiche proibite per gli elettroni, la periodicità ottica genera interferenze costruttive e distruttive che aprono una <strong>banda proibita fotonica (photonic bandgap)</strong>, riflettendo quasi tutto lo spettro visibile.
+              Esattamente come il reticolo atomico di un semiconduttore impedisce agli elettroni di occupare certe energie (creando una banda proibita elettronica), la periodicità ottica genera interferenze costruttive e distruttive che aprono una <strong>banda proibita fotonica (photonic bandgap)</strong>, riflettendo quasi tutto lo spettro visibile.
             </p>
             <p>
-              Il "trucco" sta nel centro: rompendo intenzionalmente la periodicità con uno <strong>strato di difetto</strong> (o invertendo la simmetria a specchio), si crea una microcavità risonante di <strong>Fabry-Pérot</strong> che apre uno strettissimo corridoio di trasmissione proprio sulla riga scelta: <strong>656,3 nm</strong> per l’H&alpha;, <strong>500,7 nm</strong> per l’OIII o <strong>672,4 nm</strong> per l’SII.
+              Il "trucco" sta nel centro: rompendo intenzionalmente la periodicità con uno <strong>strato di difetto</strong> (o invertendo la simmetria a specchio), si realizza una microcavità risonante di <strong>Fabry-Pérot</strong> che apre uno strettissimo corridoio di trasmissione proprio sulla riga desiderata: <strong>656,3 nm</strong> per l’H&alpha;, <strong>500,7 nm</strong> per l’OIII o <strong>672,4 nm</strong> per l’SII.
             </p>
 
-            ${svgFig(svg1DPhotonicCrystal(true), 'Schema di un cristallo fotonico ternario 1D (ABC)ᴺ D (ABC)ᴺ e relativo spettro di trasmissione: una banda proibita riflessa con uno stretto picco di difetto al centro.', 'Fig. 1 · SVG')}
+            ${svgFig(svg1DPhotonicCrystal(true), 'Schema di un cristallo fotonico ternario 1D (ABC)ᴺ D (ABC)ᴺ e relativo spettro di trasmissione: una banda proibita riflessa con uno stretto picco di difetto al centro.', 'Fig. 2')}
 
             <h2 id="pc-cone">03 · Cilindro contro cono: cosa cambia nelle ottiche veloci</h2>
             <p>
-              Quando un produttore scrive «H&alpha; 3 nm centrato a 656,3 nm», quel dato è misurato in laboratorio con <strong>luce collimata</strong>: raggi perfettamente paralleli che colpiscono il filtro a <strong>0° di incidenza (AOI)</strong>.
+              Quando un produttore pubblica «H&alpha; 3 nm centrato a 656,3 nm», quel dato è misurato in laboratorio con <strong>luce collimata</strong>: raggi perfettamente paralleli che colpiscono il filtro a <strong>0° di incidenza (AOI)</strong>.
             </p>
             <p>
-              Come visto nella <a href="#articles/first-telescope-part-1" onclick="event.preventDefault(); openArticleFromProse('first-telescope-part-1')"><strong>Parte 1 della Guida al Primo Telescopio</strong></a>, il rapporto focale determina quanto è aperto il fascio luminoso. In un telescopio lento (<strong>f/10</strong>) i raggi arrivano quasi dritti (2°–3°). In un astrografo velocissimo come un <strong>RASA f/2</strong> o un sistema HyperStar, il filtro riceve un <strong>cono di luce convergente</strong> molto ampio, con raggi esterni inclinati fino a <strong>14,0°</strong> — e siccome l’area del cono cresce con il raggio, gran parte dell’energia sta proprio sul bordo più inclinato!
+              Come visto nella <a href="#articles/first-telescope-part-1" onclick="event.preventDefault(); openArticleFromProse('first-telescope-part-1')"><strong>Parte 1 della Guida al Primo Telescopio</strong></a>, il rapporto focale determina quanto rapidamente converge il fascio sul sensore. In un telescopio lento (<strong>f/10</strong>) i raggi arrivano quasi perpendicolari (2°–3°). In un astrografo velocissimo come un <strong>RASA f/2</strong> o un sistema HyperStar, il filtro riceve un <strong>cono di luce convergente</strong> molto aperto, con raggi esterni inclinati fino a <strong>14,0°</strong> — e siccome l’area del cono cresce con il raggio, gran parte dell’energia sta proprio sul bordo più inclinato!
             </p>
 
-            ${svgFig(svgConeVsCollimated(true), 'In laboratorio e nelle ottiche lente i raggi sono quasi paralleli (0°–3°). A f/2 il filtro viene attraversato da un cono con inclinazioni fino a 14°.', 'Fig. 2 · SVG')}
+            ${svgFig(svgConeVsCollimated(true), 'In laboratorio e nelle ottiche lente i raggi sono quasi paralleli (0°–3°). A f/2 il filtro viene attraversato da un cono con inclinazioni fino a 14°.', 'Fig. 3')}
 
             <h2 id="pc-shift">04 · La fisica del blue-shift (e cosa ci costa in fotoni)</h2>
             <p>
-              Inclinare un raggio <em>non</em> cambia l’energia intrinseca del fotone: entrando in obliquo con angolo <em>&theta;</em> si riduce il cammino ottico efficace lungo la normale agli strati sottili, spostando la condizione di risonanza della cavità verso <strong>lunghezze d’onda più corte (blue-shift)</strong>:
+              Inclinare un raggio <em>non</em> cambia l’energia intrinseca del fotone: entrando in obliquo con angolo <em>&theta;</em> si accorcia la componente del cammino ottico perpendicolare agli strati sottili, spostando la condizione di risonanza della cavità verso <strong>lunghezze d’onda più corte (blue-shift)</strong>:
             </p>
             <div class="article-formula">
               &lambda;(&theta;) = &lambda;<sub>0</sub> &middot; &radic;( 1 &minus; sin<sup>2</sup>&theta; / n<sub>eff</sub><sup>2</sup> )
             </div>
             <p>
-              La riga H&alpha; resta immobile a 656,3 nm mentre la finestra del filtro scivola verso il blu (e si deforma abbassando il picco): così i fotoni della nebulosa vengono riflessi via, mentre fotoni più blu di continuo stellare o inquinamento luminoso iniziano a passare.
+              La riga H&alpha; resta immobile a 656,3 nm mentre la finestra del filtro scivola verso il blu (allargandosi e abbassandosi): così il segnale della nebulosa viene riflesso via, mentre fotoni leggermente più blu del continuo stellare e dell’inquinamento luminoso iniziano a passare.
             </p>
 
             <div class="article-table-wrap">
@@ -4085,17 +4022,17 @@
               Passando a bande più larghe a <strong>f/2</strong> (dati Chroma), un filtro da <strong>5 nm</strong> conserva il <strong>39%</strong> del segnale H&alpha; e uno da <strong>8 nm</strong> l’<strong>81%</strong> — a costo però di lasciar entrare più fondo cielo. Lo shift cresce anche con la lunghezza d’onda: a <strong>f/3</strong> le righe più blu come <strong>H&beta; (486 nm)</strong> e <strong>OIII (501 nm)</strong> si spostano di <strong>&minus;0,7 nm</strong>, mentre quelle rosse come <strong>H&alpha; (656 nm)</strong> e <strong>SII (672 nm)</strong> scivolano di <strong>&minus;1,1 nm</strong>.
             </p>
 
-            ${fig('images/Filtri/ha_standard_vs_highspeed.jpg', 'Confronto reale su ottica veloce: un filtro Hα standard (sinistra, 3,3 h) contro un Hα High-Speed pre-shiftato (destra, 1,6 h) capace di raccogliere molto più segnale nella metà del tempo.', 'Test sul Campo')}
+            ${fig('images/Filtri/ha_standard_vs_highspeed.jpg', 'Confronto reale sulla Nebulosa Stella Fiammeggiante (IC 405) con un telescopio Newton veloce (f/3.2): filtro standard Antlia Hα 3 nm (sinistra, 3,3 h) contro versione High-Speed pre-shiftata da 3 nm (destra, 1,6 h). Nota: l’autore segnala che il suo esemplare standard presentava un ulteriore blue-shift intrinseco e condizioni di umidità/Luna piena peggiori, amplificando il divario. Fonte: <a href="https://www.tofahrn-foto.de/en/tips-and-tricks/astro-photography/narrowband-and-fast-telescopes/" target="_blank" rel="noopener noreferrer">A. Tofahrn — Tofahrn Foto</a>.', 'Fig. 4')}
 
             <h2 id="pc-fix">05 · Ingegneria del bandgap: usare la fisica a proprio favore</h2>
             <p>
-              Allargare la banda passante a 8 nm è solo un compromesso. La soluzione davvero elegante è <strong>spostare intenzionalmente la banda verso il rosso</strong> durante la deposizione del rivestimento. Misurato a 0° in laboratorio un filtro High-Speed sembra "sbagliato" — ma immerso nel cono di luce f/3 per cui è progettato, il blue-shift riporta la finestra esattamente su <strong>656,3 nm</strong>, portando la trasmissione dal <strong>72% al 99% (+27 punti!)</strong> a f/3 e tenendo ancora il <strong>92% a f/2.5</strong>.
+              Allargare la banda passante a 8 nm è solo un compromesso, non una soluzione. La vera finezza è <strong>spostare intenzionalmente la banda verso il rosso</strong> durante la deposizione degli strati. Misurato a 0° in laboratorio un filtro High-Speed sembra "sbagliato" — ma immerso nel cono di luce f/3 per cui è progettato, il blue-shift riporta la finestra esattamente su <strong>656,3 nm</strong>, portando la trasmissione dal <strong>72% al 99% (+27 punti!)</strong> a f/3 e tenendo ancora il <strong>92% a f/2.5</strong>.
             </p>
 
-            ${svgFig(svgPassbandShift(true), 'Profili modellati Hα 3 nm (dati Chroma). Pre-shiftando la banda verso il rosso, il filtro ottimizzato per f/3 centra esattamente i 656,3 nm con il 99% di trasmissione nel cono reale.', 'Fig. 3 · SVG')}
+            ${svgFig(svgPassbandShift(true), 'Profili modellati Hα 3 nm (dati Chroma). Pre-shiftando la banda verso il rosso, il filtro ottimizzato per f/3 centra esattamente i 656,3 nm con il 99% di trasmissione nel cono reale.', 'Fig. 5')}
 
-            ${fig('images/Filtri/rasa_setup.jpg', 'Un astrografo veloce Celestron Rowe-Ackermann Schmidt Astrograph (RASA f/2.8), dove i coni molto aperti rendono fondamentali i filtri pre-shiftati.', 'Ottica f/2.8')}
-            ${fig('images/Filtri/baader_highspeed_filters.jpg', 'Esempio di set commerciale di filtri a banda stretta pre-shiftati f/3 Ultra-Highspeed (Hα, OIII, SII). Crediti: Baader Planetarium.', 'Set High-Speed')}
+            ${fig('images/Filtri/rasa_setup.jpg', 'Un astrografo veloce Celestron Rowe-Ackermann Schmidt Astrograph (RASA f/2.8), dove i coni molto aperti rendono fondamentali i filtri pre-shiftati. Crediti immagine: <a href="https://www.astroshop.it/" target="_blank" rel="noopener noreferrer">astroshop.it</a>.', 'Fig. 6')}
+            ${fig('images/Filtri/baader_highspeed_filters.jpg', 'Esempio di set commerciale di filtri a banda stretta pre-shiftati f/3 Ultra-Highspeed (Hα, OIII, SII) pensati per astrografi veloci. Crediti: <a href="https://www.baader-planetarium.com/" target="_blank" rel="noopener noreferrer">Baader Planetarium</a>.', 'Fig. 7')}
 
             <div class="article-table-wrap">
               <table class="article-table">
@@ -4108,15 +4045,15 @@
                 <tbody>
                   <tr>
                     <td><strong>f/5 e più lenti</strong></td>
-                    <td>I filtri standard funzionano secondo specifica. Scegli la larghezza di banda solo in base al contrasto desiderato.</td>
+                    <td>I filtri standard funzionano secondo specifica. Scegli la larghezza di banda solo in base al contrasto rispetto al fondo cielo.</td>
                   </tr>
                   <tr>
                     <td><strong>Da f/4 a f/3</strong></td>
-                    <td>Attenzione ai filtri da 3 nm sulle righe rosse (<strong>H&alpha;</strong> e <strong>SII</strong>): prevedi un po’ di margine (5–7 nm) o valuta modelli High-Speed.</td>
+                    <td>Attenzione ai filtri da 3 nm sulle righe rosse (<strong>H&alpha;</strong> e <strong>SII</strong>): prevedi un po’ di margine (5–7 nm) o valuta modelli ottimizzati per ottiche veloci.</td>
                   </tr>
                   <tr>
                     <td><strong>f/3 e più veloci</strong></td>
-                    <td>Usa filtri ottimizzati (pre-shiftati) per il rapporto focale reale, oppure accetta una banda più larga. Ricorda sempre di considerare eventuali riduttori!</td>
+                    <td>Usa filtri ottimizzati (pre-shiftati) per il rapporto focale reale, oppure accetta una banda più larga. Ricorda sempre di usare il rapporto focale <em>effettivo</em> dopo eventuali riduttori o correttori!</td>
                   </tr>
                 </tbody>
               </table>
@@ -4124,17 +4061,17 @@
 
             <h2 id="pc-solar">06 · L’estremo opposto: i filtri solari Etalon a f/20</h2>
             <p>
-              Se nel deep-sky si fatica già con 3 nm (30 &Aring;), come fanno i telescopi solari come <strong>Lunt</strong> o <strong>DayStar Quark</strong> a lavorare con bande passanti da <strong>0,8–0,1 &Aring;</strong> (0,08–0,01 nm!) per mostrare protuberanze e filamenti della cromosfera?
+              Se nel deep-sky si fatica già con 3 nm (30 &Aring;), come fanno i telescopi solari come <strong>Lunt</strong> o <strong>DayStar Quark</strong> a ottenere bande passanti da <strong>0,8–0,1 &Aring;</strong> (0,08–0,01 nm!) per mostrare protuberanze e filamenti della cromosfera?
             </p>
             <p>
-              Andando esattamente nella direzione opposta: grazie a <strong>ottiche telecentriche</strong> spingono il rapporto focale fino a <strong>f/20–f/30</strong>, trasformando il cono di luce in un quasi-cilindro collimato dove il blue-shift sparisce del tutto!
+              Andando esattamente nella direzione opposta: grazie a <strong>ottiche telecentriche</strong> spingono il rapporto focale fino a <strong>f/20–f/30</strong>, trasformando il cono di luce in un quasi-cilindro parallelo dove il blue-shift sparisce su tutta la cavità Etalon di Fabry-Pérot!
             </p>
 
             <h2 id="pc-sources">07 · Approfondimenti dalla ricerca e fonti</h2>
             <div class="article-callout">
               <div class="article-callout-title">Nota accademica · Dielettrici puri vs nanocompositi</div>
               <p>
-                I filtri astrofotografici commerciali (Chroma, Baader, SVBONY) sono stack <strong>puramente dielettrici</strong> per ridurre al minimo l’assorbimento. Negli studi accademici sui materiali — come Doghmosh et al. (2023) e Rashwan et al. (2022) — si analizzano invece cristalli fotonici ternari con <strong>strati nanocompositi di silice/argento</strong> (SiO<sub>2</sub>/Ag o MgF<sub>2</sub>/Ag) per realizzare filtri multicanale sintonizzabili in base a spessore del difetto, numero di periodi <em>N</em>, angolo e polarizzazione TE/TM. Rashwan et al. dimostrano che una struttura a <strong>simmetria a specchio</strong> <em>(ABC)<sup>N</sup>(CBA)<sup>N</sup></em> raggiunge il 99,5% di trasmissione a 0° e scivola in modo controllato da 643,8 nm (0°) a 579,1 nm (TE) / 559,6 nm (TM) a 45°.
+                I filtri astrofotografici commerciali (Chroma, Baader, SVBONY) sono stack <strong>puramente dielettrici</strong> per mantenere l’assorbimento ottico vicino a zero. Negli studi accademici sui materiali — come Doghmosh et al. (2023) e Rashwan et al. (2022) — si analizzano invece cristalli fotonici ternari con <strong>strati nanocompositi di silice/argento</strong> (SiO<sub>2</sub>/Ag o MgF<sub>2</sub>/Ag) per realizzare filtri multicanale sintonizzabili in base a spessore del difetto, numero di periodi <em>N</em>, frazione di riempimento, angolo e polarizzazione TE/TM. Rashwan et al. dimostrano che una struttura a <strong>simmetria a specchio</strong> <em>(ABC)<sup>N</sup>(CBA)<sup>N</sup></em> raggiunge il 99,5% di trasmissione a 0° e scivola in modo controllato da 643,8 nm (0°) a 579,1 nm (TE) / 559,6 nm (TM) a 45°.
               </p>
             </div>
             <p>
@@ -4144,9 +4081,10 @@
             <h3>Riferimenti e Fonti</h3>
             <ul class="article-ref-list">
               <li><strong>Chroma Technology Corp.</strong> <em>Filters at Fast Focal Ratios — Technical Guide.</em> <a href="https://www.chroma.com/" target="_blank" rel="noopener noreferrer">chroma.com &nearr;</a></li>
+              <li><strong>Tofahrn, A. — Tofahrn Foto.</strong> <em>Narrowband and fast telescopes.</em> <a href="https://www.tofahrn-foto.de/en/tips-and-tricks/astro-photography/narrowband-and-fast-telescopes/" target="_blank" rel="noopener noreferrer">tofahrn-foto.de &nearr;</a></li>
               <li><strong>Doghmosh, N., Taya, S. A., Nassar, Z. M., &amp; Colak, I. (2023).</strong> <em>Defect mode and bandgap properties of a ternary photonic crystal with a nanocomposite defect layer.</em> Indian J. Phys., 97(1), 225–233. <a href="https://doi.org/10.1007/s12648-021-02249-0" target="_blank" rel="noopener noreferrer">doi:10.1007/s12648-021-02249-0 &nearr;</a></li>
               <li><strong>Rashwan, H. H., Mostafa, S. I., El-Khawas, E. H., &amp; El-Naggar, S. A. (2022).</strong> <em>Tunable filter based on one-dimensional photonic crystal including nanocomposite material.</em> Eur. Phys. J. D, 76:50. <a href="https://doi.org/10.1140/epjd/s10053-022-00373-y" target="_blank" rel="noopener noreferrer">doi:10.1140/epjd/s10053-022-00373-y &nearr;</a></li>
-              <li><strong>Zabelin, V. (2009).</strong> <em>Numerical Investigations of Two-Dimensional Photonic Crystal Optical Properties, Design and Analysis of Photonic Crystal Based Structures.</em> PhD Thesis No. 4315, EPFL Lausanne.</li>
+              <li><strong>Zabelin, V. (2009).</strong> <em>Numerical Investigations of Two-Dimensional Photonic Crystal Optical Properties, Design and Analysis of Photonic Crystal Based Structures.</em> PhD Thesis No. 4315, EPFL Lausanne. <a href="https://doi.org/10.5075/epfl-thesis-4315" target="_blank" rel="noopener noreferrer">doi:10.5075/epfl-thesis-4315 &nearr;</a></li>
             </ul>
           `
         }
@@ -4571,12 +4509,7 @@
       const target = VALID_VIEWS.includes(section) ? section : 'home';
       hideLightboxDOM();
       hideProjectModalDOM();
-
-      if (target !== 'articles') {
-        closeArticleDOM();
-      } else {
-        closeArticleDOM();
-      }
+      closeArticleDOM();
 
       showSectionDOM(target);
       updateReadingChrome(false);
